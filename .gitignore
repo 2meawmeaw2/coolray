@@ -1,0 +1,6 @@
+*.apk
+*.png
+dump.txt
+api_x/
+build/
+.gradle/
