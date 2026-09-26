@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime resource overlay (Android 9). Resource-only: no code, no /system change.
+     Target: com.flyme.auto.connectivitysettings (Wi-Fi, Bluetooth, car hotspot, 4G pages).
+     The AOSP SettingsLib leftovers (developer options, TTS, users, battery...) are not
+     translated: Flyme's pages never show them.
+     Rollback: pm uninstall com.coolray.overlay.connsettings -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.overlay.connsettings"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <overlay android:targetPackage="com.flyme.auto.connectivitysettings" />
+
+    <application
+        android:hasCode="false"
+        android:label="Wi-Fi and Bluetooth translations" />
+</manifest>

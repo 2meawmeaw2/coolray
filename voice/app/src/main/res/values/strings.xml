@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Voice</string>
+    <string name="listening">Listening…</string>
+    <string name="not_ready">The speech model is still loading</string>
+    <string name="model_missing">Speech model missing for %1$s</string>
+    <string name="not_understood">Didn\'t catch that</string>
+    <string name="not_available">Not available on this car</string>
+    <string name="blocked_moving">Not while the car is moving</string>
+    <string name="failed">That didn\'t work</string>
+    <string name="done">Done</string>
+    <string name="notif_running">Voice assistant is ready</string>
+    <string name="notif_mic">Microphone access needed</string>
+    <string name="status_ready">Ready — press the voice button on the steering wheel</string>
+    <string name="status_loading">Loading the speech model…</string>
+    <string name="status_lang">Language: %1$s</string>
+    <string name="test_hint">Type a command to try it without speaking</string>
+    <string name="test_run">Run</string>
+    <string name="save_audio">Save what the microphone hears (for tuning)</string>
+    <string name="test_listen">Listen</string>
+</resources>

@@ -1,0 +1,45 @@
+# Text regions of the live evsapp images. One line per text block.
+# key | file | dirs | fill | align | weight | maxLines | search x0,y0,x1,y1 | box x0,y0,x1,y1
+#  dirs    : day = avm_ss11_a2 (DAY_NIGHT_MODE != 2), night = avm_ss11_a2_bk (DAY_NIGHT_MODE == 2)
+#  fill    : clear  = transparent background -> erased pixels become alpha 0
+#            interp = opaque/semi-transparent background -> rebuilt per row from the pixels just
+#                     left and right of the erased rectangle (handles flat fills and horizontal gradients)
+#  search  : rectangle that contains the Chinese glyphs and nothing else (no icons); x1/y1 exclusive.
+#            The generator measures the glyph ink box, ink colour and glyph height inside it.
+#  box     : rectangle the translated text must stay inside (never clipped: the build fails instead).
+#  minScale: optional 10th field, smallest size as a fraction of the measured Chinese glyph height (default 0.62)
+#  weight  : R regular, M medium, B bold (Inter; Arabic uses Noto Naskh Arabic UI Regular/Bold)
+view_front|avm_aerial_text_front.png|day,night|interp|center|M|1|4,4,136,56|8,3,132,57
+view_rear|avm_aerial_text_rear.png|day,night|interp|center|M|1|4,4,136,56|8,3,132,57
+view_wheels_front|avm_aerial_text_wide_front.png|day,night|interp|center|M|1|4,4,136,56|8,3,132,57
+view_wheels_rear|avm_aerial_text_wide_rear.png|day,night|interp|center|M|1|4,4,136,56|8,3,132,57
+btn_apply|avm_calibration_button_action.png|day,night|interp|center|M|1|24,10,306,70|20,8,310,72
+btn_dealer_cal|avm_calibration_button_auto.png|day,night|interp|center|M|1|24,10,472,70|20,8,476,72
+btn_back|avm_calibration_button_cancel.png|day,night|interp|center|M|1|24,10,562,70|20,8,566,72
+btn_exit|avm_calibration_button_exit.png|day,night|interp|center|M|1|24,10,306,70|20,8,310,72
+btn_exit|avm_calibration_button_mian_exit.png|day,night|interp|center|M|1|24,10,472,70|20,8,476,72
+btn_retry|avm_calibration_button_restart.png|day,night|interp|center|M|1|24,10,306,70|20,8,310,72
+btn_version|avm_calibration_button_version.png|day,night|interp|center|M|1|24,10,472,70|20,8,476,72
+cal_dealer_title|avm_calibration_text_auto.png|day,night|clear|center|R|1|0,0,209,39|0,0,209,39|0.5
+cal_failed|avm_calibration_text_failed.png|day,night|clear|center|R|2|0,0,160,56|0,0,160,56
+cal_ok|avm_calibration_text_successful.png|day,night|clear|center|R|2|0,0,160,56|0,0,160,56
+cal_version|avm_calibration_text_version.png|day,night|clear|center|R|1|0,0,117,38|0,0,117,38
+view_unavailable|avm_camera_error_tip.png|day,night|clear|center|R|2|20,290,220,345|4,268,236,379
+cam360_limited|avm_camera_error_tip_all.png|day,night|clear|left|R|2|70,0,260,60|81,1,258,59
+camera_limited|avm_camera_error_tip_single.png|day,night|clear|left|R|2|70,0,230,60|81,1,228,59
+cam360_limited|avm_tip_360_limited.png|day,night|clear|left|R|2|70,0,260,60|81,1,258,59
+camera_limited|avm_tip_camera_limited.png|day,night|clear|left|R|2|70,0,230,60|81,1,228,59
+cam360_uncal|avm_tip_uncalibration.png|day,night|clear|left|R|2|70,0,290,60|81,1,288,59
+pa_fault|avm_radar_error_all_text.png|day,night|clear|left|R|2|70,0,500,60|81,1,498,59
+pa_fault_front|avm_radar_error_front_text.png|day,night|clear|left|R|2|70,0,530,60|81,1,528,59
+pa_fault_rear|avm_radar_error_rear_text.png|day,night|clear|left|R|2|70,0,530,60|81,1,528,59
+stop|avm_radar_warning_text.png|day,night|clear|center|B|1|0,0,106,35|0,0,106,35
+banner|avm_tip_normal_warning.png|day,night|interp|center|R|1|700,48,1220,102|160,36,1640,110
+settings_title|avm_setting_bg.png|day,night|interp|left|B|1|130,108,400,176|149,104,620,180
+settings_tab|avm_setting_bg.png|day,night|interp|left|M|1|140,266,380,312|153,262,376,316
+set_transparent|avm_setting_bg.png|day,night|interp|left|M|1|630,268,1390,309|644,264,1390,312
+set_transparent_desc|avm_setting_bg.png|day,night|interp|left|R|1|630,310,1390,344|644,312,1390,350
+set_indicator|avm_setting_bg.png|day,night|interp|left|M|1|630,421,1390,461|644,417,1390,464
+set_indicator_desc|avm_setting_bg.png|day,night|interp|left|R|1|630,462,1390,498|644,464,1390,502
+set_obstacle|avm_setting_bg.png|day,night|interp|left|M|1|630,574,1390,614|644,570,1390,617
+set_obstacle_desc|avm_setting_bg.png|day,night|interp|left|R|1|630,615,1390,651|644,617,1390,655

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Assistant vocal</string>
+    <string name="listening">J\'écoute…</string>
+    <string name="not_ready">Le modèle vocal est encore en chargement</string>
+    <string name="model_missing">Modèle vocal manquant pour %1$s</string>
+    <string name="not_understood">Je n\'ai pas compris</string>
+    <string name="not_available">Pas disponible sur cette voiture</string>
+    <string name="blocked_moving">Impossible en roulant</string>
+    <string name="failed">Ça n\'a pas marché</string>
+    <string name="done">C\'est fait</string>
+    <string name="notif_running">L\'assistant vocal est prêt</string>
+    <string name="notif_mic">Accès au micro nécessaire</string>
+    <string name="status_ready">Prêt — appuyez sur le bouton vocal du volant</string>
+    <string name="status_loading">Chargement du modèle vocal…</string>
+    <string name="status_lang">Langue : %1$s</string>
+    <string name="test_hint">Tapez une commande pour l\'essayer sans parler</string>
+    <string name="test_run">Exécuter</string>
+    <string name="save_audio">Enregistrer ce que le micro entend (pour les réglages)</string>
+    <string name="test_listen">Écouter</string>
+</resources>

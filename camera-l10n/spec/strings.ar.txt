@@ -1,0 +1,32 @@
+# العربية. '|' forces a line break. Western digits (as on the rest of the car's UI), km/h as كم/س.
+view_front	المنظر الأمامي
+view_rear	المنظر الخلفي
+view_wheels_front	العجلات الأمامية
+view_wheels_rear	العجلات الخلفية
+btn_apply	تطبيق
+btn_dealer_cal	معايرة 360° لدى الوكيل
+btn_back	رجوع
+btn_exit	خروج
+btn_retry	إعادة المحاولة
+btn_version	رقم الإصدار
+cal_dealer_title	معايرة لدى الوكيل
+cal_failed	فشلت المعايرة
+cal_ok	نجحت المعايرة
+cal_version	رقم الإصدار
+view_unavailable	هذا المنظر غير متاح
+cam360_limited	كاميرا 360° محدودة
+camera_limited	الكاميرا محدودة
+cam360_uncal	كاميرا 360° غير معايرة
+pa_fault	عطل في نظام المساعدة على الركن|يرجى إصلاحه في أقرب وقت
+pa_fault_front	عطل في نظام المساعدة على الركن الأمامي|يرجى إصلاحه في أقرب وقت
+pa_fault_rear	عطل في نظام المساعدة على الركن الخلفي|يرجى إصلاحه في أقرب وقت
+stop	توقف
+banner	يرجى الانتباه إلى المحيط لضمان السلامة
+settings_title	الإعدادات
+settings_tab	كاميرا 360°
+set_transparent	نموذج سيارة شفاف
+set_transparent_desc	يعرض نموذج السيارة بشكل شفاف لتسهيل رؤية المحيط
+set_indicator	التفعيل بإشارة الانعطاف
+set_indicator_desc	عند سرعة أقل من 30 كم/س، تحريك ذراع الإشارة يفتح منظر 360°
+set_obstacle	التفعيل عند وجود عائق
+set_obstacle_desc	عند سرعة أقل من 15 كم/س، يُفتح منظر 360° تلقائيًا عند الاقتراب من عائق

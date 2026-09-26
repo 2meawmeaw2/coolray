@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">المساعد الصوتي</string>
+    <string name="listening">راني نسمعك…</string>
+    <string name="not_ready">الموديل تاع الصوت مازال يتحمّل</string>
+    <string name="model_missing">الموديل تاع الصوت ناقص: %1$s</string>
+    <string name="not_understood">ما فهمتش</string>
+    <string name="not_available">هادي ماكانش في هاد الطوموبيل</string>
+    <string name="blocked_moving">ما نقدرش والطوموبيل تمشي</string>
+    <string name="failed">ما خدمتش</string>
+    <string name="done">صافي</string>
+    <string name="notif_running">المساعد الصوتي واجد</string>
+    <string name="notif_mic">لازم الإذن تاع الميكرو</string>
+    <string name="status_ready">واجد — اضغط على بوطون الصوت في الفولون</string>
+    <string name="status_loading">راهو يتحمّل الموديل تاع الصوت…</string>
+    <string name="status_lang">اللغة: %1$s</string>
+    <string name="test_hint">اكتب أمر باش تجربو بلا ما تهدر</string>
+    <string name="test_run">جرّب</string>
+    <string name="save_audio">سجّل واش يسمع الميكرو (باش نحسّنو)</string>
+    <string name="test_listen">اسمع</string>
+</resources>

@@ -22,6 +22,14 @@ documentation. Where something is unverified, it says so.
 | [docs/DRIVE-MODE.md](docs/DRIVE-MODE.md) | The complete drive-mode investigation. Closed: read-only |
 | [docs/TOOLING.md](docs/TOOLING.md) | Build setup, probe commands, and the Windows traps |
 | [docs/UPSTREAM-BUGS.md](docs/UPSTREAM-BUGS.md) | Real bugs found in `drive_assist` upstream, with fixes |
+| [docs/STOCK-UX.md](docs/STOCK-UX.md) | Keeping the stock launcher: where Drive Assist features fit into it, and what can be translated |
+
+**Setting up a car:** see [USER.md](USER.md): double-click `setup-car.cmd`.
+Behind it, `./car.sh` (Git Bash) is the one entry point. `./car.sh status`
+reports on the connected car; `./car.sh install` puts the gear + drive mode card
+([drive-card/](drive-card/README.md)) and the launcher card whitelist on it, checking
+first and asking before any change; `./car.sh rollback` removes them. `./car.sh help`
+lists everything.
 
 ---
 

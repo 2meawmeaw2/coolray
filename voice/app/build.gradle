@@ -1,0 +1,61 @@
+// Voice assistant for the Coolray IHU624G: Darija / French / English.
+// Same package as the Russian app it replaces (com.baidu.iov.sal) so the ECARX voice key
+// keeps reaching it. Built unsigned here; build.sh signs it with the platform key.
+plugins {
+    id("com.android.application") version "8.7.3"
+}
+
+android {
+    namespace = "com.baidu.iov.sal"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.baidu.iov.sal"
+        minSdk = 28
+        targetSdk = 28          // Android 9 head unit; also keeps the old background-service rules
+        versionCode = 100       // the Russian build is 76: installs as an update over it
+        versionName = "1.0-dz"
+        ndk { abiFilters "arm64-v8a" }   // the IHU624G is arm64 (ro.product.cpu.abi)
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            signingConfig = null
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // the lexicons are shared with the Python reference parser in ../nlu
+    sourceSets.main.assets.srcDirs += "$buildDir/generated/lexicon-assets"
+
+    packaging {
+        jniLibs.useLegacyPackaging = true   // extractNativeLibs, like the app it replaces
+    }
+
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
+    }
+
+    testOptions.unitTests.returnDefaultValues = true
+}
+
+def copyLexicons = tasks.register("copyLexicons", Copy) {
+    from("../nlu/lexicon") { include("*.json") }
+    into("$buildDir/generated/lexicon-assets/lexicon")
+}
+preBuild.dependsOn(copyLexicons)
+
+dependencies {
+    compileOnly(project(":carstubs"))
+    implementation("com.alphacephei:vosk-android:0.3.47")
+    implementation("net.java.dev.jna:jna:5.13.0@aar")
+
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
+}

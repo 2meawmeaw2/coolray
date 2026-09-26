@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gear &amp; drive mode card</string>
+    <string name="card_label">Gear and drive mode</string>
+    <string name="card_gear">Gear</string>
+    <string name="card_mode">Drive mode</string>
+
+    <!-- DriveMode's labels for 0x22010101 / 102 / 103 / 141 -->
+    <string name="mode_eco">Eco</string>
+    <string name="mode_comfort">Comfort</string>
+    <string name="mode_sport">Sport</string>
+    <string name="mode_adaptive">Adaptive</string>
+
+    <string name="notif_channel">Launcher card</string>
+    <string name="notif_title">Showing gear and drive mode on the home screen</string>
+</resources>

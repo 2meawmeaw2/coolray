@@ -1,0 +1,32 @@
+# English (UK). '|' forces a line break.
+view_front	Front view
+view_rear	Rear view
+view_wheels_front	Front wheels
+view_wheels_rear	Rear wheels
+btn_apply	Apply
+btn_dealer_cal	Dealer 360° calibration
+btn_back	Back
+btn_exit	Exit
+btn_retry	Retry
+btn_version	Version
+cal_dealer_title	Dealer calibration
+cal_failed	Calibration failed
+cal_ok	Calibration successful
+cal_version	Version
+view_unavailable	This view is unavailable
+cam360_limited	360° camera limited
+camera_limited	Camera limited
+cam360_uncal	360° camera not calibrated
+pa_fault	Parking assist system fault|Please have it repaired promptly
+pa_fault_front	Front parking assist system fault|Please have it repaired promptly
+pa_fault_rear	Rear parking assist system fault|Please have it repaired promptly
+stop	STOP
+banner	Please check your surroundings to ensure safety
+settings_title	Settings
+settings_tab	360° camera
+set_transparent	Transparent car model
+set_transparent_desc	Shows the car model as transparent so you can see the surroundings
+set_indicator	Indicator activation
+set_indicator_desc	Below 30 km/h, using the indicator stalk opens the 360° view
+set_obstacle	Obstacle activation
+set_obstacle_desc	Below 15 km/h, the 360° view opens automatically near obstacles

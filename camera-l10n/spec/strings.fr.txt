@@ -1,0 +1,32 @@
+# Français. '|' force un retour à la ligne.
+view_front	Vue avant
+view_rear	Vue arrière
+view_wheels_front	Roues avant
+view_wheels_rear	Roues arrière
+btn_apply	Appliquer
+btn_dealer_cal	Calibrage 360° concessionnaire
+btn_back	Retour
+btn_exit	Quitter
+btn_retry	Réessayer
+btn_version	Version
+cal_dealer_title	Calibrage concession
+cal_failed	Échec du calibrage
+cal_ok	Calibrage réussi
+cal_version	Version
+view_unavailable	Cette vue est indisponible
+cam360_limited	Caméra 360°|limitée
+camera_limited	Caméra limitée
+cam360_uncal	Caméra 360° non calibrée
+pa_fault	Défaut de l’aide au stationnement|Faites-la réparer rapidement
+pa_fault_front	Défaut de l’aide au stationnement avant|Faites-la réparer rapidement
+pa_fault_rear	Défaut de l’aide au stationnement arrière|Faites-la réparer rapidement
+stop	STOP
+banner	Veuillez vérifier les alentours pour votre sécurité
+settings_title	Paramètres
+settings_tab	Caméra 360°
+set_transparent	Véhicule transparent
+set_transparent_desc	Affiche le véhicule en transparence pour mieux voir les alentours
+set_indicator	Activation par clignotant
+set_indicator_desc	Sous 30 km/h, actionner le clignotant ouvre la vue 360°
+set_obstacle	Activation par obstacle
+set_obstacle_desc	Sous 15 km/h, la vue 360° s’ouvre automatiquement près d’un obstacle

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overlay for com.ecarx.parking, locale ar. Comment above each entry = target's own value
+     (default config; zh-rCN too when the default is English). Generated once, then hand-maintained. -->
+<resources>
+    <!-- default: ACC激活，系统无法进入 -->
+    <string name="apa_quit_acc">ACC نشط. لا يمكن تفعيل النظام</string>
+    <!-- default: 摄像头受限，系统无法进入 -->
+    <string name="apa_quit_camera_error">أداء الكاميرا محدود. لا يمكن تفعيل النظام</string>
+    <!-- default: 请清洁摄像头 -->
+    <string name="apa_quit_clean_camera">يُرجى تنظيف الكاميرا</string>
+    <!-- default: 关联ECU故障，系统无法进入 -->
+    <string name="apa_quit_ecu_error">عطل في وحدة ECU مرتبطة. لا يمكن تفعيل النظام</string>
+    <!-- default: 天气受限，系统无法进入 -->
+    <string name="apa_quit_heavy_rain">الأحوال الجوية تحدّ من الأداء. لا يمكن تفعيل النظام</string>
+    <!-- default: 超声波雷达受限，系统无法进入 -->
+    <string name="apa_quit_uss_error">أداء حساسات الموجات فوق الصوتية محدود. لا يمكن تفعيل النظام</string>
+    <!-- default: 提供车辆四周360度影像 -->
+    <string name="appwidget_explain">يعرض صورة بزاوية 360° حول المركبة</string>
+    <!-- default: 全景影像 -->
+    <string name="appwidget_text">رؤية 360°</string>
+    <!-- default: 车速过高，全景影像暂时退出 -->
+    <string name="error_over_speed">السرعة مرتفعة جدًا. تم إغلاق الرؤية 360° مؤقتًا</string>
+    <!-- default: 全自动泊车无法开启，请点火 -->
+    <string name="open_apa_acc_off">لا يمكن تشغيل الركن التلقائي. يُرجى تشغيل الإشعال</string>
+    <!-- default: 车速过高，系统无法进入 -->
+    <string name="open_apa_over_speed">السرعة مرتفعة جدًا. لا يمكن تفعيل النظام</string>
+    <!-- default: 请上电后重试 -->
+    <string name="open_error_acc_off">يُرجى تشغيل طاقة المركبة ثم إعادة المحاولة</string>
+    <!-- default: 泊车辅助系统故障，系统无法进入 -->
+    <string name="open_error_apa_error">عطل في نظام مساعدة الركن. لا يمكن تفعيل النظام</string>
+    <!-- default: 全景影像受限 -->
+    <string name="open_error_avm_error">الرؤية 360° محدودة</string>
+    <!-- default: 车速过高，功能不可用 -->
+    <string name="open_error_over_speed">السرعة مرتفعة جدًا. الوظيفة غير متاحة</string>
+    <!-- default: 泊车辅助系统故障，请及时维修 -->
+    <string name="radar_error_all">عطل في نظام مساعدة الركن. يُرجى إصلاحه في أقرب وقت</string>
+    <!-- default: 前泊车辅助系统故障，请及时维修 -->
+    <string name="radar_error_front">عطل في نظام مساعدة الركن الأمامي. يُرجى إصلاحه في أقرب وقت</string>
+    <!-- default: 后泊车辅助系统故障，请及时维修 -->
+    <string name="radar_error_rear">عطل في نظام مساعدة الركن الخلفي. يُرجى إصلاحه في أقرب وقت</string>
+    <!-- default: 泊车辅助系统处于待机状态，请驾驶员注意周围环境 -->
+    <string name="radar_standby">نظام مساعدة الركن في وضع الاستعداد. على السائق الانتباه إلى المحيط</string>
+    <!-- default: 请停车 -->
+    <string name="radar_stop">يُرجى التوقف</string>
+    <!-- default: 360全景 | en: Around View Monitor -->
+    <string name="app_name">رؤية 360°</string>
+</resources>

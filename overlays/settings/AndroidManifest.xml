@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime resource overlay (Android 9). Resource-only: no code, no /system change.
+     Target: com.flyme.auto.settings. Rollback: pm uninstall com.coolray.overlay.settings -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.overlay.settings"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <overlay android:targetPackage="com.flyme.auto.settings" />
+
+    <application
+        android:hasCode="false"
+        android:label="Settings label fixes" />
+</manifest>

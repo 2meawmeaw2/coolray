@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime resource overlay (Android 9). Resource-only: no code, no /system change.
+     Target: com.flyme.auto.customize (themes and wallpapers).
+     Rollback: pm uninstall com.coolray.overlay.customize -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.overlay.customize"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <overlay android:targetPackage="com.flyme.auto.customize" />
+
+    <application
+        android:hasCode="false"
+        android:label="Customize translations" />
+</manifest>

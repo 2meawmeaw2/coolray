@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime resource overlay (Android 9). Resource-only: no code, no /system change.
+     Target: com.android.systemui. AOSP already ships fr/ar for it; this only adds the
+     Flyme additions that show (volume panel labels, theme, quick-settings editor).
+     Rollback: pm uninstall com.coolray.overlay.systemui -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.overlay.systemui"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <overlay android:targetPackage="com.android.systemui" />
+
+    <application
+        android:hasCode="false"
+        android:label="SystemUI translations" />
+</manifest>

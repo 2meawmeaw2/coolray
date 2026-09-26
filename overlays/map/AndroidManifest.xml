@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime resource overlay (Android 9). Resource-only: no code, no /system change.
+     Target: com.geely.map (China-only navigation). Only its NAME is translated: that is what
+     the home screen and app list show. The ~2,000 Chinese strings inside are not worth
+     translating (its map data covers China only).
+     Rollback: pm uninstall com.coolray.overlay.map -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.overlay.map"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <overlay android:targetPackage="com.geely.map" />
+
+    <application
+        android:hasCode="false"
+        android:label="Map name translations" />
+</manifest>

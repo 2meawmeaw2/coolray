@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime resource overlay (Android 9). Resource-only: no code, no /system change.
+     Target: com.geely.controlcenter. Rollback: pm uninstall com.coolray.overlay.controlcenter -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.overlay.controlcenter"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <overlay android:targetPackage="com.geely.controlcenter" />
+
+    <application
+        android:hasCode="false"
+        android:label="Control Center translations" />
+</manifest>

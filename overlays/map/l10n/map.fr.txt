@@ -1,0 +1,5 @@
+app_name = Carte
+product_name = Carte
+common_notifier_map = Carte
+setting_main_text_map = Carte
+setting_navi_setting_map_model = Carte

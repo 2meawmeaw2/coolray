@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overlay for com.geely.linkhmi, locale ar. Comment above each entry = target's own value
+     (default config; zh-rCN too when the default is English). Generated once, then hand-maintained. -->
+<resources>
+    <!-- default: 突破壁垒，打破手机生态 -->
+    <string name="flymelink_card_tips">أي هاتف، بلا حواجز</string>
+    <!-- default: 连接 -->
+    <string name="connection_connect">اتصال</string>
+    <!-- default: 一键连接 -->
+    <string name="connect_once">اتصال سريع</string>
+    <!-- default: Connected | zh-rCN: 已连接 -->
+    <string name="connection_connected">متصل</string>
+</resources>

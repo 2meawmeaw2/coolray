@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overlay for com.ecarx.parking, locale en. Comment above each entry = target's own value
+     (default config; zh-rCN too when the default is English). Generated once, then hand-maintained. -->
+<resources>
+    <!-- default: ACC激活，系统无法进入 -->
+    <string name="apa_quit_acc">ACC is active. System cannot be activated</string>
+    <!-- default: 摄像头受限，系统无法进入 -->
+    <string name="apa_quit_camera_error">Camera limited. System cannot be activated</string>
+    <!-- default: 请清洁摄像头 -->
+    <string name="apa_quit_clean_camera">Please clean the camera</string>
+    <!-- default: 关联ECU故障，系统无法进入 -->
+    <string name="apa_quit_ecu_error">Related ECU fault. System cannot be activated</string>
+    <!-- default: 天气受限，系统无法进入 -->
+    <string name="apa_quit_heavy_rain">Limited by weather. System cannot be activated</string>
+    <!-- default: 超声波雷达受限，系统无法进入 -->
+    <string name="apa_quit_uss_error">Ultrasonic sensors limited. System cannot be activated</string>
+    <!-- default: 提供车辆四周360度影像 -->
+    <string name="appwidget_explain">Shows a 360° view around the vehicle</string>
+    <!-- default: 全景影像 -->
+    <string name="appwidget_text">Around view</string>
+    <!-- default: 车速过高，全景影像暂时退出 -->
+    <string name="error_over_speed">Speed too high. Around view temporarily closed</string>
+    <!-- default: 全自动泊车无法开启，请点火 -->
+    <string name="open_apa_acc_off">Automatic parking cannot be turned on. Please switch on the ignition</string>
+    <!-- default: 车速过高，系统无法进入 -->
+    <string name="open_apa_over_speed">Speed too high. System cannot be activated</string>
+    <!-- default: 请上电后重试 -->
+    <string name="open_error_acc_off">Please power on the vehicle and try again</string>
+    <!-- default: 泊车辅助系统故障，系统无法进入 -->
+    <string name="open_error_apa_error">Parking assist system fault. System cannot be activated</string>
+    <!-- default: 全景影像受限 -->
+    <string name="open_error_avm_error">Around view limited</string>
+    <!-- default: 车速过高，功能不可用 -->
+    <string name="open_error_over_speed">Speed too high. Function unavailable</string>
+    <!-- default: 泊车辅助系统故障，请及时维修 -->
+    <string name="radar_error_all">Parking assist system fault. Please have it repaired promptly</string>
+    <!-- default: 前泊车辅助系统故障，请及时维修 -->
+    <string name="radar_error_front">Front parking assist system fault. Please have it repaired promptly</string>
+    <!-- default: 后泊车辅助系统故障，请及时维修 -->
+    <string name="radar_error_rear">Rear parking assist system fault. Please have it repaired promptly</string>
+    <!-- default: 泊车辅助系统处于待机状态，请驾驶员注意周围环境 -->
+    <string name="radar_standby">Parking assist system on standby. Driver, please watch the surroundings</string>
+    <!-- default: 请停车 -->
+    <string name="radar_stop">Please stop</string>
+</resources>

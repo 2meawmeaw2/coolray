@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime resource overlay (Android 9). Resource-only: no code, no /system change.
+     Target: com.geely.gc.cloudautoclient. Rollback: pm uninstall com.coolray.overlay.cloudauto -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.overlay.cloudauto"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <overlay android:targetPackage="com.geely.gc.cloudautoclient" />
+
+    <application
+        android:hasCode="false"
+        android:label="Cloud card translations" />
+</manifest>

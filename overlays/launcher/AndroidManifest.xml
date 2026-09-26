@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime resource overlay (Android 9). Resource-only: no code, no /system change.
+     Target: com.flyme.auto.launcher, STRINGS ONLY. The card whitelist array belongs to
+     launcher-whitelist/ (a separate overlay); never add arrays here.
+     Rollback: pm uninstall com.coolray.overlay.launcher -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.overlay.launcher"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <overlay android:targetPackage="com.flyme.auto.launcher" />
+
+    <application
+        android:hasCode="false"
+        android:label="Launcher translations" />
+</manifest>

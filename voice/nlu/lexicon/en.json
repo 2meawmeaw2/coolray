@@ -1,0 +1,700 @@
+{
+ "lang": "en",
+ "separators": {
+  "strong": [
+   "and then",
+   "then",
+   "after that",
+   "and also",
+   "also"
+  ],
+  "weak": [
+   "and"
+  ]
+ },
+ "numbers": {
+  "words": {
+   "zero": 0,
+   "one": 1,
+   "two": 2,
+   "three": 3,
+   "four": 4,
+   "five": 5,
+   "six": 6,
+   "seven": 7,
+   "eight": 8,
+   "nine": 9,
+   "ten": 10,
+   "eleven": 11,
+   "twelve": 12,
+   "thirteen": 13,
+   "fourteen": 14,
+   "fifteen": 15,
+   "sixteen": 16,
+   "seventeen": 17,
+   "eighteen": 18,
+   "nineteen": 19,
+   "twenty": 20,
+   "thirty": 30,
+   "forty": 40,
+   "fifty": 50,
+   "sixty": 60,
+   "seventy": 70,
+   "eighty": 80,
+   "ninety": 90,
+   "hundred": 100
+  },
+  "weak": [
+   "one"
+  ],
+  "joiners": [
+   "and"
+  ],
+  "half_after_number": [
+   "and a half",
+   "point five"
+  ]
+ },
+ "intent_order": [
+  "play_text",
+  "seat_massage",
+  "seat_ventilation",
+  "seat_heat",
+  "change_fan_speed",
+  "change_ac_temp",
+  "screen_brightness",
+  "window_control",
+  "trunk_control",
+  "fuel_door_open",
+  "exterior_light_control",
+  "light_control",
+  "drive_mode",
+  "ac_control",
+  "open_app",
+  "media_control"
+ ],
+ "intents": {
+  "play_text": {
+   "any": [
+    "^say_",
+    "^speak_",
+    "^repeat_"
+   ]
+  },
+  "seat_massage": {
+   "any": [
+    "massage"
+   ]
+  },
+  "seat_ventilation": {
+   "all": [
+    [
+     [
+      "ventilat",
+      "cool",
+      "fan_",
+      "air_"
+     ],
+     [
+      "seat"
+     ]
+    ]
+   ]
+  },
+  "seat_heat": {
+   "any": [
+    "defrost",
+    "demist",
+    "defog"
+   ],
+   "all": [
+    [
+     [
+      "heat",
+      "warm"
+     ],
+     [
+      "seat"
+     ]
+    ],
+    [
+     [
+      "heat",
+      "warm"
+     ],
+     [
+      "windscreen",
+      "windshield",
+      "mirror",
+      "rear window",
+      "back window"
+     ]
+    ]
+   ]
+  },
+  "change_fan_speed": {
+   "any": [
+    "fan_",
+    "fans_",
+    "blower",
+    "air flow",
+    "airflow",
+    "blow",
+    "fan speed"
+   ]
+  },
+  "change_ac_temp": {
+   "any": [
+    "degree",
+    "temperature",
+    "warmer",
+    "hotter",
+    "colder",
+    "cooler",
+    "heat_",
+    "heater",
+    "warm_",
+    "cold_",
+    "cool_",
+    "hot_",
+    "freezing"
+   ]
+  },
+  "screen_brightness": {
+   "any": [
+    "screen",
+    "display",
+    "brightness"
+   ]
+  },
+  "window_control": {
+   "any": [
+    "window",
+    "sunroof",
+    "sun roof",
+    "moonroof",
+    "roof",
+    "sunshade",
+    "sun shade",
+    "shade_",
+    "blind",
+    "glass"
+   ]
+  },
+  "trunk_control": {
+   "any": [
+    "trunk",
+    "boot_",
+    "tailgate",
+    "liftgate",
+    "hatch"
+   ]
+  },
+  "fuel_door_open": {
+   "any": [
+    "fuel",
+    "gas cap",
+    "gas door",
+    "gas tank",
+    "petrol",
+    "filler"
+   ]
+  },
+  "exterior_light_control": {
+   "any": [
+    "headlight",
+    "head light",
+    "low beam",
+    "dipped",
+    "parking light",
+    "side light",
+    "sidelight",
+    "position light",
+    "fog"
+   ]
+  },
+  "light_control": {
+   "any": [
+    "light",
+    "lamp",
+    "dome",
+    "reading light"
+   ]
+  },
+  "drive_mode": {
+   "any": [
+    "mode",
+    "sport",
+    "eco_",
+    "economy",
+    "comfort",
+    "dynamic",
+    "adaptive",
+    "smart_"
+   ]
+  },
+  "ac_control": {
+   "any": [
+    "a c_",
+    "ac_",
+    "air con",
+    "aircon",
+    "air conditioning",
+    "air conditioner",
+    "climate",
+    "a slash c"
+   ]
+  },
+  "open_app": {
+   "any": [
+    "spotify",
+    "youtube",
+    "you tube",
+    "youtube music",
+    "you tube music",
+    "navigation",
+    "navigator",
+    "navigate",
+    "map_",
+    "maps",
+    "gps",
+    "waze",
+    "directions",
+    "route",
+    "settings"
+   ]
+  },
+  "media_control": {
+   "any": [
+    "next",
+    "skip",
+    "another song",
+    "previous",
+    "go back a song",
+    "last song",
+    "back a track",
+    "pause",
+    "resume",
+    "unpause",
+    "keep playing"
+   ],
+   "all": [
+    [
+     [
+      "pause",
+      "stop",
+      "turn off",
+      "mute"
+     ],
+     [
+      "music",
+      "song",
+      "track",
+      "tune",
+      "playback"
+     ]
+    ],
+    [
+     [
+      "play",
+      "resume",
+      "continue",
+      "turn on",
+      "start",
+      "put on"
+     ],
+     [
+      "music",
+      "song",
+      "track",
+      "tune",
+      "playback"
+     ]
+    ]
+   ]
+  }
+ },
+ "actions": {
+  "increase": [
+   "increase",
+   "raise",
+   "turn up",
+   "turn it up",
+   "higher",
+   "more_",
+   "stronger",
+   "warmer",
+   "hotter",
+   "boost",
+   "brighter",
+   "faster",
+   "up_"
+  ],
+  "decrease": [
+   "decrease",
+   "lower",
+   "turn down",
+   "turn it down",
+   "reduce",
+   "less_",
+   "weaker",
+   "colder",
+   "cooler",
+   "dim_",
+   "dimmer",
+   "darker",
+   "slower",
+   "down_"
+  ],
+  "set": [
+   "turn on",
+   "switch on",
+   "turn it on",
+   "set_",
+   "put_",
+   "open",
+   "start",
+   "enable",
+   "activate",
+   "make_",
+   "change",
+   "heat_",
+   "warm_",
+   "cool_"
+  ],
+  "unset": [
+   "turn off",
+   "switch off",
+   "turn it off",
+   "close",
+   "stop",
+   "disable",
+   "deactivate",
+   "shut",
+   "cancel",
+   "kill"
+  ]
+ },
+ "intent_actions": {
+  "window_control": {
+   "set": [
+    "open",
+    "lower",
+    "down_",
+    "crack",
+    "vent_"
+   ],
+   "unset": [
+    "close",
+    "raise",
+    "up_",
+    "shut"
+   ]
+  },
+  "seat_heat": {
+   "unset": [
+    "turn off",
+    "switch off",
+    "stop",
+    "disable",
+    "cancel"
+   ],
+   "set": [
+    "heat",
+    "warm",
+    "defrost",
+    "demist",
+    "defog"
+   ]
+  },
+  "seat_ventilation": {
+   "unset": [
+    "turn off",
+    "switch off",
+    "stop",
+    "disable",
+    "cancel"
+   ],
+   "set": [
+    "ventilat",
+    "cool",
+    "fan_"
+   ]
+  },
+  "change_ac_temp": {
+   "decrease": [
+    "colder",
+    "cooler",
+    "cool_",
+    "lower",
+    "decrease",
+    "down_",
+    "i m hot",
+    "too hot"
+   ],
+   "increase": [
+    "warmer",
+    "hotter",
+    "warm_",
+    "heat_",
+    "raise",
+    "increase",
+    "up_",
+    "i m cold",
+    "too cold",
+    "freezing"
+   ]
+  }
+ },
+ "entities": {
+  "degree": [
+   "degree"
+  ],
+  "percent": [
+   "percent",
+   "per cent",
+   "%"
+  ],
+  "max": [
+   "max",
+   "full_",
+   "fully",
+   "all the way",
+   "highest"
+  ],
+  "min": [
+   "min_",
+   "minimum",
+   "lowest"
+  ],
+  "mid": [
+   "half",
+   "halfway",
+   "middle",
+   "medium"
+  ],
+  "left": [
+   "left",
+   "driver"
+  ],
+  "right": [
+   "right",
+   "passenger"
+  ],
+  "front": [
+   "front"
+  ],
+  "rear": [
+   "rear",
+   "back_"
+  ],
+  "all": [
+   "all_",
+   "every",
+   "both"
+  ],
+  "abit": [
+   "a bit",
+   "a little",
+   "slightly",
+   "a crack",
+   "crack"
+  ]
+ },
+ "slots": {
+  "change_fan_speed": {
+   "dir_face": [
+    "face",
+    "upper body",
+    "chest",
+    "vents"
+   ],
+   "dir_feet": [
+    "feet",
+    "foot_",
+    "floor",
+    "legs"
+   ],
+   "dir_windscreen": [
+    "windscreen",
+    "windshield",
+    "window",
+    "glass",
+    "demist"
+   ],
+   "dir_all": [
+    "everywhere",
+    "all vents"
+   ],
+   "dir_combine": [
+    "and_",
+    "plus_",
+    "with"
+   ]
+  },
+  "screen_brightness": {
+   "auto": [
+    "auto"
+   ]
+  },
+  "exterior_light_control": {
+   "headlights": [
+    "headlight",
+    "head light",
+    "low beam",
+    "dipped"
+   ],
+   "parking": [
+    "parking light",
+    "side light",
+    "sidelight",
+    "position light"
+   ],
+   "fog": [
+    "fog"
+   ]
+  },
+  "window_control": {
+   "sunroof": [
+    "sunroof",
+    "sun roof",
+    "moonroof",
+    "roof"
+   ],
+   "curtain": [
+    "sunshade",
+    "sun shade",
+    "shade_",
+    "blind"
+   ],
+   "plural": [
+    "windows"
+   ]
+  },
+  "seat_heat": {
+   "glass": [
+    "windscreen",
+    "windshield",
+    "mirror",
+    "rear window",
+    "back window",
+    "defrost",
+    "demist",
+    "defog"
+   ],
+   "all_seats": [
+    "seats",
+    "both seats"
+   ]
+  },
+  "seat_ventilation": {
+   "all_seats": [
+    "seats",
+    "both seats"
+   ]
+  },
+  "seat_massage": {
+   "type": [
+    "type",
+    "mode",
+    "program"
+   ]
+  },
+  "drive_mode": {
+   "eco": [
+    "eco_",
+    "economy"
+   ],
+   "comfort": [
+    "comfort",
+    "normal"
+   ],
+   "sport": [
+    "sport",
+    "dynamic"
+   ],
+   "adaptive": [
+    "adaptive",
+    "smart_"
+   ]
+  },
+  "media_control": {
+   "next": [
+    "next",
+    "skip",
+    "another song"
+   ],
+   "previous": [
+    "previous",
+    "go back a song",
+    "last song",
+    "back a track"
+   ],
+   "pause": [
+    "pause",
+    "stop",
+    "turn off",
+    "mute",
+    "pause"
+   ],
+   "play": [
+    "play",
+    "resume",
+    "continue",
+    "turn on",
+    "start",
+    "put on",
+    "resume",
+    "unpause",
+    "keep playing"
+   ]
+  },
+  "open_app": {
+   "pause": [
+    "pause",
+    "stop",
+    "turn off",
+    "mute"
+   ]
+  }
+ },
+ "apps": {
+  "youtube_music": [
+   "youtube music",
+   "you tube music"
+  ],
+  "youtube": [
+   "youtube",
+   "you tube"
+  ],
+  "spotify": [
+   "spotify"
+  ],
+  "nav": [
+   "navigation",
+   "navigator",
+   "navigate",
+   "map_",
+   "maps",
+   "gps",
+   "waze",
+   "directions",
+   "route"
+  ],
+  "settings": [
+   "settings"
+  ]
+ },
+ "speech_prefixes": [
+  "say",
+  "speak",
+  "repeat"
+ ],
+ "promote": {
+  "ac_control": {
+   "min": 16,
+   "max": 30,
+   "to": "change_ac_temp"
+  }
+ }
+}

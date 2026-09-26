@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overlay for com.geely.gc.cloudautoclient, locale ar. Comment above each entry = target's own value
+     (default config; zh-rCN too when the default is English). Generated once, then hand-maintained. -->
+<resources>
+    <!-- default: 云端精彩 无限想象 -->
+    <string name="widget_tv_title_normal">متعة لا حدود لها في السحابة</string>
+    <!-- default: 云端精彩无限想象 -->
+    <string name="widget_tv_title_normal_e02">متعة لا حدود لها في السحابة</string>
+    <!-- default: 云端精彩无限想象 -->
+    <string name="widget_tv_title_normal_fly1_9">متعة لا حدود لها في السحابة</string>
+    <!-- default: 云端精彩无限 -->
+    <string name="widget_tv_title_normal_fly2">متعة سحابية بلا حدود</string>
+    <!-- default: 立即登录 -->
+    <string name="widget_tv_title_guest">سجّل الدخول الآن</string>
+</resources>

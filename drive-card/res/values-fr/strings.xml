@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Carte rapport et mode de conduite</string>
+    <string name="card_label">Rapport et mode de conduite</string>
+    <string name="card_gear">Rapport</string>
+    <string name="card_mode">Mode de conduite</string>
+
+    <string name="mode_eco">Éco</string>
+    <string name="mode_comfort">Confort</string>
+    <string name="mode_sport">Sport</string>
+    <string name="mode_adaptive">Adaptatif</string>
+
+    <string name="notif_channel">Carte de l\'écran d\'accueil</string>
+    <string name="notif_title">Affiche le rapport et le mode de conduite sur l\'écran d\'accueil</string>
+</resources>

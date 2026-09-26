@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DAY. Night: values-night/colors.xml. The launcher inflates the card in its
+     own configuration, so these follow the system day/night switch. -->
+<resources>
+    <color name="card_text_primary">#E6000000</color>
+    <color name="card_text_secondary">#66000000</color>
+    <color name="card_divider">#1A000000</color>
+    <!-- The launcher's own card colour. Only for the preview images, never a
+         widget background. -->
+    <color name="card_bg">#F2FFFFFF</color>
+</resources>

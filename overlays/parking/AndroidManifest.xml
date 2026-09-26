@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime resource overlay (Android 9). Resource-only: no code, no /system change.
+     Target: com.ecarx.parking. Rollback: pm uninstall com.coolray.overlay.parking -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.overlay.parking"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <overlay android:targetPackage="com.ecarx.parking" />
+
+    <application
+        android:hasCode="false"
+        android:label="Around View Monitor translations" />
+</manifest>

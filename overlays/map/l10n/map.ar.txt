@@ -1,0 +1,5 @@
+app_name = الخريطة
+product_name = الخريطة
+common_notifier_map = الخريطة
+setting_main_text_map = الخريطة
+setting_navi_setting_map_model = الخريطة

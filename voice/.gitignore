@@ -1,0 +1,6 @@
+.venv/
+models/
+tools/
+bakeoff/recordings/
+bakeoff/out/
+__pycache__/

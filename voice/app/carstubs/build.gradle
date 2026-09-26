@@ -1,0 +1,19 @@
+// Compile-time stand-ins for the car's /system/framework/android.car.jar. Only the
+// signatures matter: at runtime the app links against the car's real library.
+plugins {
+    id("java-library")
+}
+
+def props = new Properties()
+def lp = rootProject.file("local.properties")
+if (lp.exists()) lp.withInputStream { props.load(it) }
+def sdk = props.getProperty("sdk.dir") ?: System.getenv("ANDROID_HOME")
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+dependencies {
+    compileOnly(files("$sdk/platforms/android-34/android.jar"))
+}

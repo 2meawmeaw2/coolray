@@ -13,7 +13,8 @@ Read via `CarPropertyManager` unless noted. See
 |---|---|---|---|
 | Outside temperature | `0x2140A377` | `136` → **28.0 °C** | Formula `(raw - 80) / 2`. Matches the car's own dashboard |
 | Outside temperature (AOSP) | `0x11600703` | `25.0` | A **different sensor** — reads ~3° lower. The dashboard agrees with `0x2140A377`, so prefer that one |
-| Gear | `289408001` | `4` = PARK | `NEUTRAL=1, REVERSE=2, PARK=4, DRIVE=8` |
+| Gear (current) | `0x11400401` | `4` = PARK | `CURRENT_GEAR`. **Use this one.** `NEUTRAL=1, REVERSE=2, PARK=4, DRIVE=8`; `0x10`…`0x200` = gear 1…6 engaged. What DriveMode (`com.bjornfree.drivemode`) and `drive-card/` read |
+| Gear (selection) | `289408001` = `0x11400400` | `4` = PARK; **`0`** in Park on 2026-09-25 | `GEAR_SELECTION`. Not reliable: read `0` while `0x11400401` read `4` |
 | Vehicle speed | `291504647` | `0.0` parked | Float, km/h |
 | HVAC setpoint | `0x15600503` | `17.0` → `23.0` live | **Area 1.** Float °C |
 | HVAC fan | `0x15400500` | `0` → `1` when switched on | Integer |

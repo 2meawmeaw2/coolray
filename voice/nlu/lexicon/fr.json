@@ -1,0 +1,696 @@
+{
+ "lang": "fr",
+ "separators": {
+  "strong": [
+   "puis",
+   "ensuite",
+   "apres ca",
+   "apres",
+   "et puis",
+   "et ensuite",
+   "et aussi"
+  ],
+  "weak": [
+   "et"
+  ]
+ },
+ "numbers": {
+  "words": {
+   "zero": 0,
+   "un": 1,
+   "une": 1,
+   "deux": 2,
+   "trois": 3,
+   "quatre": 4,
+   "cinq": 5,
+   "six": 6,
+   "sept": 7,
+   "huit": 8,
+   "neuf": 9,
+   "dix": 10,
+   "onze": 11,
+   "douze": 12,
+   "treize": 13,
+   "quatorze": 14,
+   "quinze": 15,
+   "seize": 16,
+   "vingt": 20,
+   "vingts": 20,
+   "trente": 30,
+   "quarante": 40,
+   "cinquante": 50,
+   "soixante": 60,
+   "cent": 100
+  },
+  "multipliers": {
+   "vingt": 20,
+   "vingts": 20
+  },
+  "weak": [
+   "un",
+   "une"
+  ],
+  "joiners": [
+   "et"
+  ],
+  "half_after_number": [
+   "et demi",
+   "et demie",
+   "virgule cinq",
+   "point cinq"
+  ]
+ },
+ "intent_order": [
+  "play_text",
+  "seat_massage",
+  "seat_ventilation",
+  "seat_heat",
+  "change_fan_speed",
+  "change_ac_temp",
+  "screen_brightness",
+  "window_control",
+  "trunk_control",
+  "fuel_door_open",
+  "exterior_light_control",
+  "light_control",
+  "drive_mode",
+  "ac_control",
+  "open_app",
+  "media_control"
+ ],
+ "intents": {
+  "play_text": {
+   "any": [
+    "^dis_",
+    "^repete",
+    "^prononce"
+   ]
+  },
+  "seat_massage": {
+   "any": [
+    "massage",
+    "masser"
+   ]
+  },
+  "seat_ventilation": {
+   "all": [
+    [
+     [
+      "ventil",
+      "refroidi",
+      "rafraichi",
+      "clim"
+     ],
+     [
+      "siege",
+      "sieges",
+      "fauteuil",
+      "assise"
+     ]
+    ]
+   ]
+  },
+  "seat_heat": {
+   "any": [
+    "degivr",
+    "desembu",
+    "desembue"
+   ],
+   "all": [
+    [
+     [
+      "chauff",
+      "rechauff"
+     ],
+     [
+      "siege",
+      "sieges",
+      "fauteuil",
+      "assise"
+     ]
+    ],
+    [
+     [
+      "chauff",
+      "rechauff"
+     ],
+     [
+      "pare brise",
+      "parebrise",
+      "retro",
+      "lunette",
+      "glace",
+      "vitre arriere"
+     ]
+    ]
+   ]
+  },
+  "change_fan_speed": {
+   "any": [
+    "ventilateur",
+    "ventilo",
+    "soufflerie",
+    "souffl",
+    "l air_",
+    "de l air_",
+    "debit d air",
+    "flux d air"
+   ]
+  },
+  "change_ac_temp": {
+   "any": [
+    "degre",
+    "temperature",
+    "chaud_",
+    "froid_",
+    "chauffe",
+    "rechauffe",
+    "refroidi",
+    "rafraichi",
+    "frais_",
+    "plus chaud",
+    "plus froid"
+   ]
+  },
+  "screen_brightness": {
+   "any": [
+    "ecran",
+    "luminosite",
+    "afficheur"
+   ]
+  },
+  "window_control": {
+   "any": [
+    "vitre",
+    "fenetre",
+    "glace",
+    "toit",
+    "rideau",
+    "store",
+    "vasistas"
+   ]
+  },
+  "trunk_control": {
+   "any": [
+    "coffre",
+    "hayon",
+    "malle"
+   ]
+  },
+  "fuel_door_open": {
+   "any": [
+    "trappe",
+    "reservoir",
+    "carburant",
+    "essence",
+    "bouchon"
+   ]
+  },
+  "exterior_light_control": {
+   "any": [
+    "phare",
+    "feux",
+    "code_",
+    "codes",
+    "croisement",
+    "veilleuse",
+    "position",
+    "antibrouill",
+    "brouillard"
+   ]
+  },
+  "light_control": {
+   "any": [
+    "lumiere",
+    "plafonnier",
+    "eclairage",
+    "lampe",
+    "liseuse"
+   ]
+  },
+  "drive_mode": {
+   "any": [
+    "mode",
+    "sport",
+    "eco_",
+    "economi",
+    "confort",
+    "dynamique",
+    "adaptati",
+    "intelligent"
+   ]
+  },
+  "ac_control": {
+   "any": [
+    "clim_",
+    "clim ",
+    "clima",
+    "climatis",
+    "air conditionne",
+    "a c_"
+   ]
+  },
+  "open_app": {
+   "any": [
+    "spotify",
+    "youtube",
+    "you tube",
+    "youtube music",
+    "you tube music",
+    "gps",
+    "navig",
+    "carte",
+    "waze",
+    "maps",
+    "itineraire",
+    "trajet",
+    "parametre",
+    "reglages"
+   ]
+  },
+  "media_control": {
+   "any": [
+    "suivant",
+    "suivante",
+    "chanson d apres",
+    "morceau d apres",
+    "passe a la suivante",
+    "zappe",
+    "change de chanson",
+    "precedent",
+    "precedente",
+    "chanson d avant",
+    "morceau d avant",
+    "reviens",
+    "pause",
+    "mets en pause",
+    "reprends",
+    "reprendre la lecture",
+    "lecture_"
+   ],
+   "all": [
+    [
+     [
+      "pause",
+      "arrete",
+      "coupe",
+      "stop",
+      "eteins"
+     ],
+     [
+      "musique",
+      "chanson",
+      "morceau",
+      "titre",
+      "piste",
+      "son_"
+     ]
+    ],
+    [
+     [
+      "joue",
+      "mets",
+      "met_",
+      "lance",
+      "reprends",
+      "remets",
+      "continue",
+      "allume"
+     ],
+     [
+      "musique",
+      "chanson",
+      "morceau",
+      "titre",
+      "piste",
+      "son_"
+     ]
+    ]
+   ]
+  }
+ },
+ "actions": {
+  "increase": [
+   "augment",
+   "plus fort",
+   "plus chaud",
+   "hausse",
+   "monte",
+   "intensifi",
+   "accelere",
+   "davantage",
+   "plus vite",
+   "plus lumineu",
+   "eclaircis"
+  ],
+  "decrease": [
+   "baiss",
+   "diminu",
+   "reduis",
+   "reduire",
+   "moins",
+   "plus froid",
+   "plus doux",
+   "rafraichi",
+   "refroidi",
+   "ralenti",
+   "assombri"
+  ],
+  "set": [
+   "mets",
+   "met_",
+   "mettre",
+   "regle",
+   "allume",
+   "active",
+   "ouvre",
+   "ouvrir",
+   "lance",
+   "demarre",
+   "passe",
+   "fixe",
+   "chauffe",
+   "rechauffe"
+  ],
+  "unset": [
+   "eteins",
+   "eteindre",
+   "eteint",
+   "arrete",
+   "coupe",
+   "desactive",
+   "ferme",
+   "fermer",
+   "enleve",
+   "stop"
+  ]
+ },
+ "intent_actions": {
+  "window_control": {
+   "set": [
+    "ouvr",
+    "baiss",
+    "descend",
+    "entrouvr"
+   ],
+   "unset": [
+    "ferm",
+    "monte",
+    "remonte",
+    "leve"
+   ]
+  },
+  "seat_heat": {
+   "unset": [
+    "eteins",
+    "arrete",
+    "coupe",
+    "desactive",
+    "enleve",
+    "stop"
+   ],
+   "set": [
+    "chauff",
+    "rechauff",
+    "degivr",
+    "desembu"
+   ]
+  },
+  "seat_ventilation": {
+   "unset": [
+    "eteins",
+    "arrete",
+    "coupe",
+    "desactive",
+    "enleve",
+    "stop"
+   ],
+   "set": [
+    "ventil",
+    "refroidi",
+    "rafraichi"
+   ]
+  }
+ },
+ "entities": {
+  "degree": [
+   "degre"
+  ],
+  "percent": [
+   "pour cent",
+   "pourcent",
+   "%"
+  ],
+  "max": [
+   "max",
+   "a fond",
+   "completement",
+   "entierement",
+   "plein_",
+   "au plus fort"
+  ],
+  "min": [
+   "min_",
+   "minimum",
+   "au plus faible"
+  ],
+  "mid": [
+   "moitie",
+   "milieu",
+   "demi_",
+   "a mi_"
+  ],
+  "left": [
+   "gauche",
+   "conducteur",
+   "chauffeur"
+  ],
+  "right": [
+   "droite",
+   "passager"
+  ],
+  "front": [
+   "avant",
+   "devant"
+  ],
+  "rear": [
+   "arriere",
+   "derriere"
+  ],
+  "all": [
+   "tout",
+   "tous",
+   "toutes"
+  ],
+  "abit": [
+   "un peu",
+   "legerement",
+   "entrouv",
+   "un petit peu"
+  ]
+ },
+ "slots": {
+  "change_fan_speed": {
+   "dir_face": [
+    "visage",
+    "figure",
+    "face_",
+    "buste",
+    "aerateurs"
+   ],
+   "dir_feet": [
+    "pieds",
+    "pied_",
+    "en bas",
+    "sol_"
+   ],
+   "dir_windscreen": [
+    "pare brise",
+    "parebrise",
+    "vitre",
+    "en haut"
+   ],
+   "dir_all": [
+    "partout",
+    "tout_",
+    "toutes les"
+   ],
+   "dir_combine": [
+    "et_",
+    "plus_",
+    "avec"
+   ]
+  },
+  "screen_brightness": {
+   "auto": [
+    "auto"
+   ]
+  },
+  "exterior_light_control": {
+   "headlights": [
+    "phare",
+    "code_",
+    "codes",
+    "croisement"
+   ],
+   "parking": [
+    "veilleuse",
+    "position"
+   ],
+   "fog": [
+    "antibrouill",
+    "brouillard"
+   ]
+  },
+  "window_control": {
+   "sunroof": [
+    "toit",
+    "vasistas",
+    "panoram"
+   ],
+   "curtain": [
+    "rideau",
+    "store"
+   ],
+   "plural": [
+    "vitres",
+    "fenetres",
+    "glaces"
+   ]
+  },
+  "seat_heat": {
+   "glass": [
+    "pare brise",
+    "parebrise",
+    "retro",
+    "lunette",
+    "glace",
+    "vitre",
+    "degivr",
+    "desembu"
+   ],
+   "all_seats": [
+    "sieges",
+    "les deux"
+   ]
+  },
+  "seat_ventilation": {
+   "all_seats": [
+    "sieges",
+    "les deux"
+   ]
+  },
+  "seat_massage": {
+   "type": [
+    "type",
+    "mode",
+    "programme"
+   ]
+  },
+  "drive_mode": {
+   "eco": [
+    "eco_",
+    "economi"
+   ],
+   "comfort": [
+    "confort",
+    "normal"
+   ],
+   "sport": [
+    "sport",
+    "dynamique"
+   ],
+   "adaptive": [
+    "adaptati",
+    "intelligent"
+   ]
+  },
+  "media_control": {
+   "next": [
+    "suivant",
+    "suivante",
+    "chanson d apres",
+    "morceau d apres",
+    "passe a la suivante",
+    "zappe",
+    "change de chanson"
+   ],
+   "previous": [
+    "precedent",
+    "precedente",
+    "chanson d avant",
+    "morceau d avant",
+    "reviens"
+   ],
+   "pause": [
+    "pause",
+    "arrete",
+    "coupe",
+    "stop",
+    "eteins",
+    "pause",
+    "mets en pause"
+   ],
+   "play": [
+    "joue",
+    "mets",
+    "met_",
+    "lance",
+    "reprends",
+    "remets",
+    "continue",
+    "allume",
+    "reprends",
+    "reprendre la lecture",
+    "lecture_"
+   ]
+  },
+  "open_app": {
+   "pause": [
+    "pause",
+    "arrete",
+    "coupe",
+    "stop",
+    "eteins"
+   ]
+  }
+ },
+ "apps": {
+  "youtube_music": [
+   "youtube music",
+   "you tube music"
+  ],
+  "youtube": [
+   "youtube",
+   "you tube"
+  ],
+  "spotify": [
+   "spotify"
+  ],
+  "nav": [
+   "gps",
+   "navig",
+   "carte",
+   "waze",
+   "maps",
+   "itineraire",
+   "trajet"
+  ],
+  "settings": [
+   "parametre",
+   "reglages"
+  ]
+ },
+ "speech_prefixes": [
+  "dis",
+  "repete",
+  "prononce"
+ ],
+ "promote": {
+  "ac_control": {
+   "min": 16,
+   "max": 30,
+   "to": "change_ac_temp"
+  }
+ }
+}

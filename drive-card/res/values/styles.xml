@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stock Flyme type: C1.Medium 22 px captions, L2 44 px numerals
+     (docs/LAUNCHER-WIDGETS.md, "Stock look, resolved"). Same styles as the Drive
+     Assist cards so the row reads as one set. Single line + ellipsis: French
+     runs ~25 % longer in a fixed 432 px card. -->
+<resources>
+    <style name="Card">
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="Card.Title">
+        <item name="android:textSize">22dp</item>
+        <item name="android:textColor">@color/card_text_secondary</item>
+    </style>
+
+    <!-- textSize is set per view: 44 for the gear letter, 36 for the mode word -->
+    <style name="Card.Value">
+        <item name="android:textColor">@color/card_text_primary</item>
+        <item name="android:gravity">center_vertical|start</item>
+    </style>
+</resources>

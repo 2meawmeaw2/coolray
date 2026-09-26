@@ -1,0 +1,4 @@
+# pulled from the car (OEM artwork, system fonts) and build output - regenerate with fetch-inputs.sh / build.sh
+orig/
+fonts/
+out/

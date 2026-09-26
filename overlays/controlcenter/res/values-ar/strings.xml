@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overlay for com.geely.controlcenter, locale ar. Comment above each entry = target's own value
+     (default config; zh-rCN too when the default is English). Generated once, then hand-maintained. -->
+<resources>
+    <!-- default: 智能增程 -->
+    <string name="Intelligent_range_extender">موسّع المدى الذكي</string>
+    <!-- default: 请在 P 挡下使用账号功能 -->
+    <string name="can_not_use_account_tip">لا تتوفر ميزات الحساب إلا في وضع P</string>
+    <!-- default: 增程 -->
+    <string name="extended_range">موسّع المدى</string>
+    <!-- default: 正在加载 -->
+    <string name="fa_global_loading">جارٍ التحميل</string>
+    <!-- default: 时 -->
+    <string name="fa_picker_date_time_hour">س</string>
+    <!-- default: 分 -->
+    <string name="fa_picker_date_time_min">د</string>
+    <!-- default: 加载失败，上滑重试 -->
+    <string name="fa_pull_loading_failed">فشل التحميل. اسحب لأعلى لإعادة المحاولة</string>
+    <!-- default: 搜索 -->
+    <string name="fa_search_hint">بحث</string>
+    <!-- default: 底部上滑打开“应用列表” -->
+    <string name="guide_app_list">اسحب من الأسفل لأعلى لفتح قائمة التطبيقات</string>
+    <!-- default: 屏幕左右边缘向内滑动返回上一页 -->
+    <string name="guide_back">اسحب من الحافة اليسرى أو اليمنى إلى الداخل للرجوع</string>
+    <!-- default: 顶部下滑打开“控制中心” -->
+    <string name="guide_control_center">اسحب من الأعلى لأسفل لفتح مركز التحكم</string>
+    <!-- default: 完成 -->
+    <string name="guide_finish">تم</string>
+    <!-- default: 下一步 -->
+    <string name="guide_next">التالي</string>
+    <!-- default: 跳过 -->
+    <string name="guide_skip">تخطي</string>
+    <!-- default: 三指及以上捏合关闭应用 -->
+    <string name="guide_three_finger">اجمع ثلاثة أصابع أو أكثر لإغلاق التطبيق</string>
+    <!-- default: 智能 -->
+    <string name="intelligence">ذكي</string>
+    <!-- default: 运行中 -->
+    <string name="label_space_using">قيد التشغيل</string>
+    <!-- default: 电量低于20%，无法使用该功能 -->
+    <string name="no_power_off_low_battery">البطارية أقل من 20%. لا يمكن استخدام هذه الميزة</string>
+    <!-- default: 暂无通知 -->
+    <string name="notification_no_data_title">لا توجد إشعارات</string>
+    <!-- default: 通知中心 -->
+    <string name="notification_panel_title">مركز الإشعارات</string>
+    <!-- default: 已关闭 -->
+    <string name="notification_setting_close_title">متوقف</string>
+    <!-- default: 已开启 -->
+    <string name="notification_setting_open_title">مفعّل</string>
+    <!-- default: 通知管理 -->
+    <string name="notification_setting_title">إدارة الإشعارات</string>
+    <!-- default: 性能 -->
+    <string name="performance">الأداء</string>
+    <!-- default: 保电优先 -->
+    <string name="priority_for_battery_protection">الحفاظ على الشحن</string>
+    <!-- default: 纯电优先 -->
+    <string name="pure_electric_priority">أولوية الكهرباء</string>
+    <!-- default: 纯电 -->
+    <string name="pure_electricity">كهربائي بالكامل</string>
+    <!-- default: 删除 -->
+    <string name="qs_del">إزالة</string>
+    <!-- default: 行车时无法使用该功能 -->
+    <string name="qs_front_trunk_disable_tips">لا يمكن استخدام هذه الميزة أثناء القيادة</string>
+    <!-- default: 前备箱已开启，请手动关闭 -->
+    <string name="qs_front_trunk_has_open_tips">الصندوق الأمامي مفتوح. يُرجى إغلاقه يدويًا</string>
+    <!-- default: 硬件共享 -->
+    <string name="qs_hardware_sharing">مشاركة الأجهزة</string>
+    <!-- default: 位置已满，请先移除上方卡片 -->
+    <string name="qs_panel_edit_full_toast">لا توجد مساحة. أزل بطاقة من الأعلى أولًا</string>
+    <!-- default: 实况桌面 -->
+    <string name="qs_tile_label_pref_live">سطح المكتب الحي</string>
+    <!-- default: 地图桌面 -->
+    <string name="qs_tile_label_pref_map">سطح مكتب الخريطة</string>
+    <!-- default: 壁纸桌面 -->
+    <string name="qs_tile_label_pref_wallpaper">سطح مكتب الخلفية</string>
+    <!-- default: 后备箱已开启，请手动关闭 -->
+    <string name="qs_trunk_has_open_tips">صندوق الأمتعة مفتوح. يُرجى إغلاقه يدويًا</string>
+    <!-- default: 实况桌面服务已重启 -->
+    <string name="quick_settings_3d_car_tips">تمت إعادة تشغيل خدمة سطح المكتب الحي</string>
+    <!-- default: 自适应巡航 -->
+    <string name="quick_settings_acc">مثبت السرعة التكيفي</string>
+    <!-- default: 氛围灯 -->
+    <string name="quick_settings_ambient_light">الإضاءة المحيطة</string>
+    <!-- default: 辅助泊车 -->
+    <string name="quick_settings_assist_park">مساعد الركن</string>
+    <!-- default: 自动 -->
+    <string name="quick_settings_auto">تلقائي</string>
+    <!-- default: 自动亮度 -->
+    <string name="quick_settings_auto_brightness">السطوع التلقائي</string>
+    <!-- default: 露营空间 -->
+    <string name="quick_settings_camp_des">مساحة التخييم</string>
+    <!-- default: 洗车模式 -->
+    <string name="quick_settings_car_washing_mode">وضع غسيل السيارة</string>
+    <!-- default: 左侧童锁 -->
+    <string name="quick_settings_child_guard_latch_left">قفل الأطفال الأيسر</string>
+    <!-- default: 右侧童锁 -->
+    <string name="quick_settings_child_guard_latch_right">قفل الأطفال الأيمن</string>
+    <!-- default: 自动亮度已关闭 -->
+    <string name="quick_settings_close_auto_brightness_tips">تم إيقاف السطوع التلقائي</string>
+    <!-- default: 关闭电源 -->
+    <string name="quick_settings_display_on_off">إيقاف التشغيل</string>
+    <!-- default: 驾驶模式 -->
+    <string name="quick_settings_drive_mode">وضع القيادة</string>
+    <!-- default: 主驾加热 -->
+    <string name="quick_settings_driver_heater">تدفئة السائق</string>
+    <!-- default: 主驾按摩 -->
+    <string name="quick_settings_driver_massage">تدليك السائق</string>
+    <!-- default: 主驾通风 -->
+    <string name="quick_settings_driver_ventilation">تهوية السائق</string>
+    <!-- default: 车外提示音 -->
+    <string name="quick_settings_external_warning_sound">صوت التنبيه الخارجي</string>
+    <!-- default: 连接手机后即可使用应用接力、应用流转、硬件共享、无界桌面等功能，体验生态互联新生活 -->
+    <string name="quick_settings_flyme_link_tips">صِل هاتفك لاستخدام تتابع التطبيقات ونقل التطبيقات ومشاركة الأجهزة و Super Launcher وغيرها</string>
+    <!-- default: 前备箱 -->
+    <string name="quick_settings_front_trunk">الصندوق الأمامي</string>
+    <!-- default: 油箱口盖 -->
+    <string name="quick_settings_fuel_tank_cap">غطاء خزان الوقود</string>
+    <!-- default: 手套箱 -->
+    <string name="quick_settings_glove_box">صندوق القفازات</string>
+    <!-- default: HUD 调节 | zh-rCN: HUD调节 -->
+    <string name="quick_settings_hud_adjust">ضبط شاشة HUD</string>
+    <!-- default: 智能巡航 -->
+    <string name="quick_settings_icc">مثبت السرعة الذكي</string>
+    <!-- default: 断开连接 -->
+    <string name="quick_settings_link_disconnect">قطع الاتصال</string>
+    <!-- default: 请手动关闭手套箱 -->
+    <string name="quick_settings_manual_close_glove_box_tips">يُرجى إغلاق صندوق القفازات يدويًا</string>
+    <!-- default: 后视镜调节 -->
+    <string name="quick_settings_mirror_adjust">ضبط المرايا</string>
+    <!-- default: 后视镜折叠 -->
+    <string name="quick_settings_mirror_fold">طي المرايا</string>
+    <!-- default: 媒体静音 -->
+    <string name="quick_settings_mute">كتم الوسائط</string>
+    <!-- default: 离车不下电 -->
+    <string name="quick_settings_parking_comfort_mode">إبقاء الطاقة قيد التشغيل</string>
+    <!-- default: 请先关闭情景模式后，再尝试 -->
+    <string name="quick_settings_parking_comfort_open_tips">أوقف وضع المشهد أولًا ثم أعد المحاولة</string>
+    <!-- default: 副驾加热 -->
+    <string name="quick_settings_passenger_heater">تدفئة الراكب</string>
+    <!-- default: 副驾按摩 -->
+    <string name="quick_settings_passenger_massage">تدليك الراكب</string>
+    <!-- default: 副驾通风 -->
+    <string name="quick_settings_passenger_ventilation">تهوية الراكب</string>
+    <!-- default: 全关 -->
+    <string name="quick_settings_reading_lamp_close">إطفاء الكل</string>
+    <!-- default: 全开 -->
+    <string name="quick_settings_reading_lamp_open">تشغيل الكل</string>
+    <!-- default: 休憩空间 -->
+    <string name="quick_settings_rest_des">مساحة الاسترخاء</string>
+    <!-- default: 请先关闭情景模式后，再尝试开启超级续航 -->
+    <string name="quick_settings_scene_mode_open_tips">أوقف وضع المشهد أولًا ثم شغّل وضع المدى الأقصى</string>
+    <!-- default: 屏幕清洁 -->
+    <string name="quick_settings_screen_cleaning">تنظيف الشاشة</string>
+    <!-- default: 存储空间不足，无法截图 -->
+    <string name="quick_settings_screen_sd_full_tips">مساحة التخزين غير كافية لالتقاط الشاشة</string>
+    <!-- default: 该页面不允许屏幕截图 -->
+    <string name="quick_settings_screen_shoot_app_unenable_tips">لا يُسمح بلقطات الشاشة في هذه الصفحة</string>
+    <!-- default: 车辆行驶状态不可使用截屏功能 -->
+    <string name="quick_settings_screen_shoot_tips">لا يمكن التقاط الشاشة أثناء القيادة</string>
+    <!-- default: 屏幕截图 -->
+    <string name="quick_settings_screen_shot">لقطة شاشة</string>
+    <!-- default: 座椅调节 -->
+    <string name="quick_settings_seat_adjust">ضبط المقعد</string>
+    <!-- default: 关闭 -->
+    <string name="quick_settings_seat_level01">إيقاف</string>
+    <!-- default: 高 -->
+    <string name="quick_settings_seat_level02">مرتفع</string>
+    <!-- default: 中 -->
+    <string name="quick_settings_seat_level03">متوسط</string>
+    <!-- default: 低 -->
+    <string name="quick_settings_seat_level04">منخفض</string>
+    <!-- default: 空间音效 -->
+    <string name="quick_settings_sound_field">صوت مجسّم</string>
+    <!-- default: 天窗 -->
+    <string name="quick_settings_sun_roof">فتحة السقف</string>
+    <!-- default: 超级续航 -->
+    <string name="quick_settings_super_endurance">المدى الأقصى</string>
+    <!-- default: 超级续航条件不满足，无法开启 -->
+    <string name="quick_settings_super_endurance_disable_tip">الشروط غير مستوفاة. لا يمكن تشغيل المدى الأقصى</string>
+    <!-- default: 后备箱 -->
+    <string name="quick_settings_trunk">صندوق الأمتعة</string>
+    <!-- default: 哨兵模式 -->
+    <string name="quick_settings_vstd">وضع الحراسة</string>
+    <!-- default: 停车守卫 -->
+    <string name="quick_settings_vstd_low">حارس الركن</string>
+    <!-- default: 天窗遮阳帘 -->
+    <string name="quick_settings_window_pos">ستارة فتحة السقف</string>
+    <!-- default: 无线充电 -->
+    <string name="quick_settings_wireless">الشحن اللاسلكي</string>
+    <!-- default: 油箱口盖已开启，请手动关闭 -->
+    <string name="shortcut_fuel_cap_has_open_tips">غطاء خزان الوقود مفتوح. يُرجى إغلاقه يدويًا</string>
+    <!-- default: 加油口盖已解锁，请打开加油 -->
+    <string name="shortcut_fuel_cap_opened_tips">تم فتح قفل غطاء الوقود. افتحه للتزود بالوقود</string>
+    <!-- default: 请切换到P挡或熄火，按加油开关解锁 -->
+    <string name="shortcut_fuel_cap_unavailable_tips">انقل إلى وضع P أو أوقف المحرك، ثم اضغط زر غطاء الوقود لفتح القفل</string>
+    <!-- default: 空调风量 -->
+    <string name="shortcut_widget_hvac_fan_speed">سرعة المروحة</string>
+    <!-- default: 刚刚 -->
+    <string name="time_format_1">الآن</string>
+    <!-- default: %1d分钟前 -->
+    <string name="time_format_2">منذ %1d دقيقة</string>
+    <!-- default: 请在P挡时使用该功能 -->
+    <string name="tips_display_on_off">لا يمكن استخدام هذه الميزة إلا في وضع P</string>
+    <!-- default: 当前车辆未启动，无法使用此功能 -->
+    <string name="toast_power_off_leave_car">المركبة غير مشغّلة. لا يمكن استخدام هذه الميزة</string>
+    <!-- default: App | zh-rCN: 应用 -->
+    <string name="bar_edit_panel_tab_app">التطبيقات</string>
+    <!-- default: Hvac | zh-rCN: 空调 -->
+    <string name="bar_edit_panel_tab_hvac">التكييف</string>
+    <!-- default: Click or drag the icon above to add to the bottom bar | zh-rCN: 点击或拖动上方图标可添加到底栏 -->
+    <string name="bar_edit_panel_tips">انقر على أيقونة أعلاه أو اسحبها لإضافتها إلى الشريط السفلي</string>
+    <!-- default: Trailer Mode | zh-rCN: 拖车模式 -->
+    <string name="car_mode_trailer">وضع المقطورة</string>
+    <!-- default: USB Device | zh-rCN: USB 设备 -->
+    <string name="default_usb_device">جهاز USB</string>
+    <!-- default: Switching now | zh-rCN: 正在切换 -->
+    <string name="desktop_change_loading">جارٍ التبديل</string>
+    <!-- default: Done | zh-rCN: 完成 -->
+    <string name="done">تم</string>
+    <!-- default: Please edit during P-file | zh-rCN: 请在 P 挡时编辑 -->
+    <string name="editor_unable_enter_tips">لا يمكن التعديل إلا في وضع P</string>
+    <!-- default: This feature cannot be used while driving | zh-rCN: 行车时无法使用该功能 -->
+    <string name="feature_restricted_while_driving">لا يمكن استخدام هذه الميزة أثناء القيادة</string>
+    <!-- default: Frequent operation, please try again later. | zh-rCN: 频繁操作，请稍后重试。 -->
+    <string name="geely_dhu_frequent_operation">عمليات متكررة. يُرجى المحاولة لاحقًا</string>
+    <!-- default: Unknown Singer | zh-rCN: 未知歌手 -->
+    <string name="media_unknown_singer">فنان غير معروف</string>
+    <!-- default: Unknown Song | zh-rCN: 未知歌曲 -->
+    <string name="media_unknown_song">أغنية غير معروفة</string>
+    <!-- default: After resetting, the default factory settings of the current editing page and bottom bar icon will be restored. Reset? | zh-rCN: 重置后将恢复当前编辑页面和底栏图标默认出厂设置。是否重置? -->
+    <string name="msg_reset_confirm_dialog">ستتم استعادة إعدادات المصنع للصفحة الحالية وأيقونات الشريط السفلي. هل تريد إعادة التعيين؟</string>
+    <!-- default: Navigation bar Edge Panel -->
+    <string name="nav_bar_edge_panel">اللوحة الجانبية لشريط التنقل</string>
+    <!-- default: Net Sharing | zh-rCN: 网络共享 -->
+    <string name="net_sharing">مشاركة الشبكة</string>
+    <!-- default: Edit | zh-rCN: 编辑 -->
+    <string name="panel_edit_tips">تعديل</string>
+    <!-- default: Removed | zh-rCN: 移除 -->
+    <string name="push_off_usb">تمت الإزالة</string>
+    <!-- default: Done | zh-rCN: 完成 -->
+    <string name="qs_customization_done">تم</string>
+    <!-- default: Reset | zh-rCN: 重置 -->
+    <string name="qs_customization_to_reset">إعادة تعيين</string>
+    <!-- default: Click + or drag the card below to add it to the control center | zh-rCN: 点击或拖动下方卡片可添加到控制中心 -->
+    <string name="qs_panel_edit_tips">انقر على + أو اسحب بطاقة من الأسفل لإضافتها إلى مركز التحكم</string>
+    <!-- default: dark mode | zh-rCN: 深色模式 -->
+    <string name="quick_settings_dark">الوضع الداكن</string>
+    <!-- default: light mode | zh-rCN: 浅色模式 -->
+    <string name="quick_settings_day">الوضع الفاتح</string>
+    <!-- default: Dynamic | zh-rCN: 运动 -->
+    <string name="quick_settings_qs_drive_mode_dynamic">ديناميكي</string>
+    <!-- default: Eco | zh-rCN: 节能 -->
+    <string name="quick_settings_qs_drive_mode_eco">اقتصادي</string>
+    <!-- default: Intelligence | zh-rCN: 智能 -->
+    <string name="quick_settings_qs_drive_mode_intelligence">ذكي</string>
+    <!-- default: Normal | zh-rCN: 舒适 -->
+    <string name="quick_settings_qs_drive_mode_normal">مريح</string>
+    <!-- default: Reset | zh-rCN: 重置 -->
+    <string name="reset">إعادة تعيين</string>
+    <!-- default: Add failed | zh-rCN: 添加失败 -->
+    <string name="shortcut_add_fail">فشلت الإضافة</string>
+    <!-- default: The position is full, please remove the bottom bar icon first | zh-rCN: 位置已满，请先移除底栏图标 -->
+    <string name="shortcut_add_full">لا توجد مساحة. أزل أيقونة من الشريط السفلي أولًا</string>
+    <!-- default: Music | zh-rCN: 音乐 -->
+    <string name="smart_bar_media_open_music">الموسيقى</string>
+    <!-- default: camping space | zh-rCN: 露营空间 -->
+    <string name="smartbar_camping_name">مساحة التخييم</string>
+    <!-- default: back | zh-rCN: 回到 -->
+    <string name="smartbar_go_text">"العودة إلى "</string>
+    <!-- default: desktop | zh-rCN: 桌面 -->
+    <string name="smartbar_home_name">الرئيسية</string>
+    <!-- default: quit | zh-rCN: 退出 -->
+    <string name="smartbar_quit">"الخروج من "</string>
+    <!-- default: relax space | zh-rCN: 休憩空间 -->
+    <string name="smartbar_relax_name">مساحة الاسترخاء</string>
+    <!-- default: Off | zh-rCN: 关闭 -->
+    <string name="switch_bar_off">إيقاف</string>
+    <!-- default: On | zh-rCN: 开启 -->
+    <string name="switch_bar_on">تشغيل</string>
+    <!-- default: Unavailable | zh-rCN: 不可用 -->
+    <string name="tile_unavailable">غير متاح</string>
+    <!-- default: AM | zh-rCN: 上午 -->
+    <string name="time_flag_am">ص</string>
+    <!-- default: PM | zh-rCN: 下午 -->
+    <string name="time_flag_pm">م</string>
+    <!-- default: Reset Settings | zh-rCN: 重置设置 -->
+    <string name="title_reset_confirm_dialog">إعادة تعيين الإعدادات</string>
+    <!-- default: USB device unplugged | zh-rCN: USB 设备已拔出 -->
+    <string name="usb_device_detach">تم فصل جهاز USB</string>
+    <!-- default: USB device removed | zh-rCN: USB 设备已移除 -->
+    <string name="usb_device_exit">تمت إزالة جهاز USB</string>
+    <!-- default: A USB storage device has been inserted | zh-rCN: 已插入 USB 设备 -->
+    <string name="usb_device_inserted">تم إدخال جهاز تخزين USB</string>
+    <!-- default: Loading | zh-rCN: 正在加载 -->
+    <string name="usb_device_loading">جارٍ التحميل</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overlay for com.flyme.auto.systemuiplugin, locale en. Comment above each entry = target's own value
+     (default config; zh-rCN too when the default is English). Generated once, then hand-maintained. -->
+<resources>
+    <!-- default: back | zh-rCN: return to -->
+    <string name="smartbar_go_text">"Back to "</string>
+    <!-- default: desktop -->
+    <string name="smartbar_home_name">Home</string>
+</resources>

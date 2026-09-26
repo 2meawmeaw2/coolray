@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime resource overlay (Android 9). Resource-only: no code, no /system change.
+     Target: com.flyme.auto.hvac (climate screen). Rollback: pm uninstall com.coolray.overlay.hvac -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.overlay.hvac"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <overlay android:targetPackage="com.flyme.auto.hvac" />
+
+    <application
+        android:hasCode="false"
+        android:label="Climate translations" />
+</manifest>

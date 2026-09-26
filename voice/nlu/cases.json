@@ -1,0 +1,1398 @@
+[
+ {
+  "lang": "ar-DZ",
+  "text": "شعل الكليم",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "طفي الكليماتيزور",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "unset"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حل الكليم",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "دير الكليم على اثنين و عشرين",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "action": "set",
+     "value": 22,
+     "unit": "degree"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "ديرلي الدرجة زوج و عشرين",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "action": "set",
+     "value": 22,
+     "unit": "degree"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حط لا كليم vingt deux",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "value": 22,
+     "unit": "degree"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "دير عشرين درجة و نص",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "value": 20.5,
+     "unit": "degree"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "سخن شوية",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "action": "increase"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "برد شوية",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "action": "decrease"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "راني بردان",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "action": "increase"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "زيد الريح",
+  "expect": [
+   {
+    "intent": "change_fan_speed",
+    "entities": {
+     "action": "increase"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "نقص الفونتيلاتور",
+  "expect": [
+   {
+    "intent": "change_fan_speed",
+    "entities": {
+     "action": "decrease"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "دير الريح على الباربريز",
+  "expect": [
+   {
+    "intent": "change_fan_speed",
+    "entities": {
+     "dir_windscreen": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "دير الهوا على الوجه و الرجلين",
+  "expect": [
+   {
+    "intent": "change_fan_speed",
+    "entities": {
+     "dir_face": true,
+     "dir_feet": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حل الطاقة تاعي",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "set",
+     "direction": "left"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "هبط الطاقة اللي جنبي",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "set",
+     "direction": "right"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "سكر الطاقات قاع",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "unset",
+     "direction": "both",
+     "position": "both",
+     "plural": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "بلع الفيترات",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "unset",
+     "plural": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حل الطاقة شوية",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "set",
+     "abit": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حل الطاقة للنص",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "set",
+     "value": 50,
+     "unit": "percent"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حل الطاقة اللور اليمين",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "position": "rear",
+     "direction": "right"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حل التوا",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "set",
+     "sunroof": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "سكر الريدو",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "unset",
+     "curtain": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "سخن الكرسي تاعي",
+  "expect": [
+   {
+    "intent": "seat_heat",
+    "entities": {
+     "action": "set",
+     "direction": "left"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "طفي الشوفاج تاع الكرسي",
+  "expect": [
+   {
+    "intent": "seat_heat",
+    "entities": {
+     "action": "unset"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "سخن الزاج اللور",
+  "expect": [
+   {
+    "intent": "seat_heat",
+    "entities": {
+     "glass": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "برد البلاصة تاع جنبي",
+  "expect": [
+   {
+    "intent": "seat_ventilation",
+    "entities": {
+     "action": "set",
+     "direction": "right"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "شعل الماساج",
+  "expect": [
+   {
+    "intent": "seat_massage",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حل الكوفر",
+  "expect": [
+   {
+    "intent": "trunk_control",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "سكر الكوفر",
+  "expect": [
+   {
+    "intent": "trunk_control",
+    "entities": {
+     "action": "unset"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "شعل الفار",
+  "expect": [
+   {
+    "intent": "exterior_light_control",
+    "entities": {
+     "action": "set",
+     "headlights": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "طفي الضباب",
+  "expect": [
+   {
+    "intent": "exterior_light_control",
+    "entities": {
+     "action": "unset",
+     "fog": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "شعل الضو",
+  "expect": [
+   {
+    "intent": "exterior_light_control",
+    "entities": {
+     "action": "set",
+     "headlights": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "شعل الضو تاع الداخل",
+  "expect": [
+   {
+    "intent": "light_control",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "زيد الضو تاع الاكران",
+  "expect": [
+   {
+    "intent": "screen_brightness",
+    "entities": {
+     "action": "increase"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "ضوي الشاشة",
+  "expect": [
+   {
+    "intent": "screen_brightness",
+    "entities": {
+     "action": "increase"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "دير مود سبور",
+  "expect": [
+   {
+    "intent": "drive_mode",
+    "entities": {
+     "sport": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حل الخريطة",
+  "expect": [
+   {
+    "intent": "open_app",
+    "entities": {
+     "app": "nav"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "شعل الموزيك",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "play": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حل البوشون تاع ليصانص",
+  "expect": [
+   {
+    "intent": "fuel_door_open",
+    "entities": {}
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "قول صباح الخير",
+  "expect": [
+   {
+    "intent": "play_text",
+    "entities": {
+     "speech": "صباح الخير"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "شعل الكليم و سكر الطاقات",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "set"
+    }
+   },
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "unset"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "شعل الكليم وسكر الطاقات",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "set"
+    }
+   },
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "unset"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "شعل الكليم من بعد ديرها عشرين",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "set"
+    }
+   },
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "value": 20
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "allume la clim",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "ouvre la vitre",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "allume la clim",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "éteins la climatisation",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "unset"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "mets la température à vingt-deux degrés",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "value": 22,
+     "unit": "degree"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "règle la clim sur vingt et un",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "value": 21
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "vingt et un degrés et demi",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "value": 21.5
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "plus chaud",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "action": "increase"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "un peu plus froid",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "action": "decrease",
+     "abit": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "augmente le ventilateur",
+  "expect": [
+   {
+    "intent": "change_fan_speed",
+    "entities": {
+     "action": "increase"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "souffle sur le pare-brise",
+  "expect": [
+   {
+    "intent": "change_fan_speed",
+    "entities": {
+     "dir_windscreen": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "ouvre la vitre conducteur",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "set",
+     "direction": "left"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "ferme toutes les vitres",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "unset",
+     "plural": true,
+     "direction": "both"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "ouvre la fenêtre à moitié",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "value": 50
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "ouvre le toit ouvrant",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "sunroof": true,
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "chauffe le siège passager",
+  "expect": [
+   {
+    "intent": "seat_heat",
+    "entities": {
+     "action": "set",
+     "direction": "right"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "ventile mon siège",
+  "expect": [
+   {
+    "intent": "seat_ventilation",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "lance le massage",
+  "expect": [
+   {
+    "intent": "seat_massage",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "ouvre le coffre",
+  "expect": [
+   {
+    "intent": "trunk_control",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "allume les phares",
+  "expect": [
+   {
+    "intent": "exterior_light_control",
+    "entities": {
+     "headlights": true,
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "augmente la luminosité de l'écran",
+  "expect": [
+   {
+    "intent": "screen_brightness",
+    "entities": {
+     "action": "increase"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "mode sport",
+  "expect": [
+   {
+    "intent": "drive_mode",
+    "entities": {
+     "sport": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "ouvre le gps",
+  "expect": [
+   {
+    "intent": "open_app",
+    "entities": {
+     "app": "nav"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "ouvre la trappe à carburant",
+  "expect": [
+   {
+    "intent": "fuel_door_open",
+    "entities": {}
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "allume la clim puis ferme les vitres",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "set"
+    }
+   },
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "unset"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "turn on the AC",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "turn off the air conditioning",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "unset"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "set the temperature to twenty two",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "value": 22,
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "set the AC to 21",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "value": 21,
+     "unit": "degree"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "make it warmer",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "action": "increase"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "a bit cooler",
+  "expect": [
+   {
+    "intent": "change_ac_temp",
+    "entities": {
+     "action": "decrease"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "fan speed up",
+  "expect": [
+   {
+    "intent": "change_fan_speed",
+    "entities": {
+     "action": "increase"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "blow the air on the windscreen",
+  "expect": [
+   {
+    "intent": "change_fan_speed",
+    "entities": {
+     "dir_windscreen": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "open the driver's window",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "set",
+     "direction": "left"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "close all the windows",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "unset",
+     "plural": true,
+     "direction": "both"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "open the window halfway",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "value": 50
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "open the sunroof",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "sunroof": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "heat the driver's seat",
+  "expect": [
+   {
+    "intent": "seat_heat",
+    "entities": {
+     "action": "set",
+     "direction": "left"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "turn on seat massage",
+  "expect": [
+   {
+    "intent": "seat_massage",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "open the trunk",
+  "expect": [
+   {
+    "intent": "trunk_control",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "turn on the headlights",
+  "expect": [
+   {
+    "intent": "exterior_light_control",
+    "entities": {
+     "headlights": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "make the screen brighter",
+  "expect": [
+   {
+    "intent": "screen_brightness",
+    "entities": {
+     "action": "increase"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "eco mode",
+  "expect": [
+   {
+    "intent": "drive_mode",
+    "entities": {
+     "eco": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "open the navigation",
+  "expect": [
+   {
+    "intent": "open_app",
+    "entities": {
+     "app": "nav"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "turn on the AC and close the windows",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "set"
+    }
+   },
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "unset"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "say hello world",
+  "expect": [
+   {
+    "intent": "play_text",
+    "entities": {
+     "speech": "hello world"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حل سبوتيفاي",
+  "expect": [
+   {
+    "intent": "open_app",
+    "entities": {
+     "app": "spotify"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "شغل يوتيوب",
+  "expect": [
+   {
+    "intent": "open_app",
+    "entities": {
+     "app": "youtube"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "شغل الموزيك في يوتيوب ميوزيك",
+  "expect": [
+   {
+    "intent": "open_app",
+    "entities": {
+     "app": "youtube_music"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حبس الموزيك",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "pause": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حط الاغنية الجاية",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "next": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "بدل الشونسون",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "next": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "رجعلي الاغنية اللي فاتت",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "previous": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "كمل الموزيك",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "play": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "chanson suivante",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "next": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "ouvre spotify",
+  "expect": [
+   {
+    "intent": "open_app",
+    "entities": {
+     "app": "spotify"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "mets youtube music",
+  "expect": [
+   {
+    "intent": "open_app",
+    "entities": {
+     "app": "youtube_music"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "chanson suivante",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "next": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "morceau précédent",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "previous": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "mets la musique en pause",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "pause": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "text": "reprends la musique",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "play": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "open spotify",
+  "expect": [
+   {
+    "intent": "open_app",
+    "entities": {
+     "app": "spotify"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "open youtube",
+  "expect": [
+   {
+    "intent": "open_app",
+    "entities": {
+     "app": "youtube"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "next song",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "next": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "previous track",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "previous": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "pause the music",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "pause": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "play some music",
+  "expect": [
+   {
+    "intent": "media_control",
+    "entities": {
+     "play": true
+    }
+   }
+  ]
+ }
+]

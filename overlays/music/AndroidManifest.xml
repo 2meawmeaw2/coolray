@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime resource overlay (Android 9). Resource-only: no code, no /system change.
+     Target: com.flyme.auto.music (QQ Music, and the home screen's music card).
+     Voice phrases (vr_*), QQ login error codes (wns_*) and debug strings are left alone.
+     Rollback: pm uninstall com.coolray.overlay.music -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.overlay.music"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <overlay android:targetPackage="com.flyme.auto.music" />
+
+    <application
+        android:hasCode="false"
+        android:label="Music translations" />
+</manifest>

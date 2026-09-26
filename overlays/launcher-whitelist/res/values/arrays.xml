@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- An overlay replaces the whole array, so the launcher's nine original entries
+         are repeated verbatim first. Read from launcher 1.0.20250226G(72) on
+         2026-09-25. Two of them carry a stray space in the stock build
+         (HarmanWidget, WanosAppWidget); it is kept, not fixed. -->
+    <string-array name="all_aicy_widget_whitelist">
+        <item>com.flyme.auto.launcher/com.flyme.auto.launcher.widget.RecentApplicationWidget</item>
+        <item>com.geely.linkhmi/com.flyme.linkUnion.carUi.appwidget.AicyAppWidget</item>
+        <item>com.flyme.auto.music/com.flyme.auto.music.ui.appwidget.MusicRecommendWidget</item>
+        <item>com.flyme.auto.hvac/com.flyme.auto.hvac.widgets.SeatMassageWidgetProvider</item>
+        <item>com.flyme.auto.energy/com.flyme.auto.energy.appwidget.DischargingAppWidget</item>
+        <item>com.flyme.auto.music/com.flyme.auto.music.ui.appwidget.MusicLinkWidget</item>
+        <item>com.flyme.auto.localmusic.usb/com.flyme.auto.localmusic.ui.appwidget. HarmanWidget</item>
+        <item>com.wanos.media/com.wanos.media. WanosAppWidget</item>
+        <item>com.geely.gc.cloudautoclient/com.geely.gc.cloudautoclient.CloudWidgetProvider</item>
+
+        <!-- F4: the stock tyre-pressure card, present in Settings but not whitelisted. -->
+        <item>com.flyme.auto.settings/com.flyme.auto.settings.receiver.TirePressureWidget</item>
+
+        <!-- F1-F3: Drive Assist cards (PLAN.md). Harmless until drivemem ships them,
+             the same way the energy entry above is harmless on a petrol car. -->
+        <item>com.geely.drivemem/com.geely.drivemem.widget.FuelWidget</item>
+        <item>com.geely.drivemem/com.geely.drivemem.widget.ClimateWidget</item>
+        <item>com.geely.drivemem/com.geely.drivemem.widget.TripWidget</item>
+
+        <!-- Gear + drive mode card, a standalone app: drive-card/ in this repo. -->
+        <item>com.coolray.drivecard/com.coolray.drivecard.DriveCardWidget</item>
+    </string-array>
+</resources>

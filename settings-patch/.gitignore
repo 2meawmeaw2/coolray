@@ -1,0 +1,3 @@
+# pulled from the car (the OEM's Settings app) and build output - regenerate with fetch-inputs.sh / build.sh
+in/
+out/

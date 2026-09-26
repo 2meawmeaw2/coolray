@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overlay for com.ecarx.parking, locale fr. Comment above each entry = target's own value
+     (default config; zh-rCN too when the default is English). Generated once, then hand-maintained. -->
+<resources>
+    <!-- default: ACC激活，系统无法进入 -->
+    <string name="apa_quit_acc">ACC actif. Activation du système impossible</string>
+    <!-- default: 摄像头受限，系统无法进入 -->
+    <string name="apa_quit_camera_error">Caméra limitée. Activation du système impossible</string>
+    <!-- default: 请清洁摄像头 -->
+    <string name="apa_quit_clean_camera">Veuillez nettoyer la caméra</string>
+    <!-- default: 关联ECU故障，系统无法进入 -->
+    <string name="apa_quit_ecu_error">Défaut d\'un calculateur associé. Activation du système impossible</string>
+    <!-- default: 天气受限，系统无法进入 -->
+    <string name="apa_quit_heavy_rain">Conditions météo limitantes. Activation du système impossible</string>
+    <!-- default: 超声波雷达受限，系统无法进入 -->
+    <string name="apa_quit_uss_error">Capteurs à ultrasons limités. Activation du système impossible</string>
+    <!-- default: 提供车辆四周360度影像 -->
+    <string name="appwidget_explain">Affiche une vue à 360° autour du véhicule</string>
+    <!-- default: 全景影像 -->
+    <string name="appwidget_text">Vue 360°</string>
+    <!-- default: 车速过高，全景影像暂时退出 -->
+    <string name="error_over_speed">Vitesse trop élevée. Vue 360° temporairement fermée</string>
+    <!-- default: 全自动泊车无法开启，请点火 -->
+    <string name="open_apa_acc_off">Impossible d\'activer le stationnement automatique. Mettez le contact</string>
+    <!-- default: 车速过高，系统无法进入 -->
+    <string name="open_apa_over_speed">Vitesse trop élevée. Activation du système impossible</string>
+    <!-- default: 请上电后重试 -->
+    <string name="open_error_acc_off">Mettez le véhicule sous tension et réessayez</string>
+    <!-- default: 泊车辅助系统故障，系统无法进入 -->
+    <string name="open_error_apa_error">Défaut du système d\'aide au stationnement. Activation impossible</string>
+    <!-- default: 全景影像受限 -->
+    <string name="open_error_avm_error">Vue 360° limitée</string>
+    <!-- default: 车速过高，功能不可用 -->
+    <string name="open_error_over_speed">Vitesse trop élevée. Fonction indisponible</string>
+    <!-- default: 泊车辅助系统故障，请及时维修 -->
+    <string name="radar_error_all">Défaut du système d\'aide au stationnement. Faites-le réparer rapidement</string>
+    <!-- default: 前泊车辅助系统故障，请及时维修 -->
+    <string name="radar_error_front">Défaut de l\'aide au stationnement avant. Faites-la réparer rapidement</string>
+    <!-- default: 后泊车辅助系统故障，请及时维修 -->
+    <string name="radar_error_rear">Défaut de l\'aide au stationnement arrière. Faites-la réparer rapidement</string>
+    <!-- default: 泊车辅助系统处于待机状态，请驾驶员注意周围环境 -->
+    <string name="radar_standby">Aide au stationnement en veille. Conducteur, surveillez les abords du véhicule</string>
+    <!-- default: 请停车 -->
+    <string name="radar_stop">Arrêtez-vous</string>
+    <!-- default: 360全景 | en: Around View Monitor -->
+    <string name="app_name">Vue 360°</string>
+</resources>

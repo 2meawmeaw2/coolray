@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overlay for com.flyme.auto.settings, locale en. Comment above each entry = target's own value
+     (default config; zh-rCN too when the default is English). Generated once, then hand-maintained. -->
+<resources>
+    <!-- default: Spatial sound effects -->
+    <string name="space_effect">3D audio</string>
+    <!-- default: Mileage statistics -->
+    <string name="trip_statistics">Trip stats</string>
+    <!-- default: Automatic parking -->
+    <string name="auto_hold_title_live">Auto Hold</string>
+</resources>

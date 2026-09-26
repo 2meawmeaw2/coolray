@@ -1,0 +1,3 @@
+out/
+# the root .gitignore drops *.png; the card previews are sources
+!res/**/*.png

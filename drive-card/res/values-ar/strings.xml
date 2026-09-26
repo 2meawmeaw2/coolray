@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">بطاقة ناقل الحركة ووضع القيادة</string>
+    <string name="card_label">ناقل الحركة ووضع القيادة</string>
+    <string name="card_gear">ناقل الحركة</string>
+    <string name="card_mode">وضع القيادة</string>
+
+    <string name="mode_eco">اقتصادي</string>
+    <string name="mode_comfort">مريح</string>
+    <string name="mode_sport">رياضي</string>
+    <string name="mode_adaptive">تكيفي</string>
+
+    <string name="notif_channel">بطاقة الشاشة الرئيسية</string>
+    <string name="notif_title">يعرض ناقل الحركة ووضع القيادة على الشاشة الرئيسية</string>
+</resources>

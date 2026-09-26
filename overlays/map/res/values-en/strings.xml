@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overlay for com.geely.map, locale en. These four are Chinese (地图) even under en-GB;
+     app_name already has the app's own English "Map". -->
+<resources>
+    <string name="product_name">Map</string>
+    <string name="common_notifier_map">Map</string>
+    <string name="setting_main_text_map">Map</string>
+    <string name="setting_navi_setting_map_model">Map</string>
+</resources>

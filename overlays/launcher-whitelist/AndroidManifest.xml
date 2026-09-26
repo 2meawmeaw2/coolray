@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resource-only overlay on the stock Flyme launcher. It replaces one array,
+     all_aicy_widget_whitelist, so extra AppWidgets appear in the launcher's own
+     card edit mode. No code, no /system change; `pm uninstall` reverts it. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.overlay.launcher.whitelist"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <overlay android:targetPackage="com.flyme.auto.launcher" />
+
+    <application
+        android:hasCode="false"
+        android:label="Launcher card whitelist" />
+</manifest>

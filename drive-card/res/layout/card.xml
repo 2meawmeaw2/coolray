@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 432 x 144 px card, density 160 so 1dp = 1px. No root background: the
+     launcher paints the card. RemoteViews-safe views only, start/end only (RTL).
+     Also the initialLayout, so both values start as "—". Geometry is mirrored
+     by tools/RenderPreview.java; change both together. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="40dp"
+    android:paddingEnd="40dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="88dp"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Card.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/card_gear" />
+
+        <TextView
+            android:id="@+id/card_gear"
+            style="@style/Card.Value"
+            android:layout_width="wrap_content"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:textSize="44dp"
+            android:text="—" />
+    </LinearLayout>
+
+    <!-- 1 x 48 divider as on the stock Music card; a TextView because a plain
+         View is not a RemoteViews class on Android 9 -->
+    <TextView
+        android:layout_width="1dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:background="@color/card_divider"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Card.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/card_mode" />
+
+        <TextView
+            android:id="@+id/card_mode"
+            style="@style/Card.Value"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:textSize="36dp"
+            android:text="—" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overlay for com.geely.controlcenter, locale en. Comment above each entry = target's own value
+     (default config; zh-rCN too when the default is English). Generated once, then hand-maintained. -->
+<resources>
+    <!-- default: 智能增程 -->
+    <string name="Intelligent_range_extender">Smart range extender</string>
+    <!-- default: 请在 P 挡下使用账号功能 -->
+    <string name="can_not_use_account_tip">Account features are only available in P</string>
+    <!-- default: 增程 -->
+    <string name="extended_range">Range extender</string>
+    <!-- default: 正在加载 -->
+    <string name="fa_global_loading">Loading</string>
+    <!-- default: 时 -->
+    <string name="fa_picker_date_time_hour">h</string>
+    <!-- default: 分 -->
+    <string name="fa_picker_date_time_min">min</string>
+    <!-- default: 加载失败，上滑重试 -->
+    <string name="fa_pull_loading_failed">Loading failed. Swipe up to retry</string>
+    <!-- default: 搜索 -->
+    <string name="fa_search_hint">Search</string>
+    <!-- default: 底部上滑打开“应用列表” -->
+    <string name="guide_app_list">Swipe up from the bottom to open the app list</string>
+    <!-- default: 屏幕左右边缘向内滑动返回上一页 -->
+    <string name="guide_back">Swipe in from the left or right edge to go back</string>
+    <!-- default: 顶部下滑打开“控制中心” -->
+    <string name="guide_control_center">Swipe down from the top to open Control Centre</string>
+    <!-- default: 完成 -->
+    <string name="guide_finish">Done</string>
+    <!-- default: 下一步 -->
+    <string name="guide_next">Next</string>
+    <!-- default: 跳过 -->
+    <string name="guide_skip">Skip</string>
+    <!-- default: 三指及以上捏合关闭应用 -->
+    <string name="guide_three_finger">Pinch with three or more fingers to close an app</string>
+    <!-- default: 智能 -->
+    <string name="intelligence">Intelligence</string>
+    <!-- default: 运行中 -->
+    <string name="label_space_using">Running</string>
+    <!-- default: 电量低于20%，无法使用该功能 -->
+    <string name="no_power_off_low_battery">Battery below 20%. This feature cannot be used</string>
+    <!-- default: 暂无通知 -->
+    <string name="notification_no_data_title">No notifications</string>
+    <!-- default: 通知中心 -->
+    <string name="notification_panel_title">Notifications</string>
+    <!-- default: 已关闭 -->
+    <string name="notification_setting_close_title">Off</string>
+    <!-- default: 已开启 -->
+    <string name="notification_setting_open_title">On</string>
+    <!-- default: 通知管理 -->
+    <string name="notification_setting_title">Notification settings</string>
+    <!-- default: 性能 -->
+    <string name="performance">Performance</string>
+    <!-- default: 保电优先 -->
+    <string name="priority_for_battery_protection">Battery hold</string>
+    <!-- default: 纯电优先 -->
+    <string name="pure_electric_priority">EV priority</string>
+    <!-- default: 纯电 -->
+    <string name="pure_electricity">Pure EV</string>
+    <!-- default: 删除 -->
+    <string name="qs_del">Remove</string>
+    <!-- default: 行车时无法使用该功能 -->
+    <string name="qs_front_trunk_disable_tips">This feature cannot be used while driving</string>
+    <!-- default: 前备箱已开启，请手动关闭 -->
+    <string name="qs_front_trunk_has_open_tips">Front boot is open. Please close it manually</string>
+    <!-- default: 硬件共享 -->
+    <string name="qs_hardware_sharing">Hardware sharing</string>
+    <!-- default: 位置已满，请先移除上方卡片 -->
+    <string name="qs_panel_edit_full_toast">No space left. Remove a card above first</string>
+    <!-- default: 实况桌面 -->
+    <string name="qs_tile_label_pref_live">Live desktop</string>
+    <!-- default: 地图桌面 -->
+    <string name="qs_tile_label_pref_map">Map desktop</string>
+    <!-- default: 壁纸桌面 -->
+    <string name="qs_tile_label_pref_wallpaper">Wallpaper desktop</string>
+    <!-- default: 后备箱已开启，请手动关闭 -->
+    <string name="qs_trunk_has_open_tips">Boot is open. Please close it manually</string>
+    <!-- default: 实况桌面服务已重启 -->
+    <string name="quick_settings_3d_car_tips">Live desktop service restarted</string>
+    <!-- default: 自适应巡航 -->
+    <string name="quick_settings_acc">Adaptive cruise</string>
+    <!-- default: 氛围灯 -->
+    <string name="quick_settings_ambient_light">Ambient lighting</string>
+    <!-- default: 辅助泊车 -->
+    <string name="quick_settings_assist_park">Parking assist</string>
+    <!-- default: 自动 -->
+    <string name="quick_settings_auto">Auto</string>
+    <!-- default: 自动亮度 -->
+    <string name="quick_settings_auto_brightness">Auto brightness</string>
+    <!-- default: 露营空间 -->
+    <string name="quick_settings_camp_des">Camping space</string>
+    <!-- default: 洗车模式 -->
+    <string name="quick_settings_car_washing_mode">Car wash mode</string>
+    <!-- default: 左侧童锁 -->
+    <string name="quick_settings_child_guard_latch_left">Left child lock</string>
+    <!-- default: 右侧童锁 -->
+    <string name="quick_settings_child_guard_latch_right">Right child lock</string>
+    <!-- default: 自动亮度已关闭 -->
+    <string name="quick_settings_close_auto_brightness_tips">Auto brightness off</string>
+    <!-- default: 关闭电源 -->
+    <string name="quick_settings_display_on_off">Power off</string>
+    <!-- default: 驾驶模式 -->
+    <string name="quick_settings_drive_mode">Driving mode</string>
+    <!-- default: 主驾加热 -->
+    <string name="quick_settings_driver_heater">Driver heating</string>
+    <!-- default: 主驾按摩 -->
+    <string name="quick_settings_driver_massage">Driver massage</string>
+    <!-- default: 主驾通风 -->
+    <string name="quick_settings_driver_ventilation">Driver ventilation</string>
+    <!-- default: 车外提示音 -->
+    <string name="quick_settings_external_warning_sound">External sound</string>
+    <!-- default: 连接手机后即可使用应用接力、应用流转、硬件共享、无界桌面等功能，体验生态互联新生活 -->
+    <string name="quick_settings_flyme_link_tips">Connect your phone to use app relay, app transfer, hardware sharing, Super Launcher and more</string>
+    <!-- default: 前备箱 -->
+    <string name="quick_settings_front_trunk">Front boot</string>
+    <!-- default: 油箱口盖 -->
+    <string name="quick_settings_fuel_tank_cap">Fuel flap</string>
+    <!-- default: 手套箱 -->
+    <string name="quick_settings_glove_box">Glovebox</string>
+    <!-- default: HUD 调节 | zh-rCN: HUD调节 -->
+    <string name="quick_settings_hud_adjust">Adjust HUD</string>
+    <!-- default: 智能巡航 -->
+    <string name="quick_settings_icc">Intelligent cruise</string>
+    <!-- default: 断开连接 -->
+    <string name="quick_settings_link_disconnect">Disconnect</string>
+    <!-- default: 请手动关闭手套箱 -->
+    <string name="quick_settings_manual_close_glove_box_tips">Please close the glovebox manually</string>
+    <!-- default: 后视镜调节 -->
+    <string name="quick_settings_mirror_adjust">Adjust mirrors</string>
+    <!-- default: 后视镜折叠 -->
+    <string name="quick_settings_mirror_fold">Fold mirrors</string>
+    <!-- default: 媒体静音 -->
+    <string name="quick_settings_mute">Mute media</string>
+    <!-- default: 离车不下电 -->
+    <string name="quick_settings_parking_comfort_mode">Keep power on</string>
+    <!-- default: 请先关闭情景模式后，再尝试 -->
+    <string name="quick_settings_parking_comfort_open_tips">Turn off scene mode first, then try again</string>
+    <!-- default: 副驾加热 -->
+    <string name="quick_settings_passenger_heater">Passenger heating</string>
+    <!-- default: 副驾按摩 -->
+    <string name="quick_settings_passenger_massage">Passenger massage</string>
+    <!-- default: 副驾通风 -->
+    <string name="quick_settings_passenger_ventilation">Passenger ventilation</string>
+    <!-- default: 全关 -->
+    <string name="quick_settings_reading_lamp_close">All off</string>
+    <!-- default: 全开 -->
+    <string name="quick_settings_reading_lamp_open">All on</string>
+    <!-- default: 休憩空间 -->
+    <string name="quick_settings_rest_des">Relax space</string>
+    <!-- default: 请先关闭情景模式后，再尝试开启超级续航 -->
+    <string name="quick_settings_scene_mode_open_tips">Turn off scene mode first, then turn on Max range</string>
+    <!-- default: 屏幕清洁 -->
+    <string name="quick_settings_screen_cleaning">Screen cleaning</string>
+    <!-- default: 存储空间不足，无法截图 -->
+    <string name="quick_settings_screen_sd_full_tips">Not enough storage for a screenshot</string>
+    <!-- default: 该页面不允许屏幕截图 -->
+    <string name="quick_settings_screen_shoot_app_unenable_tips">Screenshots aren\'t allowed on this page</string>
+    <!-- default: 车辆行驶状态不可使用截屏功能 -->
+    <string name="quick_settings_screen_shoot_tips">Screenshots cannot be taken while driving</string>
+    <!-- default: 屏幕截图 -->
+    <string name="quick_settings_screen_shot">Screenshot</string>
+    <!-- default: 座椅调节 -->
+    <string name="quick_settings_seat_adjust">Adjust seat</string>
+    <!-- default: 关闭 -->
+    <string name="quick_settings_seat_level01">Off</string>
+    <!-- default: 高 -->
+    <string name="quick_settings_seat_level02">High</string>
+    <!-- default: 中 -->
+    <string name="quick_settings_seat_level03">Medium</string>
+    <!-- default: 低 -->
+    <string name="quick_settings_seat_level04">Low</string>
+    <!-- default: 空间音效 -->
+    <string name="quick_settings_sound_field">3D audio</string>
+    <!-- default: 天窗 -->
+    <string name="quick_settings_sun_roof">Sunroof</string>
+    <!-- default: 超级续航 -->
+    <string name="quick_settings_super_endurance">Max range</string>
+    <!-- default: 超级续航条件不满足，无法开启 -->
+    <string name="quick_settings_super_endurance_disable_tip">Conditions not met. Max range cannot be turned on</string>
+    <!-- default: 后备箱 -->
+    <string name="quick_settings_trunk">Boot</string>
+    <!-- default: 哨兵模式 -->
+    <string name="quick_settings_vstd">Sentry mode</string>
+    <!-- default: 停车守卫 -->
+    <string name="quick_settings_vstd_low">Parking guard</string>
+    <!-- default: 天窗遮阳帘 -->
+    <string name="quick_settings_window_pos">Sunshade</string>
+    <!-- default: 无线充电 -->
+    <string name="quick_settings_wireless">Wireless charging</string>
+    <!-- default: 油箱口盖已开启，请手动关闭 -->
+    <string name="shortcut_fuel_cap_has_open_tips">Fuel flap is open. Please close it manually</string>
+    <!-- default: 加油口盖已解锁，请打开加油 -->
+    <string name="shortcut_fuel_cap_opened_tips">Fuel flap unlocked. Open it to refuel</string>
+    <!-- default: 请切换到P挡或熄火，按加油开关解锁 -->
+    <string name="shortcut_fuel_cap_unavailable_tips">Shift to P or switch off, then press the fuel flap switch to unlock</string>
+    <!-- default: 空调风量 -->
+    <string name="shortcut_widget_hvac_fan_speed">Fan speed</string>
+    <!-- default: 刚刚 -->
+    <string name="time_format_1">Just now</string>
+    <!-- default: %1d分钟前 -->
+    <string name="time_format_2">%1d min ago</string>
+    <!-- default: 请在P挡时使用该功能 -->
+    <string name="tips_display_on_off">This feature can only be used in P</string>
+    <!-- default: 当前车辆未启动，无法使用此功能 -->
+    <string name="toast_power_off_leave_car">Vehicle not started. This feature cannot be used</string>
+</resources>

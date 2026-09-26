@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Flyme card row draws every card at 432 x 144 px whatever is declared
+     here (docs/LAUNCHER-WIDGETS.md section 4). updatePeriodMillis 0: the
+     service pushes on change. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="432dp"
+    android:minHeight="144dp"
+    android:resizeMode="none"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    android:initialLayout="@layout/card"
+    android:previewImage="@drawable/card_preview" />
