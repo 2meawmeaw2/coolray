@@ -9,6 +9,10 @@ This puts the Coolray cockpit on the car's home screen:
   and range, coolant and battery, trip A, trip B, tyre pressures, vehicle (odometer,
   service, temperatures), status (parking brake, doors, seat belts).
 - **A Cockpit app:** a full-screen instrument panel. Tapping the top widget opens it.
+- **The voice assistant:** press the voice button on the steering wheel, or say
+  **"Geely"**, then a command in Algerian Darija, French or English ("شعل لاكليم",
+  "دير لاكليم على اثنين و عشرين", "حل التاقة تاعي"...). It replaces the Russian
+  assistant some cars have; a copy of that one stays on the car.
 
 Everything updates by itself, day and night, after every restart, in English, French
 and Arabic.
@@ -21,7 +25,8 @@ Made for the **Geely Coolray, head unit IHU624G**.
 
 ## The one file to run: `CoolraySetup.cmd`
 
-Any Windows 10 or 11 laptop, nothing else to install. The first time on a new laptop
+Any Windows 10 or 11 laptop, nothing else to install. The file is big (about 700 MB:
+the voice assistant's speech models are inside it). The first time on a new laptop
 it offers to download Google's `adb` tool (about 7 MB, internet needed once).
 
 ### Every car, three steps
@@ -37,8 +42,10 @@ will do and asks:
 Make these changes on the car? [y/N]
 ```
 
-Type **`y`** and press Enter. It takes about a minute, and the car's home screen
-restarts twice on the way; that is normal. It ends with **Finished**.
+Type **`y`** and press Enter. It takes a few minutes the first time (copying the
+speech models, about 520 MB), less than a minute after that. The car's home screen
+restarts twice on the way; that is normal. It ends with **Finished**, and the voice
+assistant's screen opens on the car with the phrases it knows.
 
 **3. Car screen.** The top widget is already there. For the cards: long-press any
 card on the home screen for half a second → the card panel opens → tap each card the
@@ -62,6 +69,9 @@ where they are.
 | `model ...` | Not a Coolray IHU624G. Answer **n** unless you know the car |
 | `this home screen version is not the known one` | Other home-screen software on this car. Everything else is installed; the extra cards cannot be offered yet. Send the log |
 | `this car's weather app is signed with another key` | The top widget cannot replace the weather tile on this car. Everything else is installed. Send the log |
+| `the car has ... MB free on /sdcard` | The car's storage is too full for the speech models. Free some space (old videos, downloads), run again |
+| `this file is damaged` | The copy of `CoolraySetup.cmd` is incomplete. Copy it again |
+| Voice: says the speech model is missing | Run `CoolraySetup.cmd` again: it copies only what is missing |
 | Car home screen stays blank | Press the **Home** button on the car |
 | A card or the top widget shows `—` | Wait a few seconds with the ignition on. If it stays, run `CoolraySetup.cmd status` and send the log |
 
@@ -78,7 +88,7 @@ Explorer address bar), then:
 | Command | What it does |
 |---|---|
 | `CoolraySetup.cmd status` | Shows what is installed, the live gear, and which cards are placed. Changes nothing |
-| `CoolraySetup.cmd rollback` | Removes everything. The stock weather tile comes back |
+| `CoolraySetup.cmd rollback` | Removes everything. The stock weather tile comes back, and so does the car's previous voice assistant |
 | `CoolraySetup.cmd -n` | Dry run: all the checks, shows what it would do, changes nothing |
 
 ---

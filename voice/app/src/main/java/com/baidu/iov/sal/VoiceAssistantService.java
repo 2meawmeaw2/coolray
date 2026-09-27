@@ -23,6 +23,7 @@ import android.util.Log;
 import com.baidu.iov.sal.asr.OmniEngine;
 import com.baidu.iov.sal.asr.SpeechEngine;
 import com.baidu.iov.sal.asr.VoskEngine;
+import com.baidu.iov.sal.asr.WakeWord;
 import com.baidu.iov.sal.car.Apps;
 import com.baidu.iov.sal.car.CarControl;
 import com.baidu.iov.sal.car.Media;
@@ -50,6 +51,8 @@ public final class VoiceAssistantService extends Service {
     static final String ACTION_TOGGLE = "com.baidu.iov.sal.TOGGLE";
     /** Broadcast, adb only: runs --es text as a command, result in logcat (car-voice.sh run "…"). */
     static final String ACTION_RUN = "com.baidu.iov.sal.RUN";
+    /** Broadcast, adb only: --ez on true|false switches the wake word (car-voice.sh wake on|off). */
+    static final String ACTION_WAKE = "com.baidu.iov.sal.WAKE";
     private static final String CHANNEL = "voice";
     private static final int SAMPLE_RATE = 16000;
     private static final long TIMEOUT_MS = 7500;          // nothing said
@@ -78,6 +81,7 @@ public final class VoiceAssistantService extends Service {
     private volatile Nlu nlu;
     private volatile SpeechEngine engine;
     private volatile String problem;        // why the engine is not there, for the overlay
+    private volatile WakeWord wake;         // "Geely"; null when off or its model is not on the car
 
     private volatile boolean listening;
     private volatile int session;
@@ -95,6 +99,8 @@ public final class VoiceAssistantService extends Service {
             } else if (ACTION_RUN.equals(i.getAction())) {
                 String text = i.getStringExtra("text");
                 if (text != null) worker.execute(() -> Log.i(TAG, "RUN " + text + "\n" + runTyped(text)));
+            } else if (ACTION_WAKE.equals(i.getAction())) {
+                setWakeEnabled(i.getBooleanExtra("on", true));
             } else if (Intent.ACTION_LOCALE_CHANGED.equals(i.getAction())) {
                 worker.execute(VoiceAssistantService.this::loadLanguage);
             }
@@ -119,6 +125,7 @@ public final class VoiceAssistantService extends Service {
         // laptop test hooks (car-voice.sh): only senders holding DUMP, i.e. adb shell, not apps
         IntentFilter test = new IntentFilter(ACTION_RUN);
         test.addAction(ACTION_TOGGLE);
+        test.addAction(ACTION_WAKE);
         registerReceiver(keys, test, "android.permission.DUMP", null);
 
         audio = (AudioManager) getSystemService(AUDIO_SERVICE);
@@ -139,6 +146,7 @@ public final class VoiceAssistantService extends Service {
         worker.execute(() -> {
             if (!vehicle.connect(this)) Log.w(TAG, "no car service; commands will fail");
             loadLanguage();
+            loadWake();
         });
     }
 
@@ -161,6 +169,7 @@ public final class VoiceAssistantService extends Service {
         media.stop();
         overlay.hide();
         worker.execute(() -> {
+            if (wake != null) wake.close();
             if (engine != null) engine.close();
             vehicle.disconnect();
         });
@@ -202,6 +211,46 @@ public final class VoiceAssistantService extends Service {
         }
     }
 
+    /** Worker thread. Starts the "Geely" spotter when its model is on the car and it is not switched off. */
+    private void loadWake() {
+        if (wake != null || !wakeEnabled()) return;
+        File dir = Lang.kwsDir(this);
+        if (!WakeWord.available(dir)) {
+            Log.i(TAG, "no wake word model at " + dir);
+            return;
+        }
+        try {
+            wake = new WakeWord(dir, audio, (rec, pre) -> main.post(() -> startListening(rec, pre)));
+            Log.i(TAG, "wake word on");
+        } catch (Throwable t) {
+            Log.e(TAG, "wake word", t);
+        }
+    }
+
+    /** files/wake-off (test screen, car-voice.sh wake off) keeps the mic closed until the button. */
+    private File wakeOffFlag() { return new File(getExternalFilesDir(null), "wake-off"); }
+
+    boolean wakeEnabled() { return !wakeOffFlag().exists(); }
+
+    boolean wakeRunning() { return wake != null; }
+
+    void setWakeEnabled(boolean on) {
+        worker.execute(() -> {
+            File f = wakeOffFlag();
+            try {
+                if (on) f.delete(); else f.createNewFile();
+            } catch (Exception e) {
+                Log.w(TAG, "wake flag: " + e);
+            }
+            if (on) loadWake();
+            else if (wake != null) {
+                wake.close();
+                wake = null;
+                Log.i(TAG, "wake word off");
+            }
+        });
+    }
+
     private String asset(String path) throws Exception {
         try (InputStream in = getAssets().open(path)) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -228,21 +277,37 @@ public final class VoiceAssistantService extends Service {
         else startListening();
     }
 
-    private void startListening() {
-        if (engine == null) {
-            overlay.flash(problem != null ? problem : getString(R.string.not_ready));
-            sounds.fail();
+    private void startListening() { startListening(null, null); }
+
+    /**
+     * Main thread. handed: the wake word's recorder, already recording, with the second before
+     * it spotted "Geely" (preroll); null for the button, which opens the mic here.
+     */
+    private void startListening(AudioRecord handed, byte[] preroll) {
+        if (listening || engine == null) {
+            if (handed != null) handed.release();
+            if (!listening) {                   // a running session resumes the wake word when it ends
+                overlay.flash(problem != null ? problem : getString(R.string.not_ready));
+                sounds.fail();
+                resumeWake();
+            }
             return;
         }
-        int min = AudioRecord.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
-        AudioRecord rec = new AudioRecord(MediaRecorder.AudioSource.MIC, SAMPLE_RATE,
-                AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min * 4, MIC_BUFFER));
-        if (rec.getState() != AudioRecord.STATE_INITIALIZED) {
-            rec.release();
-            Log.e(TAG, "AudioRecord init failed");
-            sounds.fail();
-            return;
+        AudioRecord rec = handed;
+        if (rec == null) {
+            if (wake != null) wake.pause();     // Android 9: one recorder at a time
+            int min = AudioRecord.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
+            rec = new AudioRecord(MediaRecorder.AudioSource.MIC, SAMPLE_RATE,
+                    AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min * 4, MIC_BUFFER));
+            if (rec.getState() != AudioRecord.STATE_INITIALIZED) {
+                rec.release();
+                Log.e(TAG, "AudioRecord init failed");
+                sounds.fail();
+                resumeWake();
+                return;
+            }
         }
+        final AudioRecord r = rec;
         final int s = ++session;
         listening = true;
         outcome = null;
@@ -252,7 +317,11 @@ public final class VoiceAssistantService extends Service {
         audio.requestAudioFocus(focus);
         overlay.show(getString(R.string.listening));
         main.postDelayed(timeout, TIMEOUT_MS);
-        new Thread(() -> listen(s, rec), "voice-listen").start();
+        new Thread(() -> listen(s, r, preroll), "voice-listen").start();
+    }
+
+    private void resumeWake() {
+        if (wake != null) wake.resume();
     }
 
     void stopListening() {
@@ -261,7 +330,7 @@ public final class VoiceAssistantService extends Service {
     }
 
     /** Recording thread: recognition and the car commands both run here, one session at a time. */
-    private void listen(int s, AudioRecord rec) {
+    private void listen(int s, AudioRecord rec, byte[] preroll) {
         SpeechEngine e = engine;
         SpeechEngine.Listener l = new SpeechEngine.Listener() {
             @Override public void onPartial(String t) {
@@ -281,8 +350,16 @@ public final class VoiceAssistantService extends Service {
         if (recordingSession && Recordings.dryRun(this)) sessionLog.append("dry run: nothing sent to the car\n");
         try {
             e.begin();
-            rec.startRecording();
-            long started = SystemClock.uptimeMillis(), skipUntil = started + SKIP_CHIME_MS;
+            long skip = SKIP_CHIME_MS;
+            if (preroll != null) {
+                // after "Geely" the words may already be coming: nothing is skipped, and the
+                // second before the spotter fired goes first ("Geely" in it parses to nothing)
+                skip = 0;
+                if (kept != null) kept.write(preroll, 0, preroll.length);
+                e.accept(preroll, preroll.length, l);
+            }
+            if (rec.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) rec.startRecording();
+            long started = SystemClock.uptimeMillis(), skipUntil = started + skip;
             while (listening && s == session && SystemClock.uptimeMillis() - started < MAX_SESSION_MS) {
                 int n = rec.read(buf, 0, buf.length);
                 if (n <= 0 || SystemClock.uptimeMillis() < skipUntil) continue;
@@ -342,7 +419,9 @@ public final class VoiceAssistantService extends Service {
 
     private void finish(int s) {
         if (s != session) return;
+        listening = false;                      // also after MAX_SESSION_MS, which ends the loop with it still set
         main.removeCallbacks(timeout);
+        resumeWake();                           // the session's recorder is released by now
         CarControl.Result r = outcome;
         if (r == CarControl.Result.OK) sounds.ok();
         else if (r == null || r == CarControl.Result.NOT_UNDERSTOOD) sounds.stop();

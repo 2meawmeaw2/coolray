@@ -90,6 +90,17 @@ public final class MainActivity extends Activity {
         save.setOnCheckedChangeListener((v, on) -> Recordings.set(this, on));
         root.addView(save);
 
+        CheckBox wake = new CheckBox(this);
+        wake.setText(R.string.wake_word);
+        wake.setTextColor(Color.WHITE);
+        VoiceAssistantService svc = VoiceAssistantService.instance;
+        wake.setChecked(svc == null || svc.wakeEnabled());
+        wake.setOnCheckedChangeListener((v, on) -> {
+            VoiceAssistantService s = VoiceAssistantService.instance;
+            if (s != null) s.setWakeEnabled(on);
+        });
+        root.addView(wake);
+
         result = text(20);
         result.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
         root.addView(result);

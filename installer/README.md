@@ -11,9 +11,11 @@ The installer's guide is [USER.md](../USER.md).
 | `cockpit.apk` | `com.coolray.cockpit` | Full-screen panel and its 8 cards ([cockpit/](../cockpit/README.md)) |
 | `weather-slot.apk` | `com.flyme.auto.weather` | The cockpit's top widget, in place of the stock weather tile ([cockpit/ "Top widget"](../cockpit/README.md#top-widget)) |
 | `launcher-whitelist.apk` | `com.coolray.overlay.launcher.whitelist` | Makes the launcher offer the cards ([overlays/launcher-whitelist/](../overlays/launcher-whitelist/README.md)) |
+| `voice.apk` | `com.baidu.iov.sal` | The steering-wheel voice assistant in Darija, French and English, wake word "Geely" ([voice/](../voice/README.md)) |
+| `voice-models/…` | (files) | Its speech models, about 520 MB: Omnilingual fine-tuned on the owner's Darija, Silero VAD, the "Geely" keyword spotter, Vosk English and French |
 
-Nothing touches `/system`; `CoolraySetup.cmd rollback` removes all four and brings the
-stock weather tile back.
+Nothing touches `/system`. `CoolraySetup.cmd rollback` removes all five, brings the stock
+weather tile back, and brings back the voice app the car had before.
 
 ## Build a release
 
@@ -24,8 +26,11 @@ and `../drive_assist/modehelper/platkey`):
 bash installer/build.sh
 ```
 
-It checks that the installer parses in Windows PowerShell 5.1, rebuilds the four
-apps from this repo, and writes `installer/out/CoolraySetup.cmd` (about 630 KB). The
+It checks that the installer parses in Windows PowerShell 5.1, rebuilds the five
+apps from this repo, and writes `installer/out/CoolraySetup.cmd` (about 700 MB, nearly
+all of it the speech models from `voice/models/`, which must be there: voice/README.md).
+`OMNI_MODEL=<folder>` picks the Darija model; the default is `omni2-dz-onnx`, the one
+fine-tuned on the owner's voice (voice/train/README.md). The
 version is date + commit, e.g. `2026.09.26-2308-d0e2997`. It ends in `+local` when the
 apps' sources had uncommitted changes. Commit first for a release someone else can
 rebuild. Every run logs its version.
@@ -34,8 +39,10 @@ rebuild. Every run logs its version.
 
 `CoolraySetup.cmd` is a batch header that runs `CoolraySetup.ps1` (appended right
 after it) in Windows PowerShell. After the script come the apps: each is a line
-`#FILE name package versionCode sha256` followed by its base64. The script unpacks
-them to `%TEMP%` and checks every sha256 before touching the car.
+`#FILE name package versionCode sha256` followed by its base64; model files have `-`
+for a package. The script unpacks them to `%TEMP%` and checks every sha256 before
+touching the car. The file is read as a stream (the header reads only the script, a
+small compiled C# helper decodes the rest), so its size costs seconds, not memory.
 
 1. **adb.** It uses `adb` from `PATH`, the Android SDK, or its own cache
    (`%LOCALAPPDATA%\CoolraySetup\platform-tools`). If there is none, it offers to
@@ -56,6 +63,14 @@ them to `%TEMP%` and checks every sha256 before touching the car.
    - Weather slot: installed as an update of the stock weather app. That works only
      if the car's weather app is signed with the firmware's public platform key. If
      not (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`), it says so and carries on without it.
+   - Voice assistant, any gear: checks free space on `/sdcard`. If the car has the
+     Russian assistant in the same package as a normal app, it copies that APK to
+     `/sdcard/CoolraySetup/backup/` on the car first and checks the copy's sha256
+     (a `/system` copy needs none: removing ours brings it back). It installs `voice.apk`,
+     then copies each model folder into the app's own files
+     (`/sdcard/Android/data/com.baidu.iov.sal/files/models/{omni,kws,en,fr}`). Each folder
+     gets a `.coolray-files` list of its files' sha256; a folder whose list already
+     matches is not copied again. It opens the app's screen at the end.
 5. **Check.** Versions, the gear card's reading, whether the launcher bound the top
    widget, and which cards are on the row. It ends with the hand steps: cards can
    only be placed from the car's screen.
@@ -91,12 +106,20 @@ and it showed the top widget live. **Not yet run on the car.** On the first car,
 it with `-n` first. Then check the weather-slot result, the P check and the launcher
 restarts before handing it out.
 
+The voice part (2026-09-27) is checked less: the script parses in PowerShell 5.1, the
+unpacking was run on a test payload (files come out with the right sha256, a damaged
+file is refused), and the full 700 MB file was unpacked on the laptop. The voice app
+is arm64 only, so the x86 emulator cannot install it: its install, backup, model
+copy and rollback have **not run on any device yet**. On the car, check them with `-n`,
+then for real, then `status` and `rollback`.
+
 ## Keys, for the business
 
 - `drive-card.apk` is signed with **this laptop's debug key** (`~/.android/debug.keystore`).
   An update must carry the same key. Keep a backup of that file. Without it, cars
   that already have the gear card would need it removed and re-added by hand.
-- The other three are signed with the public AOSP platform key that the firmware itself
-  trusts (`../drive_assist/modehelper/platkey`). Anyone can sign with that key.
+- The other four are signed with the public AOSP platform key that the firmware itself
+  trusts (`../drive_assist/modehelper/platkey`). `voice.apk` also runs as the system
+  user (`sharedUserId android.uid.system`, like the Russian app it replaces). Anyone can sign with that key.
   That is why they install with system-level permissions, and also why the file
   should only be taken from you.

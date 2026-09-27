@@ -11,6 +11,7 @@
 #   ./car-voice.sh record on        save each voice-button take (for tuning the Darija recognizer); dry run:
 #                                   commands are understood and chimed but nothing on the car moves
 #   ./car-voice.sh record live|off|clear   record while acting on the car / stop / delete the takes on the car
+#   ./car-voice.sh wake on|off      the wake word "Geely" (on by default once push-models.sh kws has run)
 #   ./car-voice.sh pull             copy the saved recordings to ../bakeoff/recordings/car-<time>/
 #   ./car-voice.sh logs             follow the app's log (Ctrl+C to stop)
 #   ./car-voice.sh update           car already runs ours: install a new out/voice.apk only (no models)
@@ -222,6 +223,12 @@ case "${1:-}" in
   run) [ -n "${2:-}" ] || die 'run "TEXT"'; cmd_run "$2" ;;
   listen) need_car; sh am broadcast -a com.baidu.iov.sal.TOGGLE >/dev/null; ok "toggled" ;;
   record) cmd_record "${2:-}" ;;
+  wake) need_car
+    case "${2:-}" in
+      on|off) sh am broadcast -a com.baidu.iov.sal.WAKE --ez on "$([ "$2" = on ] && echo true || echo false)" >/dev/null
+              ok "wake word $2"; A logcat -d -s VoiceAssistant:I VoiceWake:I | tail -3 ;;
+      *) die "wake on|off" ;;
+    esac ;;
   pull) cmd_pull ;;
   logs) need_car; A logcat -s $(for t in $TAGS; do printf '%s:V ' "$t"; done) ;;
   rollback) cmd_rollback ;;

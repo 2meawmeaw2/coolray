@@ -24,7 +24,15 @@ $Titles = @{
     'cockpit.apk'            = 'Cockpit panel and its 8 home-screen cards'
     'weather-slot.apk'       = 'Cockpit top widget, in place of the weather tile'
     'launcher-whitelist.apk' = 'Card list for the home screen (launcher overlay)'
+    'voice.apk'              = 'Voice assistant (Darija, French, English), wake word "Geely"'
 }
+
+# The steering-wheel voice button's app (voice/app). Ours replaces a Russian assistant some
+# cars have in the same package; a copy of that one stays on the car, for rollback.
+$Voice = 'com.baidu.iov.sal'
+$VoiceOurs = 10000                     # our versionCodes start here; the Russian builds are 76 and 9999
+$VoiceFiles = "/sdcard/Android/data/$Voice/files"
+$VoiceBackup = '/sdcard/CoolraySetup/backup'
 
 # ---------------------------------------------------------------- options
 
@@ -46,6 +54,7 @@ $AnyDevice = ($env:COOLRAY_TEST_DEVICE -eq '1')
 # Set by the steps below; strict mode wants every one set before it is read.
 $script:LogPath = $null; $script:Adb = $null; $script:Serial = $null; $script:Model = $null
 $script:HasFlyme = $false; $script:LauncherOk = $false; $script:failed = @()
+$script:VoiceModels = @(); $script:PayloadDir = $null
 
 # ---------------------------------------------------------------- output
 
@@ -98,36 +107,81 @@ function Start-Log {
 }
 
 # ---------------------------------------------------------------- the apps inside this file
+# After #PAYLOAD: '#FILE name package versionCode sha256' lines, each followed by the file in
+# base64. Apps have a package; the voice assistant's speech models (voice-models/<dir>/...)
+# have '-'. With the models the file is about 700 MB, so it is read as a stream, never whole:
+# this helper decodes each file to %TEMP% and checks its sha256 on the way.
+
+Add-Type -TypeDefinition @'
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Security.Cryptography;
+using System.Text;
+
+public static class CoolrayPayload {
+    public static string[] Expand(string setup, string dir) {
+        var good = new List<string>();
+        using (var r = new StreamReader(setup, Encoding.ASCII, false, 1 << 20)) {
+            bool on = false;
+            FileStream fs = null;
+            SHA256 sha = null;
+            string head = null, path = null, line;
+            while ((line = r.ReadLine()) != null) {
+                if (!on) { on = line.StartsWith("#PAYLOAD"); continue; }
+                bool next = line.StartsWith("#FILE ");
+                if (next || line.Trim() == "#END") {
+                    if (fs != null) {
+                        sha.TransformFinalBlock(new byte[0], 0, 0);
+                        fs.Close();
+                        fs = null;
+                        string got = BitConverter.ToString(sha.Hash).Replace("-", "").ToLowerInvariant();
+                        if (got != head.Split(' ')[4]) throw new InvalidDataException(head.Split(' ')[1] + " (checksum)");
+                        if (File.Exists(path)) File.Delete(path);
+                        File.Move(path + ".part", path);
+                        good.Add(head);
+                    }
+                    if (!next) break;
+                    head = line.Trim();
+                    path = Path.Combine(dir, head.Split(' ')[1].Replace('/', Path.DirectorySeparatorChar));
+                    Directory.CreateDirectory(Path.GetDirectoryName(path));
+                    fs = new FileStream(path + ".part", FileMode.Create, FileAccess.Write, FileShare.None, 1 << 20);
+                    sha = SHA256.Create();
+                } else if (fs != null && line.Length > 0 && line[0] != '#') {
+                    byte[] b = Convert.FromBase64String(line.Trim());
+                    sha.TransformBlock(b, 0, b.Length, null, 0);
+                    fs.Write(b, 0, b.Length);
+                }
+            }
+            if (fs != null) { fs.Close(); throw new InvalidDataException("it ends early"); }
+        }
+        if (good.Count == 0) throw new InvalidDataException("it has no apps inside");
+        return good.ToArray();
+    }
+}
+'@
 
 function Expand-Payload {
     $dir = Join-Path $env:TEMP "CoolraySetup-$SetupVersion"
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
-    $text = [IO.File]::ReadAllText($SetupFile)
-    $at = $text.IndexOf([char]10 + '#' + 'PAYLOAD')
-    if ($at -lt 0) { Stop-Setup 'this file has no apps inside: rebuild it with installer/build.sh' }
-    $apps = @()
-    $cur = $null
-    $b64 = New-Object System.Text.StringBuilder
-    foreach ($line in $text.Substring($at).Split([char]10)) {
-        $l = $line.Trim()
-        if ($l.StartsWith('#FILE ') -or $l -eq '#END') {
-            if ($cur) {
-                [IO.File]::WriteAllBytes($cur.Path, [Convert]::FromBase64String($b64.ToString()))
-                $h = (Get-FileHash -Algorithm SHA256 -Path $cur.Path).Hash.ToLower()
-                if ($h -ne $cur.Sha256) { Stop-Setup "$($cur.Name) inside this file is damaged (checksum). Get a fresh copy of CoolraySetup.cmd" }
-                $apps += $cur
-                [void]$b64.Clear()
-            }
-            if ($l -eq '#END') { break }
-            $f = $l.Split(' ')
-            $cur = [pscustomobject]@{
-                Name = $f[1]; Package = $f[2]; VersionCode = [long]$f[3]; Sha256 = $f[4]
-                Path = (Join-Path $dir $f[1]); Title = $Titles[$f[1]]
-            }
-        } elseif ($cur -and $l -and -not $l.StartsWith('#')) {
-            [void]$b64.Append($l)
-        }
+    $script:PayloadDir = $dir
+    Write-Host 'Unpacking the apps and speech models (a few seconds)...'
+    try { $heads = [CoolrayPayload]::Expand($SetupFile, $dir) }
+    catch {
+        $why = $_.Exception.Message
+        if ($_.Exception.InnerException) { $why = $_.Exception.InnerException.Message }
+        Stop-Setup "this file is damaged: $why. Get a fresh copy of CoolraySetup.cmd"
     }
+    $apps = @(); $models = @()
+    foreach ($h in $heads) {
+        $f = $h.Split(' ')
+        $e = [pscustomobject]@{
+            Name = $f[1]; Package = $f[2]; VersionCode = [long]$f[3]; Sha256 = $f[4]
+            Path = (Join-Path $dir ($f[1] -replace '/', '\')); Title = $Titles[$f[1]]
+        }
+        if ($f[2] -eq '-') { $models += $e } else { $apps += $e }
+    }
+    $script:VoiceModels = $models
     return $apps
 }
 
@@ -323,6 +377,121 @@ function Install-Apk($app) {
     return ($text.Trim() -replace '\s+', ' ')
 }
 
+# ---------------------------------------------------------------- the voice assistant
+
+# The /system copy that an installed update of the voice app hides (factory or Community Pack), if any.
+function Get-VoiceSystemCopy {
+    $o = Sh "dumpsys package $Voice"
+    $at = $o.IndexOf('Hidden system packages:')
+    if ($at -lt 0) { return $null }
+    $m = [regex]::Match($o.Substring($at), 'codePath=(\S+)')
+    if ($m.Success) { return $m.Groups[1].Value }
+    return $null
+}
+
+function Get-VoiceBackup {
+    $l = Sh "ls $VoiceBackup/$Voice-v*.apk 2>/dev/null"
+    if ($l) { return ($l -split "`n")[0].Trim() }
+    return $null
+}
+
+# Model folder on the car -> the 'sha256 path' lines of its files in this setup, which the car
+# keeps in the folder's .coolray-files once copied: equal lines mean nothing to copy.
+function Get-ModelDirs {
+    $dirs = [ordered]@{}
+    foreach ($m in $script:VoiceModels) {
+        $rel = $m.Name.Substring('voice-models/'.Length)
+        $d = $rel.Split('/')[0]
+        if (-not $dirs.Contains($d)) { $dirs[$d] = @() }
+        $dirs[$d] += "$($m.Sha256) $rel"
+    }
+    return $dirs
+}
+
+function Get-StaleModels {
+    $dirs = Get-ModelDirs
+    $stale = @()
+    foreach ($d in $dirs.Keys) {
+        $want = (@($dirs[$d]) | Sort-Object) -join "`n"
+        if ((Sh "cat $VoiceFiles/models/$d/.coolray-files 2>/dev/null") -ne $want) { $stale += $d }
+    }
+    return $stale
+}
+
+function Get-ModelsMB([string[]]$dirs) {
+    $n = 0
+    foreach ($m in $script:VoiceModels) {
+        if ($dirs -contains $m.Name.Split('/')[1]) { $n += (Get-Item $m.Path).Length }
+    }
+    return [math]::Ceiling($n / 1MB)
+}
+
+function Get-VoiceApkMB {
+    $src = ((Sh "pm path $Voice") -replace '^package:', '').Split("`n")[0].Trim()
+    $n = Sh "stat -c %s $src"
+    if ($n -match '^\d+$') { return [math]::Ceiling([long]$n / 1MB) }
+    return 0
+}
+
+function Get-FreeMB([string]$path) {
+    $l = (Sh "df -k $path") -split "`n" | Select-Object -Last 1
+    $f = $l.Trim() -split '\s+'
+    if ($f.Count -ge 4 -and $f[3] -match '^\d+$') { return [math]::Floor([long]$f[3] / 1024) }
+    return -1
+}
+
+# Keeps the car's current voice app (the Russian one) on the car before ours replaces it.
+# Not needed when it is a /system copy: removing our update brings that back by itself.
+function Backup-Voice {
+    $sys = Get-VoiceSystemCopy
+    if ($sys) { Ok "the car's own voice app stays in $sys; rollback brings it back"; return $true }
+    $have = Get-Pkg $Voice
+    $src = ((Sh "pm path $Voice") -replace '^package:', '').Split("`n")[0].Trim()
+    $dst = "$VoiceBackup/$Voice-v$($have.VersionCode).apk"
+    $a = ((Sh "sha256sum $src") -split '\s+')[0]
+    if ($a -and ((Sh "sha256sum $dst 2>/dev/null") -split '\s+')[0] -eq $a) {
+        Ok "a copy of the Russian assistant is already on the car ($dst)"; return $true
+    }
+    Sh "mkdir -p $VoiceBackup && cp $src $dst" | Out-Null
+    if ($a -and ((Sh "sha256sum $dst 2>/dev/null") -split '\s+')[0] -eq $a) {
+        Ok "kept a copy of the Russian assistant on the car: $dst"; return $true
+    }
+    Bad "could not keep a copy of the Russian assistant on the car ($dst)"
+    return $false
+}
+
+function Push-VoiceModels([string[]]$dirs) {
+    $all = Get-ModelDirs
+    $ok = $true
+    Sh "mkdir -p $VoiceFiles/models" | Out-Null
+    foreach ($d in $dirs) {
+        $dest = "$VoiceFiles/models/$d"
+        Info "copying the speech model '$d' ($(Get-ModelsMB @($d)) MB)..."
+        Sh "rm -rf $dest" | Out-Null
+        $r = Invoke-Adb @('-s', $script:Serial, 'push', (Join-Path $script:PayloadDir "voice-models\$d"), "$VoiceFiles/models/") 1800
+        if ($r.Code -ne 0) { Bad "speech model '$d': $(($r.Err + ' ' + $r.Out).Trim())"; $ok = $false; continue }
+        $want = (@($all[$d]) | Sort-Object) -join "`n"
+        $stamp = Join-Path $script:PayloadDir "$d.coolray-files"
+        [IO.File]::WriteAllText($stamp, $want)
+        [void](Invoke-Adb @('-s', $script:Serial, 'push', $stamp, "$dest/.coolray-files"))
+        if ((Sh "cat $dest/.coolray-files 2>/dev/null") -eq $want) { Ok "speech model '$d' on the car" }
+        else { Bad "speech model '$d': copied, but not confirmed"; $ok = $false }
+    }
+    return $ok
+}
+
+function Show-VoiceStatus($app) {
+    $v = Get-Pkg $Voice
+    if (-not $v) { Info "$($app.Title): not installed"; return }
+    if ($v.VersionCode -lt $VoiceOurs) { Info "$($app.Title): not installed (the Russian assistant, versionCode $($v.VersionCode), is there)"; return }
+    if ($app.VersionCode -gt $v.VersionCode) { Warn "$($app.Title): installed, an update is in this file" }
+    else { Ok "$($app.Title): installed, up to date" }
+    $stale = @(Get-StaleModels)
+    if ($stale.Count) { Warn "speech models missing or old on the car: $($stale -join ', ')" }
+    else { Ok 'speech models and the wake word model: on the car, up to date' }
+    if ((Sh "ls $VoiceFiles/wake-off 2>/dev/null") -eq "$VoiceFiles/wake-off") { Info 'wake word "Geely": switched off in the app' }
+}
+
 # ---------------------------------------------------------------- what to do
 
 function Get-OverlayState {
@@ -359,6 +528,14 @@ function Get-Plan($app) {
             if ($app.VersionCode -gt $have.VersionCode) { return 'update' }
             return 'none'
         }
+        'voice.apk' {
+            $have = Get-Pkg $Voice
+            if (-not $have) { return 'install' }
+            if ($have.VersionCode -lt $VoiceOurs) { return 'replace-voice' }
+            if ($app.VersionCode -gt $have.VersionCode) { return 'update' }
+            if (@(Get-StaleModels).Count) { return 'models' }
+            return 'none'
+        }
         default {
             $have = Get-Pkg $app.Package
             if (-not $have) { return 'install' }
@@ -373,6 +550,8 @@ function Describe([string]$plan) {
         'install' { 'install' }
         'update'  { 'update' }
         'replace' { 'install, replacing the stock weather tile' }
+        'replace-voice' { 'install, replacing the Russian assistant (a copy stays on the car)' }
+        'models'  { 'copy the speech models' }
         'enable'  { 'switch on' }
         'none'    { 'up to date' }
         'skip'    { 'skipped: this home screen version is not the known one' }
@@ -401,6 +580,7 @@ function Show-Status($apps) {
             if ($st -eq 'enabled') { Ok "$($app.Title): on" } elseif ($st -eq 'disabled') { Warn "$($app.Title): installed but off" } else { Info "$($app.Title): not installed" }
             continue
         }
+        if ($app.Name -eq 'voice.apk') { Show-VoiceStatus $app; continue }
         $have = Get-Pkg $pkg
         if ($app.Name -eq 'weather-slot.apk' -and $have -and -not $have.VersionName.StartsWith($SlotMarker)) {
             Info "$($app.Title): not installed (the stock weather app is there)"; continue
@@ -432,6 +612,9 @@ function Show-Next {
     Info '   Speed and RPM, Fuel and range, Coolant and battery, Trip A, Trip B, Tires,'
     Info '   Vehicle, Status). Each tap adds one to the end of the row.'
     Info '3. Tap Submit.'
+    Info 'Voice: press the voice button on the steering wheel, or say "Geely", then the command.'
+    Info 'Its language follows Settings > Display > Language (Arabic = Darija). The phrases it'
+    Info 'knows are listed in its test screen, open on the car after installing.'
 }
 
 # ---------------------------------------------------------------- the three modes
@@ -462,6 +645,41 @@ function Do-Install($apps) {
         $r = Change "install $($app.Name)" { Install-Apk $app }
         if ($r -eq 'ok' -or $r -eq $true) { if (-not $Dry) { Ok "$($app.Title): installed" } }
         else { Bad "$($app.Title): $r"; $failed += $app.Title }
+    }
+
+    $va = $apps | Where-Object { $_.Name -eq 'voice.apk' }
+    if ($va -and $plan[$va.Name] -ne 'none') {
+        Section 'Voice assistant'
+        $p = $plan[$va.Name]
+        $stale = @((Get-ModelDirs).Keys)
+        if ($p -in @('update', 'models')) { $stale = @(Get-StaleModels) }
+        $need = (Get-ModelsMB $stale) + 100
+        if ($p -eq 'replace-voice' -and -not (Get-VoiceSystemCopy)) { $need += Get-VoiceApkMB }
+        $free = Get-FreeMB '/sdcard'
+        $go = $true
+        if ($free -ge 0 -and $free -lt $need) {
+            Bad "$($va.Title): the car has $free MB free on /sdcard, $need MB are needed"
+            $failed += $va.Title; $go = $false
+        }
+        if ($go -and $p -eq 'replace-voice') {
+            if ($Dry) { [void](Change 'keep a copy of the Russian assistant on the car' { $true }) }
+            elseif (-not (Backup-Voice)) { $failed += $va.Title; $go = $false }
+        }
+        if ($go) {
+            # a new install replaces the app and restarts it; with only models to copy, the same
+            # version installed again restarts it too, so it loads them
+            $r = Change "install $($va.Name)" { Install-Apk $va }
+            if ($r -eq 'ok' -or $r -eq $true) { if (-not $Dry) { Ok "$($va.Title): installed" } }
+            else { Bad "$($va.Title): $r"; $failed += $va.Title; $go = $false }
+        }
+        if ($go -and $stale.Count) {
+            if ($Dry) { [void](Change "copy the speech models: $($stale -join ', ') ($(Get-ModelsMB $stale) MB)" { $true }) }
+            elseif (-not (Push-VoiceModels $stale)) { $failed += 'Voice speech models' }
+        }
+        if ($go -and -not $Dry) {
+            Sh "am start -n $Voice/.MainActivity" | Out-Null
+            Ok 'voice assistant started; its test screen is open on the car'
+        }
     }
 
     if ($launcherTouched) {
@@ -522,12 +740,23 @@ function Do-Rollback($apps) {
     $wlOn = (Get-OverlayState) -ne 'absent'
     $haveCard = [bool](Get-Pkg 'com.coolray.drivecard')
     $haveCockpit = [bool](Get-Pkg 'com.coolray.cockpit')
+    $v = Get-Pkg $Voice
+    $voiceOurs = [bool]($v -and $v.VersionCode -ge $VoiceOurs)
+    $voiceSys = $null; $voiceBak = $null; $voiceWhat = 'not installed'
+    if ($voiceOurs) {
+        $voiceSys = Get-VoiceSystemCopy
+        if (-not $voiceSys) { $voiceBak = Get-VoiceBackup }
+        if ($voiceSys) { $voiceWhat = 'remove, the car''s own voice app comes back' }
+        elseif ($voiceBak) { $voiceWhat = 'remove, the Russian assistant comes back from its copy on the car' }
+        else { $voiceWhat = 'remove (no other voice app to bring back: the button does nothing)' }
+    }
     Section 'Plan'
     Info ("1. {0,-50} {1}" -f 'Card list for the home screen', $(if ($wlOn) { 'remove' } else { 'not installed' }))
     Info ("2. {0,-50} {1}" -f 'Cockpit top widget', $(if ($weatherOurs) { 'remove, the stock weather tile comes back' } else { 'not installed' }))
     Info ("3. {0,-50} {1}" -f 'Cockpit panel and cards', $(if ($haveCockpit) { 'remove' } else { 'not installed' }))
     Info ("4. {0,-50} {1}" -f 'Gear and drive mode card', $(if ($haveCard) { 'remove' } else { 'not installed' }))
-    if (-not ($wlOn -or $weatherOurs -or $haveCard -or $haveCockpit)) { Section 'Nothing installed'; return }
+    Info ("5. {0,-50} {1}" -f 'Voice assistant and its speech models', $voiceWhat)
+    if (-not ($wlOn -or $weatherOurs -or $haveCard -or $haveCockpit -or $voiceOurs)) { Section 'Nothing installed'; return }
     if (-not (Ask 'Remove these from the car?')) { Stop-Setup 'nothing changed' }
     if ($wlOn -or $weatherOurs) {
         Require-Park
@@ -544,6 +773,20 @@ function Do-Rollback($apps) {
         $pkg = $p[0]
         if (Change "uninstall $pkg" { (Invoke-Adb @('-s', $script:Serial, 'uninstall', $pkg)).Out -match 'Success' }) { if (-not $Dry) { Ok "$($p[2]) removed" } }
         else { Bad "$($p[2]): could not remove" }
+    }
+    if ($voiceOurs) {
+        # uninstalling also deletes its models (they live in its own files folder)
+        if (Change "uninstall $Voice" { (Invoke-Adb @('-s', $script:Serial, 'uninstall', $Voice)).Out -match 'Success' }) {
+            if (-not $Dry) { Ok 'voice assistant removed' }
+            if ($voiceBak) {
+                if (Change "reinstall $voiceBak" { (Sh "pm install -r -d $voiceBak") -match 'Success' }) { if (-not $Dry) { Ok 'the Russian assistant is back' } }
+                else { Bad "the Russian assistant did not reinstall; its copy is still at $voiceBak" }
+            }
+            if (-not $Dry) {
+                $v = Get-Pkg $Voice
+                if ($v) { Ok "voice app now: versionCode $($v.VersionCode)" }
+            }
+        } else { Bad 'voice assistant: could not remove' }
     }
     if (-not $Dry) {
         $w = Get-Pkg $Weather

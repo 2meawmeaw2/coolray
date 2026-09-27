@@ -16,6 +16,8 @@ language that the Settings → Display switch sets (`ar` → Darija).
 |---|---|---|
 | Speech-model bake-off on the owner's voice | `bakeoff/` | 41 car takes scored: Omnilingual **v2** chosen (§Speech-model bake-off); laptop recording kit (`bakeoff/record.py`) for the full command list |
 | Fine-tuning the Darija model on the owner's voice | `train/` | round 1 done 2026-09-27: 314 laptop takes (11 min) → `omni2-dz`, **39/41** car takes against stock 31/41 (train/README.md §Results); not on the car yet |
+| Wake word "Geely" | `app/.../asr/WakeWord.java`, `bakeoff/wake.py`, `app/kws-keywords.txt` | built 2026-09-27 (§Wake word): no false wake in 23 min of the owner's and car speech, about 1 per hour of TV talk; try it with `bakeoff/live.py`; not on the car yet |
+| One file for the whole car | `installer/` | `CoolraySetup.cmd` now carries the voice app and its models (installer/README.md); the voice part has not run on a device yet |
 | Command parser + word tables (ar-DZ, fr, en) | `nlu/` | done; `cases.json` 141/141 in Python **and** in the Java port |
 | Android app (Java, platform-signed, same package, versionCode 100 > 76) | `app/` | builds (`app/build.sh` → `app/out/voice.apk`, 13 MB): voice key, Vosk, parser, car commands, overlay, typed-command test screen |
 | Media relay into ECARX MediaCenterService | `app/.../media/`, `app/.../ecarx/` | ported (untested on the car) |
@@ -134,7 +136,35 @@ cd voice/app
 ./car-voice.sh record on       # every listening session -> files/recordings/<time>.wav + .txt
 ./car-voice.sh pull            # -> bakeoff/recordings/car-<time>/, then transcribe.py + score.py
 ./car-voice.sh rollback        # the Russian assistant back
+./car-voice.sh wake on|off     # the wake word "Geely" (on once push-models.sh kws has run)
 ```
+
+For a customer's car, `installer/out/CoolraySetup.cmd` does all of this in one run.
+
+## Wake word "Geely"
+
+Saying "Geely" does what the wheel button does. `WakeWord.java` keeps the mic open with a
+5 MB streaming keyword spotter (sherpa-onnx `kws-zipformer-zh-en-3M`, in the AAR the app
+already ships). The word is written as the model's sounds, so it needed no training:
+"jee-lee", French-j "zhee-lee" (جيلي), "jilly" and Mandarin 吉利 (`app/kws-keywords.txt`, each
+line with its boost `:1.5` and threshold `#0.2`; change them there, no rebuild).
+
+- **Accuracy (bakeoff/wake.py, 2026-09-27).** 22 of 36 synthetic "Geely" clips (Windows
+  voices, English and French) woke it; no false wake in 23 min of the owner's training
+  takes and car takes, 1 in 27 min of Algerian TV. The owner's own voice is the real test:
+  `bakeoff/live.py` has the wake word, and keeps each wake-up in
+  `recordings/live-<date>/wake/` to tune on (`wake.py --pos` that folder, `--car` for the
+  file the car runs).
+- **One breath.** The spotter hands its recorder, still recording, and the second before
+  it fired to the session, so "Geely شعل لاكليم" works without a pause: Omnilingual hears
+  "جيلين شعل الكليم" and the parser ignores جيلين (checked with car takes behind "Geely").
+  A much louder "Geely" than the command can make the VAD miss the command.
+- **The mic.** Android 9 lets one app record at a time, so it lets go of the mic during a
+  session, during a call (audio mode not NORMAL) and while another app holds it (retry
+  every 5 s). **To check on the car:** that Bluetooth calls, the stock assistant and any
+  other recording app still work with it on; its CPU use; false wakes while driving
+  with the radio or Quran playing. `car-voice.sh wake off` or the test screen's switch
+  turns it off (`files/wake-off`).
 
 The assistant's language follows the system language: Settings → Display → Language
 (settings-patch/). العربية = Darija model and lexicon.

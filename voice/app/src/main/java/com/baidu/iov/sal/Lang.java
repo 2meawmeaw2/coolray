@@ -31,6 +31,9 @@ final class Lang {
 
     static boolean prefersOmni(String lang) { return "ar-DZ".equals(lang); }
 
+    /** The "Geely" keyword spotter (push-models.sh kws), the same in every language. */
+    static File kwsDir(Context ctx) { return new File(ctx.getExternalFilesDir("models"), "kws"); }
+
     static String displayName(String lang) {
         switch (lang) {
             case "ar-DZ": return "الدارجة";

@@ -18,6 +18,7 @@
     <string name="test_run">جرّب</string>
     <string name="save_audio">سجّل واش يسمع الميكرو (باش نحسّنو)</string>
     <string name="test_listen">اسمع</string>
+    <string name="wake_word">كلمة التنبيه: قول «جيلي» بلاصة ما تضغط على الزر</string>
     <string name="cmd_title">واش تقدر تقول</string>
     <string name="cmd_hint">اضغط على بوطون الصوت في الفولون وقول وحدة من هادو. اضغط على جملة باش تحطها في الخانة الفوق وتجربها بلا ما تهدر.</string>
     <string name="cmd_climate">الكليم</string>

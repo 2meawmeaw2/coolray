@@ -18,6 +18,7 @@
     <string name="test_run">Exécuter</string>
     <string name="save_audio">Enregistrer ce que le micro entend (pour les réglages)</string>
     <string name="test_listen">Écouter</string>
+    <string name="wake_word">Mot d\'éveil : dites « Geely » au lieu d\'appuyer sur le bouton</string>
     <string name="cmd_title">Ce que vous pouvez dire</string>
     <string name="cmd_hint">Appuyez sur le bouton vocal du volant et dites une de ces phrases. Touchez une phrase pour la mettre dans la case du haut et l\'exécuter sans parler.</string>
     <string name="cmd_climate">Climatisation</string>

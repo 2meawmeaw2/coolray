@@ -1,8 +1,10 @@
 """Speak and see what the car would do: the words the model heard and the command they make.
 
-    .venv/Scripts/python.exe -X utf8 bakeoff/live.py [--model omni2-dz-onnx] [--compare omni2] [--device N]
+    .venv/Scripts/python.exe -X utf8 bakeoff/live.py [--model omni2-dz-onnx] [--compare omni2] [--device N] [--no-wake]
 
-A window; SPACE is the steering-wheel button. It listens the way the car's app does
+A window; SPACE is the steering-wheel button, and saying "Geely" does the same, with the car's
+keyword spotter and keyword file (bakeoff/wake.py, app/kws-keywords.txt): the mic stays open
+while it waits, and the second before "Geely" was spotted goes into the session, as in the car. It listens the way the car's app does
 (app/.../asr/OmniEngine.java, VoiceAssistantService.java): Silero VAD finds where you pause,
 everything since your first word is decoded with 0.3 s of silence around it, and the parser
 runs on that. Once the car would act on it (✓) it stops listening, like the car; otherwise it keeps
@@ -31,6 +33,7 @@ sys.path.insert(0, str(BAKEOFF))
 sys.path.insert(0, str(BAKEOFF.parent / "nlu"))
 from nlu import parse  # noqa: E402
 from transcribe import MODELS, SR, Omni  # noqa: E402
+from wake import CAR_KEYWORDS, spotter  # noqa: E402
 
 # the car's numbers (OmniEngine.java, VoiceAssistantService.java)
 WINDOW = 512                 # Silero VAD frame, 32 ms
@@ -152,6 +155,8 @@ class Live:
         self.name, self.cname = a.model, a.compare
         self.model = Omni(a.model)
         self.compare = Omni(a.compare) if a.compare else None
+        self.kws = None if a.no_wake else spotter("zh-en", keywords_file=CAR_KEYWORDS)
+        self.closing = False
         self.cfg = vad_config()
         self.out = BAKEOFF / "recordings" / f"live-{date.today():%Y%m%d}"
         self.device = a.device if a.device is not None else sd.default.device[0]
@@ -171,7 +176,8 @@ class Live:
         self.root.geometry("1100x640")
         self.root.configure(bg="#111")
         small = dict(bg="#111", font=("Segoe UI", 13))
-        tk.Label(self.root, fg="#aaa", text=f"SPACE = the steering-wheel button      Q = quit", **small).pack(pady=(14, 6))
+        keys = 'Say "Geely", or SPACE (the steering-wheel button)' if self.kws else "SPACE = the steering-wheel button"
+        tk.Label(self.root, fg="#aaa", text=f"{keys}      Q = quit", **small).pack(pady=(14, 6))
         tk.Label(self.root, fg="#777", text=f"{a.model} heard:", **small).pack()
         self.heard = tk.Label(self.root, fg="#fff", bg="#111", font=("Segoe UI", 38, "bold"), wraplength=1040)
         self.heard.pack(pady=(4, 4))
@@ -193,7 +199,19 @@ class Live:
         self.root.protocol("WM_DELETE_WINDOW", self.quit)
         mic = sd.query_devices(self.device, "input")["name"]
         self.say(f"Mic: {mic}.   Press SPACE, then speak.")
+        if self.kws:   # the mic stays open, as in the car
+            self.open_mic()
+            threading.Thread(target=self.wake_loop, daemon=True).start()
+            self.say(f'Mic: {mic}.   Say "Geely", or press SPACE, then speak.')
         self.tick()
+
+    def again(self):
+        return 'Say "Geely" or SPACE to try again.' if self.kws else "SPACE to try again."
+
+    def open_mic(self):
+        self.stream = sd.InputStream(device=self.device, samplerate=self.rate, channels=1, dtype="int16",
+                                     callback=self.on_audio)
+        self.stream.start()
 
     def say(self, s, color="#ddd"):
         self.status.config(text=s, fg=color)
@@ -217,9 +235,8 @@ class Live:
             if self.compare:
                 self.cheard.config(text="")
                 self.ccmd.config(text="")
-            self.stream = sd.InputStream(device=self.device, samplerate=self.rate, channels=1, dtype="int16",
-                                         callback=self.on_audio)
-            self.stream.start()
+            if self.stream is None:
+                self.open_mic()
             self.state = "listening"
             threading.Thread(target=self.session, daemon=True).start()
             self.say("● Listening…", "#f55")
@@ -235,15 +252,54 @@ class Live:
             x = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
         self.audio.put(x)
 
-    def session(self):
-        """Worker thread: one press, with the car's rules for when to stop listening."""
-        s = Session(self.cfg, self.model, self.compare)
-        t0, last, found = time.monotonic(), None, False
-        while self.state == "listening":
+    def wake_loop(self):
+        """Worker thread: while idle, listens for "Geely" as the car's WakeWord.java does."""
+        s, ring = self.kws.create_stream(), np.zeros(0, np.float32)
+        while not self.closing:
+            if self.state != "idle":
+                time.sleep(0.05)
+                continue
             try:
                 x = self.audio.get(timeout=0.05)
             except queue.Empty:
-                x = None
+                continue
+            ring = np.concatenate([ring, x])[-SR:]   # the last second, handed to the session
+            s.accept_waveform(SR, x)
+            woke = False
+            while self.kws.is_ready(s):
+                self.kws.decode_stream(s)
+                if self.kws.get_result(s):
+                    self.kws.reset_stream(s)
+                    woke = True
+            if woke and self.state == "idle":
+                self.state = "listening"
+                self.ui.put(("wake",))
+                self.save_wake(ring)
+                threading.Thread(target=self.session, args=(ring.copy(),), daemon=True).start()
+                s, ring = self.kws.create_stream(), np.zeros(0, np.float32)
+
+    def save_wake(self, ring):
+        """Each wake-up's last second, to tune the spotter on (wake.py --pos)."""
+        d = self.out / "wake"
+        d.mkdir(parents=True, exist_ok=True)
+        with wave.open(str(d / f"{datetime.now():%H%M%S}.wav"), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(SR)
+            w.writeframes((np.clip(ring, -1, 1) * 32767).astype("<i2").tobytes())
+
+    def session(self, preroll=None):
+        """Worker thread: one press (or "Geely"), with the car's rules for when to stop listening."""
+        s = Session(self.cfg, self.model, self.compare)
+        t0, last, found = time.monotonic(), None, False
+        while self.state == "listening":
+            if preroll is not None:
+                x, preroll = preroll, None
+            else:
+                try:
+                    x = self.audio.get(timeout=0.05)
+                except queue.Empty:
+                    x = None
             if x is not None:
                 for r in s.feed(x):
                     last = r
@@ -292,21 +348,27 @@ class Live:
             kind, *rest = self.ui.get_nowait()
             if kind == "heard":
                 self.show(*rest[0])
+            elif kind == "wake":
+                self.show("", [], "", [])
+                self.heard.config(text="")
+                self.cmd.config(text="")
+                self.say('● "Geely" heard: listening…', "#f55")
             else:
                 found, last = rest
-                self.stream.stop()
-                self.stream.close()
-                self.stream = None
+                if not self.kws:
+                    self.stream.stop()
+                    self.stream.close()
+                    self.stream = None
                 self.state = "idle"
                 if found:
-                    self.say("✓ The car would do this and stop listening.   SPACE to try again.", "#3c3")
+                    self.say(f"✓ The car would do this and stop listening.   {self.again()}", "#3c3")
                 elif last and last[1]:
-                    self.say("? A command, but not enough for the car to act on (no on/off, no value).   SPACE to try again.", "#fa0")
+                    self.say(f"? A command, but not enough for the car to act on (no on/off, no value).   {self.again()}", "#fa0")
                 elif last and last[0]:
-                    self.say("✗ No command in that: the car would keep listening, then give up.   SPACE to try again.", "#e66")
+                    self.say(f"✗ No command in that: the car would keep listening, then give up.   {self.again()}", "#e66")
                 else:
                     self.show("", [], "", [])
-                    self.say("Heard nothing.   SPACE to try again.", "#fa0")
+                    self.say(f"Heard nothing.   {self.again()}", "#fa0")
         on = self.stream is not None
         w = int(600 * min(1.0, (self.level * 1.6) if on else 0))
         self.meter.coords(self.bar, 0, 0, w, 14)
@@ -316,6 +378,7 @@ class Live:
         self.root.after(50, self.tick)
 
     def quit(self):
+        self.closing = True
         self.state = "idle"
         if self.stream is not None:
             self.stream.abort()
@@ -328,6 +391,7 @@ def main():
     ap.add_argument("--model", default="omni2-dz-onnx", help="a sherpa-onnx Omnilingual dir in models/, or omni / omni2")
     ap.add_argument("--compare", default="omni2", help='a second model on the same audio, "" for none')
     ap.add_argument("--device", type=int, help="input device (bakeoff/record.py --list-devices)")
+    ap.add_argument("--no-wake", action="store_true", help='SPACE only, no "Geely" (and no open mic while idle)')
     a = ap.parse_args()
     Live(a).root.mainloop()
 
