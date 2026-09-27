@@ -46,6 +46,12 @@ numbers as words (اثنين و عشرين; زوج only on its own, زوج در�
 write exactly this, so new lines in `prompts.py` must follow them; `prompts.py` checks that
 every command line parses to its command and every everyday line to nothing.
 
+**Changing the list once recording has started**: change a line's text in place, or add new lines
+to `ADDED` at the end of `prompts.py`; never insert or delete in the middle, because `read.py`
+finds a line's takes by its number. Takes of a line whose text changed go to `train/rejected/`
+(they no longer match what the line says), and the reader asks for that line again. Restart
+`read.py` after any change: it reads the list when it opens.
+
 ## 2. Car takes (`label.py`), later
 
 The car's mic and engine noise are what the model has to cope with. In the car:

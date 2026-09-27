@@ -80,7 +80,7 @@
 080	شعل الماساج	seat_massage:set
 081	حل الكوفر	trunk_control:set
 082	سكر الكوفر	trunk_control:unset
-083	حل الماليت	trunk_control:set
+083	حل لامال	trunk_control:set
 084	حل البوشون تاع ليصانص	fuel_door_open
 085	حل الريزيرفوار	fuel_door_open
 086	شعل الضو	exterior_light_control:set
@@ -154,3 +154,4 @@
 154	واش كليتو البارح	-
 155	ما كاين حتى مشكل	-
 156	نتعشاو عند جدتي	-
+157	سكر لامال	trunk_control:unset

@@ -69,7 +69,7 @@ COMMANDS = [
     ("سخن المرايات", "seat_heat:set"), ("شعل الماساج", "seat_massage:set"),
     # body
     ("حل الكوفر", "trunk_control:set"), ("سكر الكوفر", "trunk_control:unset"),
-    ("حل الماليت", "trunk_control:set"), ("حل البوشون تاع ليصانص", "fuel_door_open"),
+    ("حل لامال", "trunk_control:set"), ("حل البوشون تاع ليصانص", "fuel_door_open"),
     ("حل الريزيرفوار", "fuel_door_open"),
     # lights and screen
     ("شعل الضو", "exterior_light_control:set"), ("طفي الضو", "exterior_light_control:unset"),
@@ -109,6 +109,12 @@ CHAT = [
     "واش كليتو البارح", "ما كاين حتى مشكل", "نتعشاو عند جدتي",
 ]
 
+# Lines added once recording had started go here, at the end, so the numbers of lines already
+# recorded never move (read.py finds a line's takes by its number). (sentence, expected)
+ADDED = [
+    ("سكر لامال", "trunk_control:unset"),
+]
+
 
 def expected_ok(text, expect):
     cmds = [c for c in parse(text, "ar-DZ") if c.intent]
@@ -125,7 +131,7 @@ def expected_ok(text, expect):
 
 
 def main():
-    rows = [(t, e) for t, e in COMMANDS] + [(t, None) for t in CHAT]
+    rows = [(t, e) for t, e in COMMANDS] + [(t, None) for t in CHAT] + list(ADDED)
     bad = 0
     for t, e in rows:
         ok, cmds = expected_ok(t, e)
@@ -136,7 +142,7 @@ def main():
     with open(out, "w", encoding="utf-8", newline="\n") as fh:
         for i, (t, e) in enumerate(rows, 1):
             fh.write(f"{i:03d}\t{t}\t{e or '-'}\n")
-    print(f"{len(rows)} lines ({len(COMMANDS)} commands, {len(CHAT)} chat), {bad} wrong -> {out}")
+    print(f"{len(rows)} lines ({len(COMMANDS)} commands, {len(CHAT)} chat, {len(ADDED)} added), {bad} wrong -> {out}")
     sys.exit(1 if bad else 0)
 
 
