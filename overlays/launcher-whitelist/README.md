@@ -7,8 +7,8 @@ home screen by itself: the driver still picks cards with the launcher's own gest
 |---|---|
 | Package | `com.coolray.overlay.launcher.whitelist` |
 | Target | `com.flyme.auto.launcher` (`/system/priv-app/GeelyAutoLauncher`, 1.0.20250226G(72)) |
-| Replaces | `array/all_aicy_widget_whitelist` — the 9 stock entries, verbatim, plus 5 |
-| Adds | Stock tyre-pressure card (F4); Drive Assist fuel, climate and trip cards (F1–F3), inert until `drivemem` ships them; the gear + drive mode card from [`drive-card/`](../../drive-card/README.md) |
+| Replaces | `array/all_aicy_widget_whitelist` — the 9 stock entries, verbatim, plus 14 |
+| Adds | Stock tyre-pressure card (F4); Drive Assist fuel, climate and trip cards (F1–F3), inert until `drivemem` ships them; the gear + drive mode card from [`drive-card/`](../../drive-card/README.md); the live RPM card from [`rpm-widget/`](../../rpm-widget/README.md); the eight instrument-panel cards from [`cockpit/`](../../cockpit/README.md#launcher-cards) |
 | Signed | AOSP platform test key, `C8:A2:E9:BC:…:2A:B8`, the same as the car's system apps |
 | Touches `/system` | No. The APK lives in `/data/app` |
 

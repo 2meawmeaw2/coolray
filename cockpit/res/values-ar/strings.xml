@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">لوحة العدادات</string>
+    <string name="no_car">لا يوجد اتصال بالسيارة</string>
+
+    <string name="rpm_caption">دوران المحرك ×1000</string>
+    <string name="speed_caption">السرعة</string>
+    <string name="fuel">الوقود</string>
+    <string name="coolant">حرارة المحرك</string>
+    <string name="range">المدى المتبقي</string>
+    <string name="outside">الحرارة الخارجية</string>
+
+    <!-- as the stock launcher card: تكيفي for adaptive -->
+    <string name="mode_eco">اقتصادي</string>
+    <string name="mode_comfort">مريح</string>
+    <string name="mode_sport">رياضي</string>
+    <string name="mode_adaptive">تكيفي</string>
+
+    <string name="trip_a">الرحلة A</string>
+    <string name="trip_b">الرحلة B</string>
+    <string name="trip_distance">المسافة</string>
+    <string name="trip_time">المدة</string>
+    <string name="trip_speed">متوسط السرعة</string>
+    <string name="trip_fuel">متوسط الاستهلاك</string>
+
+    <string name="vehicle">السيارة</string>
+    <string name="odometer">العداد</string>
+    <string name="service">الصيانة بعد</string>
+    <string name="service_fmt">%1$s كم · %2$s يوم</string>
+    <string name="battery">البطارية</string>
+    <string name="cabin">المقصورة</string>
+
+    <string name="tires">ضغط الإطارات (kPa)</string>
+
+    <string name="status">الحالة</string>
+    <string name="park_brake">فرامل الوقوف</string>
+    <string name="belt_driver">حزام السائق</string>
+    <string name="belt_passenger">حزام الراكب</string>
+    <string name="doors">الأبواب</string>
+    <string name="applied">مفعّلة</string>
+    <string name="released">محررة</string>
+    <string name="fastened">مربوط</string>
+    <string name="unfastened">غير مربوط</string>
+    <string name="closed">مغلقة</string>
+    <string name="open_fmt">%d مفتوحة</string>
+
+    <string name="unit_kmh">كم/س</string>
+    <string name="unit_rpm">د/د</string>
+    <string name="unit_km">كم</string>
+    <string name="unit_l">ل</string>
+    <string name="unit_l100">ل/100 كم</string>
+    <string name="unit_v">فولت</string>
+    <string name="unit_h">س</string>
+
+    <string name="card_speed_label">السرعة ودوران المحرك</string>
+    <string name="card_fuel_label">الوقود والمدى</string>
+    <string name="card_engine_label">حرارة المحرك والبطارية</string>
+    <string name="card_tires_label">ضغط الإطارات</string>
+    <string name="engine_speed">دوران المحرك</string>
+    <string name="tires_short">الإطارات</string>
+    <string name="notif_channel">بطاقات الشاشة الرئيسية</string>
+    <string name="notif_title">يعرض قيم السيارة على الشاشة الرئيسية</string>
+    <string name="preview_sample">معاينة البطاقات: قيم تجريبية، ليست من السيارة</string>
+    <string name="preview_live">معاينة البطاقات: قيم مباشرة من السيارة</string>
+    <string name="demo">قيادة محاكاة، ليست السيارة</string>
+    <string name="preview_demo">معاينة البطاقات: قيادة محاكاة، ليست من السيارة</string>
+    <string name="top_description">السرعة %1$s كم/س، دوران المحرك %2$s د/د، ناقل الحركة %3$s، %4$s. يفتح لوحة العدادات.</string>
+    <string name="standin_title">محاكاة الشاشة الرئيسية لـ Flyme على الحاسوب</string>
+    <string name="standin_demo">محاكاة الشاشة الرئيسية لـ Flyme · قيادة محاكاة، ليست السيارة</string>
+    <string name="standin_map">بطاقة الخريطة (الأصلية)</string>
+    <string name="standin_grant">%d أدوات غير مرتبطة. نفّذ: adb shell appwidget grantbind --package com.coolray.cockpit --user 0 ثم افتح الشاشة مجددًا.</string>
+</resources>

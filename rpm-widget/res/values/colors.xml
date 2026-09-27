@@ -1,0 +1,6 @@
+<resources>
+    <color name="rpm_primary">#E6000000</color>
+    <color name="rpm_secondary">#80000000</color>
+    <color name="rpm_track">#1A000000</color>
+    <color name="rpm_accent">#0088FF</color>
+</resources>

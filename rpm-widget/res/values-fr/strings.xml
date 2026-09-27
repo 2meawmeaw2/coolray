@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Régime moteur</string>
+    <string name="engine_speed">Régime moteur</string>
+    <string name="unavailable">Signal indisponible</string>
+    <string name="notification_title">Régime moteur en direct</string>
+    <string name="notification_channel">Widget régime moteur</string>
+</resources>

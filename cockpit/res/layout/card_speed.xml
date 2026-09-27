@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Speed | engine speed: the panel's two dials.
+     432 x 144 px, the size the Flyme row draws every card (density 160: dp = px).
+     No root background: the launcher paints the card. RemoteViews-safe views,
+     start/end only, so it mirrors in Arabic; numbers and bars stay left to right.
+     Also the initialLayout, so values start as "—". Cards.java fills the ids. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:paddingStart="40dp"
+    android:paddingEnd="40dp"
+    android:paddingTop="22dp">
+
+    <LinearLayout
+        style="@style/Card.Cell"
+        android:layout_width="136dp"
+        android:layout_weight="0">
+        <TextView
+            style="@style/Card.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/speed_caption" />
+        <!-- number, then its unit; the unit gives way first when space runs out -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/speed_value"
+                style="@style/Card.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="—" />
+            <TextView
+                style="@style/Card.Unit"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/unit_kmh" />
+        </LinearLayout>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="10dp">
+            <ProgressBar
+                android:id="@+id/speed_bar"
+                style="@style/Card.Bar"
+                android:progressDrawable="@drawable/card_bar"
+                android:max="200" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- 1 px divider as on the stock Music card; a TextView because a plain View
+         is not a RemoteViews class on Android 9. At the same x on all three
+         two-column cards, so they line up side by side on the row. -->
+    <TextView
+        android:layout_width="1dp"
+        android:layout_height="72dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="14dp"
+        android:background="@color/card_divider"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout style="@style/Card.Cell">
+        <TextView
+            style="@style/Card.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/engine_speed" />
+        <!-- number, then its unit; the unit gives way first when space runs out -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/rpm_value"
+                style="@style/Card.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="—" />
+            <TextView
+                style="@style/Card.Unit"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/unit_rpm" />
+        </LinearLayout>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="10dp">
+            <ProgressBar
+                android:id="@+id/rpm_bar"
+                style="@style/Card.Bar"
+                android:progressDrawable="@drawable/card_bar_rpm"
+                android:secondaryProgress="2000"
+                android:max="8000" />
+            <ProgressBar
+                android:id="@+id/rpm_bar_red"
+                style="@style/Card.Bar"
+                android:progressDrawable="@drawable/card_bar_rpm_red"
+                android:secondaryProgress="2000"
+                android:max="8000"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

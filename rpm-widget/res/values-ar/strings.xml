@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">دورات المحرك</string>
+    <string name="engine_speed">سرعة المحرك</string>
+    <string name="unavailable">الإشارة غير متاحة</string>
+    <string name="notification_title">دورات المحرك المباشرة</string>
+    <string name="notification_channel">أداة دورات المحرك</string>
+</resources>

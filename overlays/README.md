@@ -285,6 +285,7 @@ Android mirrors their layouts, not only their text. What to check:
   native and does not mirror, but its Android toasts do.
 - **Fonts.** `NotoNaskhArabicUI` is present in `/system/fonts`, so glyphs will render.
   Line height is taller than Latin text, so two-line tiles may clip.
+  [fonts/](../fonts/README.md) swaps it for IBM Plex Sans Arabic (an even taller line box).
 - **Mixed UI.** Most of the system (Settings, launcher) has no Arabic yet, so the
   screen will mix Arabic, English and mirrored layouts until later phases.
 - Whether the unit's language picker offers Arabic or French at all is unverified.

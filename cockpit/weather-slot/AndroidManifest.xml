@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The cockpit's top widget, built under the stock weather app's package so the
+     launcher's top-right slot shows it: that slot binds only
+     com.flyme.auto.weather/…appwidget.OrdinaryAppWidgetProvider, hard-coded in the
+     launcher (cockpit/README.md, "Top widget"). Same code and resources as the
+     cockpit app; class names are given in full because they live in
+     com.coolray.cockpit. No activity: a tap opens com.coolray.cockpit's panel.
+
+     Installed as an update of the stock weather app. That works only while the
+     weather app is signed with the firmware's platform key, as this is.
+     `adb uninstall com.flyme.auto.weather` removes the update and brings the stock
+     weather app back. build.sh stamps a version above any stock one. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.flyme.auto.weather"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="28" />
+
+    <uses-permission android:name="android.car.permission.CAR_POWERTRAIN" />
+    <uses-permission android:name="android.car.permission.CAR_INFO" />
+    <uses-permission android:name="android.car.permission.CAR_EXTERIOR_ENVIRONMENT" />
+    <uses-permission android:name="android.car.permission.CAR_ENERGY_PORTS" />
+    <uses-permission android:name="android.car.permission.CAR_VENDOR_EXTENSION" />
+    <uses-permission android:name="android.car.permission.CAR_MILEAGE" />
+    <uses-permission android:name="android.car.permission.CAR_TIRES" />
+    <uses-permission android:name="android.car.permission.CAR_DYNAMICS_STATE" />
+    <uses-permission android:name="android.car.permission.CAR_ENGINE_DETAILED" />
+    <uses-permission android:name="android.car.permission.CAR_SPEED" />
+    <uses-permission android:name="android.car.permission.CAR_ENERGY" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:label="@string/top_label"
+        android:icon="@drawable/ic_app"
+        android:allowBackup="false"
+        android:supportsRtl="true">
+
+        <receiver
+            android:name="com.flyme.auto.weather.module.ipcservice.appwidget.OrdinaryAppWidgetProvider"
+            android:label="@string/top_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/top_widget" />
+        </receiver>
+
+        <service
+            android:name="com.coolray.cockpit.CardService"
+            android:exported="false" />
+
+        <!-- Simulated drive on a laptop emulator only; refuses on the car (Demo.java). -->
+        <receiver
+            android:name="com.coolray.cockpit.DemoReceiver"
+            android:exported="true" />
+    </application>
+</manifest>

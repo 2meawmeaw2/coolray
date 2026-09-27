@@ -26,5 +26,18 @@
 
         <!-- Gear + drive mode card, a standalone app: drive-card/ in this repo. -->
         <item>com.coolray.drivecard/com.coolray.drivecard.DriveCardWidget</item>
+        <!-- Live petrol engine RPM: rpm-widget/ in this repo. -->
+        <item>com.coolray.rpm/com.coolray.rpm.RpmWidget</item>
+
+        <!-- The instrument panel as cards: cockpit/ in this repo (Cards.java).
+             cockpit/build.sh refuses to build if one is missing here. -->
+        <item>com.coolray.cockpit/com.coolray.cockpit.SpeedCard</item>
+        <item>com.coolray.cockpit/com.coolray.cockpit.FuelCard</item>
+        <item>com.coolray.cockpit/com.coolray.cockpit.EngineCard</item>
+        <item>com.coolray.cockpit/com.coolray.cockpit.TripACard</item>
+        <item>com.coolray.cockpit/com.coolray.cockpit.TripBCard</item>
+        <item>com.coolray.cockpit/com.coolray.cockpit.TireCard</item>
+        <item>com.coolray.cockpit/com.coolray.cockpit.VehicleCard</item>
+        <item>com.coolray.cockpit/com.coolray.cockpit.StatusCard</item>
     </string-array>
 </resources>

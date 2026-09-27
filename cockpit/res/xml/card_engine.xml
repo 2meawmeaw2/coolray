@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Flyme card row draws every card at 432 x 144 px whatever is declared
+     (docs/LAUNCHER-WIDGETS.md section 4); these are its own values. CardService
+     pushes the updates, so no update period. The preview is the edit-panel tile,
+     432 x 144 day and night, drawn by CardPreviewActivity (README.md). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="432dp"
+    android:minHeight="144dp"
+    android:resizeMode="none"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    android:initialLayout="@layout/card_engine"
+    android:previewImage="@drawable/card_engine_preview" />

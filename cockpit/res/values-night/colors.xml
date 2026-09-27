@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher cards, NIGHT. Same keys as values/colors.xml. -->
+<resources>
+    <color name="card_text_primary">#E6FFFFFF</color>
+    <color name="card_text_secondary">#66FFFFFF</color>
+    <color name="card_divider">#1AFFFFFF</color>
+    <color name="card_track">#1AFFFFFF</color>
+    <color name="card_accent">#FF0088FF</color>
+    <color name="card_warn">#FFFFB020</color>
+    <color name="card_red">#FFFF4D4F</color>
+    <color name="card_red_zone">#4DFF4D4F</color>
+    <color name="card_line">#4DFFFFFF</color>
+    <color name="card_bg">#FA15191F</color>
+</resources>

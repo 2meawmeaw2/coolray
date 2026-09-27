@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Engine coolant: a thermometer in waves, as the cluster's telltale. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/card_text_secondary"
+        android:pathData="M11,3h2v11.3a3.2,3.2 0,1 1,-2 0z" />
+    <path
+        android:strokeColor="@color/card_text_secondary"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M13,6.5h2.5M13,9.5h2.5M1.5,19q1.6,-1.6 3.2,0t3.2,0M16.1,19q1.6,-1.6 3.2,0t3.2,0" />
+</vector>

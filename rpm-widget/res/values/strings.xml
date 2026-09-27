@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Engine RPM</string>
+    <string name="engine_speed">Engine speed</string>
+    <string name="unavailable">Signal unavailable</string>
+    <string name="notification_title">Live engine RPM</string>
+    <string name="notification_channel">RPM widget</string>
+</resources>

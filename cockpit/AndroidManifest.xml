@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full-screen instrument panel (speed, RPM, gear, fuel, coolant, trips, tyres),
+     and the same values as cards for the stock launcher's card row.
+     Read only: no car setters anywhere. build.sh stamps the version.
+     Platform-signed (the car's firmware uses the public AOSP test key), which is what
+     grants the signature|privileged read permissions below; see README.md. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.cockpit"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="28" />
+
+    <uses-permission android:name="android.car.permission.CAR_POWERTRAIN" />
+    <uses-permission android:name="android.car.permission.CAR_INFO" />
+    <uses-permission android:name="android.car.permission.CAR_EXTERIOR_ENVIRONMENT" />
+    <uses-permission android:name="android.car.permission.CAR_ENERGY_PORTS" />
+    <!-- signature|privileged: vendor ids 0x2xxxxxxx, odometer, tyres, speed -->
+    <uses-permission android:name="android.car.permission.CAR_VENDOR_EXTENSION" />
+    <uses-permission android:name="android.car.permission.CAR_MILEAGE" />
+    <uses-permission android:name="android.car.permission.CAR_TIRES" />
+    <uses-permission android:name="android.car.permission.CAR_DYNAMICS_STATE" />
+    <uses-permission android:name="android.car.permission.CAR_ENGINE_DETAILED" />
+    <uses-permission android:name="android.car.permission.CAR_SPEED" />
+    <uses-permission android:name="android.car.permission.CAR_ENERGY" />
+    <!-- launcher cards: CardService, restarted at boot when a card is placed -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_app"
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:theme="@style/Cockpit">
+
+        <activity
+            android:name=".CockpitActivity"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:configChanges="uiMode|screenSize|orientation|keyboard|keyboardHidden|navigation">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Developer preview of the cards, started over adb; no launcher icon. -->
+        <activity
+            android:name=".CardPreviewActivity"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:configChanges="uiMode|screenSize|orientation|keyboard|keyboardHidden|navigation" />
+
+        <!-- Launcher cards (Cards.java). Every component must also be listed in
+             overlays/launcher-whitelist, or Flyme never offers it; build.sh checks.
+             Exported so `adb shell am broadcast` can wake the freshly installed
+             (stopped) package for the first test; a stray update only redraws. -->
+        <receiver
+            android:name=".SpeedCard"
+            android:label="@string/card_speed_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <!-- one receiver is enough to restart CardService; CardWidget handles both -->
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/card_speed" />
+        </receiver>
+        <receiver
+            android:name=".FuelCard"
+            android:label="@string/card_fuel_label"
+            android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/card_fuel" />
+        </receiver>
+        <receiver
+            android:name=".EngineCard"
+            android:label="@string/card_engine_label"
+            android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/card_engine" />
+        </receiver>
+        <receiver
+            android:name=".TripACard"
+            android:label="@string/trip_a"
+            android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/card_trip_a" />
+        </receiver>
+        <receiver
+            android:name=".TripBCard"
+            android:label="@string/trip_b"
+            android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/card_trip_b" />
+        </receiver>
+        <receiver
+            android:name=".TireCard"
+            android:label="@string/card_tires_label"
+            android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/card_tires" />
+        </receiver>
+        <receiver
+            android:name=".VehicleCard"
+            android:label="@string/vehicle"
+            android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/card_vehicle" />
+        </receiver>
+        <receiver
+            android:name=".StatusCard"
+            android:label="@string/status"
+            android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/card_status" />
+        </receiver>
+
+        <!-- The top widget (TopWidget.java), for the launcher's top-right slot. Not in
+             the card-row whitelist: the row would draw it at 432 x 144. -->
+        <receiver
+            android:name=".TopWidget"
+            android:label="@string/top_label"
+            android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/top_widget" />
+        </receiver>
+
+        <service
+            android:name=".CardService"
+            android:exported="false" />
+
+        <!-- Laptop stand-in for the Flyme home screen, hosting the real widgets
+             (LauncherStandInActivity). No uiMode in configChanges: a day/night switch
+             re-creates it and re-binds every widget, as the launcher does. -->
+        <activity
+            android:name=".LauncherStandInActivity"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:theme="@style/Cockpit"
+            android:configChanges="screenSize|orientation|keyboard|keyboardHidden|navigation" />
+
+        <!-- Simulated drive for a laptop emulator (Demo.java). Exported for adb;
+             it refuses on the car, where android.car exists. -->
+        <receiver
+            android:name=".DemoReceiver"
+            android:exported="true" />
+    </application>
+</manifest>

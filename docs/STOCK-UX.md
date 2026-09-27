@@ -219,6 +219,14 @@ ro.boot.flash.locked      = 1
 runtime), so a write might not be caught until the next verified boot. What
 happens then is unknown. An unbootable head unit also loses the reverse camera.
 
+> **Update 2026-09-26:** the verified-boot question is answered. The Community Pack
+> had already written to `/system` (Google apps in `/system/etc`, Vosk/ONNX libraries
+> in `/system/lib64`), and the unit boots normally. `verify` is set only on the
+> `recoveryonly` fstab entries, and `/system` is mounted read-write. Nothing checks
+> `/system` at boot. The remaining risk is a file that breaks boot (an unparseable
+> `fonts.xml`, a bad library). So test through a bind mount first, and make it
+> permanent only once it has run. [fonts/](../fonts/README.md) follows that pattern.
+
 **Safe variant:** bind-mount an English copy of the directory from `/data` over
 the original at runtime (adb root can), labelled with the same SELinux context,
 then restart `evsapp` **while parked**. The partition is untouched; a reboot

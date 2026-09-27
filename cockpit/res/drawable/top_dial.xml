@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The top widget's dial, for a 192 x 192 px gauge: a 240 degree track from 150
+     to 30 degrees (as GaugeView), its red zone from 6000 of 8000 rpm, and a tick
+     per 1000 rpm. Generated with awk from that geometry. The live arc is the
+     ProgressBar ring in top_ring.xml, on the same 84 px radius and 10 px width. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
+    <path
+        android:strokeColor="@color/card_track"
+        android:strokeWidth="10"
+        android:pathData="M23.25,138.00 A84,84 0 1,1 168.75,138.00" />
+    <path
+        android:strokeColor="@color/card_red_zone"
+        android:strokeWidth="10"
+        android:pathData="M168.75,54.00 A84,84 0 0,1 168.75,138.00" />
+    <path
+        android:strokeColor="@color/card_text_secondary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M33.65,132.00 L39.71,128.50 M24.00,96.00 L31.00,96.00 M33.65,60.00 L39.71,63.50 M60.00,33.65 L63.50,39.71 M96.00,24.00 L96.00,31.00 M132.00,33.65 L128.50,39.71 " />
+    <path
+        android:strokeColor="@color/card_red"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M158.35,60.00 L152.29,63.50 M168.00,96.00 L161.00,96.00 M158.35,132.00 L152.29,128.50 " />
+</vector>

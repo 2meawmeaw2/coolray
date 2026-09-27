@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stock launcher supplies the background and fixed 432 x 144 size. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rpm_card" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:paddingStart="40dp" android:paddingEnd="40dp"
+    android:paddingTop="14dp" android:paddingBottom="14dp">
+    <TextView android:id="@+id/rpm_title" android:layout_width="match_parent" android:layout_height="28dp"
+        android:text="@string/engine_speed" android:textSize="22dp" android:fontFamily="sans-serif-medium"
+        android:textColor="@color/rpm_secondary" android:gravity="start|center_vertical"
+        android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/rpm_value" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:text="—" android:textSize="48dp"
+            android:fontFamily="sans-serif-medium" android:includeFontPadding="false"
+            android:textDirection="ltr" android:gravity="start|center_vertical"
+            android:textColor="@color/rpm_primary" android:singleLine="true" />
+        <TextView android:layout_width="wrap_content" android:layout_height="match_parent"
+            android:text="RPM" android:textSize="20dp" android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false" android:gravity="center_vertical" android:textColor="@color/rpm_secondary" />
+    </LinearLayout>
+    <ProgressBar android:id="@+id/rpm_bar" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="8dp"
+        android:max="8000" android:progress="0" android:progressTint="@color/rpm_accent"
+        android:progressBackgroundTint="@color/rpm_track" android:layoutDirection="ltr"
+        android:importantForAccessibility="no" />
+</LinearLayout>

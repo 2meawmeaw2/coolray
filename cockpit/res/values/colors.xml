@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher cards, DAY. Night: values-night/colors.xml, same keys. The launcher
+     inflates a card in its own configuration, so these follow the system
+     day/night switch; the stock tokens are in docs/LAUNCHER-WIDGETS.md section 6.
+     The full-screen panel does not use them: it is always dark (Palette.java). -->
+<resources>
+    <color name="card_text_primary">#E6000000</color>
+    <color name="card_text_secondary">#66000000</color>
+    <color name="card_divider">#1A000000</color>
+    <color name="card_track">#1A000000</color>
+    <color name="card_accent">#FF0088FF</color>
+    <!-- warnings: darker than the night shades, to read on the white card -->
+    <color name="card_warn">#FFD46B08</color>
+    <color name="card_red">#FFE0282E</color>
+    <color name="card_red_zone">#40E0282E</color>
+    <color name="card_line">#40000000</color>
+    <!-- The launcher's own card colour. Only for the previews, never a card background. -->
+    <color name="card_bg">#F2FFFFFF</color>
+</resources>

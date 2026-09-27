@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cockpit</string>
+    <string name="no_car">No connection to the car</string>
+
+    <string name="rpm_caption">Engine speed ×1000</string>
+    <string name="speed_caption">Speed</string>
+    <string name="fuel">Fuel</string>
+    <string name="coolant">Coolant</string>
+    <string name="range">Range</string>
+    <string name="outside">Outside</string>
+
+    <!-- DriveMode's labels for 0x22010101 / 102 / 103 / 141, as in drive-card/ -->
+    <string name="mode_eco">Eco</string>
+    <string name="mode_comfort">Comfort</string>
+    <string name="mode_sport">Sport</string>
+    <string name="mode_adaptive">Adaptive</string>
+
+    <string name="trip_a">Trip A</string>
+    <string name="trip_b">Trip B</string>
+    <string name="trip_distance">Distance</string>
+    <string name="trip_time">Time</string>
+    <string name="trip_speed">Avg speed</string>
+    <string name="trip_fuel">Avg fuel</string>
+
+    <string name="vehicle">Vehicle</string>
+    <string name="odometer">Odometer</string>
+    <string name="service">Service in</string>
+    <!-- %1$s km, %2$s days -->
+    <string name="service_fmt">%1$s km · %2$s d</string>
+    <string name="battery">Battery</string>
+    <string name="cabin">Cabin</string>
+
+    <string name="tires">Tire pressure (kPa)</string>
+
+    <string name="status">Status</string>
+    <string name="park_brake">Parking brake</string>
+    <string name="belt_driver">Driver belt</string>
+    <string name="belt_passenger">Passenger belt</string>
+    <string name="doors">Doors</string>
+    <string name="applied">On</string>
+    <string name="released">Off</string>
+    <string name="fastened">Fastened</string>
+    <string name="unfastened">Unfastened</string>
+    <string name="closed">Closed</string>
+    <string name="open_fmt">%d open</string>
+
+    <string name="unit_kmh">km/h</string>
+    <string name="unit_rpm">rpm</string>
+    <string name="unit_km">km</string>
+    <string name="unit_l">L</string>
+    <string name="unit_l100">L/100 km</string>
+    <string name="unit_v">V</string>
+    <string name="unit_h">h</string>
+    <string name="unit_c" translatable="false">°C</string>
+    <string name="unit_kpa" translatable="false">kPa</string>
+
+    <!-- Launcher cards (Cards.java). On Flyme the label only reaches the launcher's
+         analytics; other launchers show it in their widget list. -->
+    <string name="card_speed_label">Speed and RPM</string>
+    <string name="card_fuel_label">Fuel and range</string>
+    <string name="card_engine_label">Coolant and battery</string>
+    <string name="card_tires_label">Tire pressure</string>
+    <string name="engine_speed">Engine speed</string>
+    <string name="tires_short">Tires</string>
+    <string name="notif_channel">Home screen cards</string>
+    <string name="notif_title">Showing car values on the home screen</string>
+    <string name="preview_sample">Card preview: sample values, not from the car</string>
+    <string name="preview_live">Card preview: live values from the car</string>
+    <!-- Demo.java: a simulated drive, laptop emulator only -->
+    <string name="demo">Simulated drive, not the car</string>
+    <string name="preview_demo">Card preview: simulated drive, not from the car</string>
+    <!-- TopWidget -->
+    <string name="top_label">Cockpit</string>
+    <!-- read aloud by TalkBack: speed, rpm, gear, drive mode -->
+    <string name="top_description">Speed %1$s km/h, engine %2$s rpm, gear %3$s, %4$s. Opens the cockpit.</string>
+    <!-- LauncherStandInActivity: laptop stand-in for the Flyme home screen -->
+    <string name="standin_title">Laptop stand-in for the Flyme home screen</string>
+    <string name="standin_demo">Laptop stand-in for the Flyme home screen · simulated drive, not the car</string>
+    <string name="standin_map">Map tile (stock)</string>
+    <string name="standin_grant">%d widgets not bound. Run: adb shell appwidget grantbind --package com.coolray.cockpit --user 0, then open this again.</string>
+</resources>

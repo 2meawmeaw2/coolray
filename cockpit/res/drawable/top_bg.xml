@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The top widget paints its own panel: the launcher's top slot, unlike the card
+     row, draws no card behind it (DesktopWidgetHostView). Same colour and corners
+     as the launcher's cards, so it reads as one set with the row. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/card_bg" />
+    <corners android:radius="4dp" />
+</shape>

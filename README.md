@@ -23,13 +23,17 @@ documentation. Where something is unverified, it says so.
 | [docs/TOOLING.md](docs/TOOLING.md) | Build setup, probe commands, and the Windows traps |
 | [docs/UPSTREAM-BUGS.md](docs/UPSTREAM-BUGS.md) | Real bugs found in `drive_assist` upstream, with fixes |
 | [docs/STOCK-UX.md](docs/STOCK-UX.md) | Keeping the stock launcher: where Drive Assist features fit into it, and what can be translated |
+| [fonts/README.md](fonts/README.md) | Making IBM Plex Sans Arabic the system Arabic font |
 
-**Setting up a car:** see [USER.md](USER.md): double-click `setup-car.cmd`.
-Behind it, `./car.sh` (Git Bash) is the one entry point. `./car.sh status`
+**Setting up a car:** see [USER.md](USER.md): one file, `CoolraySetup.cmd`, runs on
+any Windows laptop and puts everything on the car: the cockpit top widget, the cards,
+the Cockpit app ([installer/](installer/README.md) builds it). The developer tool
+behind the older `setup-car.cmd` is `./car.sh` (Git Bash). `./car.sh status`
 reports on the connected car; `./car.sh install` puts the gear + drive mode card
-([drive-card/](drive-card/README.md)) and the launcher card whitelist on it, checking
-first and asking before any change; `./car.sh rollback` removes them. `./car.sh help`
-lists everything.
+([drive-card/](drive-card/README.md)), the instrument panel app with its eight
+launcher cards ([cockpit/](cockpit/README.md)) and the launcher card whitelist on it,
+checking first and asking before any change; `./car.sh rollback` removes them.
+`./car.sh help` lists everything.
 
 ---
 

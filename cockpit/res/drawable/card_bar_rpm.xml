@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Engine speed bar with the red zone from 6000 (Signals.RPM_RED). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape><corners android:radius="3dp" /><solid android:color="@color/card_track" /></shape>
+    </item>
+    <!-- The red zone, fixed: secondaryProgress 2000 of 8000, clipped from the right. -->
+    <item android:id="@android:id/secondaryProgress">
+        <clip android:gravity="right">
+            <shape><corners android:radius="3dp" /><solid android:color="@color/card_red_zone" /></shape>
+        </clip>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip><shape><corners android:radius="3dp" /><solid android:color="@color/card_accent" /></shape></clip>
+    </item>
+</layer-list>

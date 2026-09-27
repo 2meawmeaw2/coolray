@@ -1,19 +1,28 @@
-# Setting up a car: gear + drive mode card
+# Setting up a car
 
-This puts a card on the car's home screen, next to the stock cards, showing the
-**current gear** and the **drive mode** (Eco, Comfort, Sport, Adaptive). It stays
-there and updates by itself, day and night, after every restart.
+This puts the Coolray cockpit on the car's home screen:
 
-![The card, day and night](drive-card/res/drawable-nodpi/card_preview.png)
-![](drive-card/res/drawable-night-nodpi/card_preview.png)
+- **Top right, in place of the weather tile:** speed, engine speed, gear, drive mode,
+  outside temperature, fuel and range, engine temperature and battery. It appears by
+  itself.
+- **Bottom row, cards the customer picks:** gear and drive mode, speed and RPM, fuel
+  and range, coolant and battery, trip A, trip B, tyre pressures, vehicle (odometer,
+  service, temperatures), status (parking brake, doors, seat belts).
+- **A Cockpit app:** a full-screen instrument panel. Tapping the top widget opens it.
+
+Everything updates by itself, day and night, after every restart, in English, French
+and Arabic.
+
+![The top widget](cockpit/res/drawable-nodpi/card_top_preview.png)
 
 Made for the **Geely Coolray, head unit IHU624G**.
 
 ---
 
-## The one file to run: `setup-car.cmd`
+## The one file to run: `CoolraySetup.cmd`
 
-It is in the `coolray` folder. Double-click it. It does everything on the car.
+Any Windows 10 or 11 laptop, nothing else to install. The first time on a new laptop
+it offers to download Google's `adb` tool (about 7 MB, internet needed once).
 
 ### Every car, three steps
 
@@ -21,27 +30,25 @@ It is in the `coolray` folder. Double-click it. It does everything on the car.
 If the car screen asks *"Allow USB debugging?"*, tap **Allow** (tick *Always
 allow* if it is offered).
 
-**2. Laptop.** Double-click **`setup-car.cmd`**. It checks the car, shows what it
+**2. Laptop.** Double-click **`CoolraySetup.cmd`**. It checks the car, shows what it
 will do and asks:
 
 ```
 Make these changes on the car? [y/N]
 ```
 
-Type **`y`** and press Enter. Wait until it prints **Next**. That is about a
-minute; the car's home screen restarts twice on the way, which is normal.
+Type **`y`** and press Enter. It takes about a minute, and the car's home screen
+restarts twice on the way; that is normal. It ends with **Finished**.
 
-**3. Car screen.** Long-press any card on the home screen for half a second →
-the card panel opens → tap the **Gear / Drive mode** tile → **Submit**.
+**3. Car screen.** The top widget is already there. For the cards: long-press any
+card on the home screen for half a second → the card panel opens → tap each card the
+customer wants → **Submit**.
 
-Done. The card shows the gear and drive mode right away.
+> Step 3 is by hand because the car only lets the driver place cards.
 
-> Step 3 is the only thing done by hand: the car only lets the driver place
-> cards. The stock **tyre pressure** card is in the same panel if the customer
-> wants it too.
-
-Running `setup-car.cmd` again on a car that is already set up is safe: it
-reports *Nothing to change*.
+Running `CoolraySetup.cmd` again is safe. On a car that is set up it says *Nothing to
+change*. With a newer `CoolraySetup.cmd` it updates what changed, and the cards stay
+where they are.
 
 ---
 
@@ -49,43 +56,36 @@ reports *Nothing to change*.
 
 | Message | Do this |
 |---|---|
-| `no car connected` | Check the USB cable. If the car never asked *Allow USB debugging?*, turn on **USB debugging** in the car's developer options, then run again |
-| `accept the "Allow USB debugging" prompt` | Tap **Allow** on the car screen, run again |
-| `the car is not in P` | Put the car in **P**, run again |
-| `model ...` warning | Not a Coolray IHU624G. It asks before going on; answer **n** unless you know the car |
-| `this launcher's stock card list differs` | This car has a different home-screen software version. The app is installed but the card cannot be added yet. Keep the whole message and send it to the developer |
+| `No car found` | Check the USB cable, press Enter to look again. If the car never asked *Allow USB debugging?*, turn on **USB debugging** in the car's developer options |
+| `Allow USB debugging` | Tap **Allow** on the car screen, press Enter |
+| `the car is not in P` | Put the car in **P**, run again: it carries on where it stopped |
+| `model ...` | Not a Coolray IHU624G. Answer **n** unless you know the car |
+| `this home screen version is not the known one` | Other home-screen software on this car. Everything else is installed; the extra cards cannot be offered yet. Send the log |
+| `this car's weather app is signed with another key` | The top widget cannot replace the weather tile on this car. Everything else is installed. Send the log |
 | Car home screen stays blank | Press the **Home** button on the car |
-| The card shows `—` | Wait a few seconds with the ignition on. If it stays, run `./car.sh status` (below) and send the output |
+| A card or the top widget shows `—` | Wait a few seconds with the ignition on. If it stays, run `CoolraySetup.cmd status` and send the log |
+
+Every run writes a log in the folder `CoolraySetup-logs`, next to `CoolraySetup.cmd`.
+Send that file with any problem.
 
 ---
 
-## Optional: check, watch, undo
+## Check and undo
 
-These run in **Git Bash** opened in the `coolray` folder (right-click in the
-folder → *Open Git Bash here*):
+Open a Command Prompt in the folder of `CoolraySetup.cmd` (type `cmd` in the File
+Explorer address bar), then:
 
 | Command | What it does |
 |---|---|
-| `./car.sh status` | Shows the car, whether the card is installed and placed, and the live gear and drive mode. Changes nothing |
-| `./car.sh watch` | Shows gear and drive mode live while you move the lever or press the drive-mode button. Ctrl+C to stop |
-| `./car.sh rollback` | Removes everything `setup-car.cmd` added. The card and the tyre card disappear from the home screen |
-| `./car.sh wireless` | Switches the connected car to Wi-Fi adb so the USB cable can come out (car and laptop on the same Wi-Fi or phone hotspot) |
-
-`setup-car.cmd` is the same as `./car.sh install`. Add `-n` to any command to see
-what it would do without changing anything.
+| `CoolraySetup.cmd status` | Shows what is installed, the live gear, and which cards are placed. Changes nothing |
+| `CoolraySetup.cmd rollback` | Removes everything. The stock weather tile comes back |
+| `CoolraySetup.cmd -n` | Dry run: all the checks, shows what it would do, changes nothing |
 
 ---
 
-## One-time laptop setup
+## Where the file comes from
 
-Already done on this laptop. Only needed on a new laptop:
-
-- **Git for Windows** (gives Git Bash): https://git-scm.com/download/win
-- **Android SDK** (Android Studio installs it) with *platform-tools*,
-  *build-tools* and *Android 9 (API 28)*
-- **JDK 17**
-- The `drive_assist` folder next to `coolray` on the Desktop. It holds the signing
-  key, used only if the launcher overlay has to be rebuilt.
-
-Developer details: [drive-card/README.md](drive-card/README.md) and the header of
-`car.sh`.
+`installer/out/CoolraySetup.cmd`, built on the development laptop with
+`bash installer/build.sh` ([installer/README.md](installer/README.md)). Its version
+is printed at the top of every run and in every log. `setup-car.cmd` and `./car.sh`
+are the older developer tools; they do not install the top widget.

@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The top widget: the cockpit in one glance, for the launcher's top-right slot
+     (the weather tile's place). That slot sizes a widget to its content, so the root
+     fixes the size: 432 x 240 px, as wide as the map tile opposite it and the cards
+     below (density 160: dp = px). It paints its own panel (top_bg); the slot paints
+     none. RemoteViews-safe views only. Also the initialLayout: every value starts
+     as "—". Cards.top() fills it.
+
+     Left, the gauge: engine speed as a 240° arc around the road speed, rpm in the
+     arc's opening. It never mirrors. Right, what the panel's centre column shows:
+     P R N D, drive mode, outside temperature, fuel with range, coolant with battery. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/top_root"
+    android:layout_width="432dp"
+    android:layout_height="240dp"
+    android:background="@drawable/top_bg"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="20dp"
+    android:paddingEnd="24dp">
+
+    <FrameLayout
+        android:layout_width="192dp"
+        android:layout_height="192dp"
+        android:layoutDirection="ltr">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/top_dial"
+            android:importantForAccessibility="no" />
+
+        <!-- red under blue: past 6000 only the red part shows, as on GaugeView -->
+        <ProgressBar
+            android:id="@+id/rpm_ring_red"
+            style="@style/Card.Ring"
+            android:progressDrawable="@drawable/top_ring_red" />
+
+        <ProgressBar
+            android:id="@+id/rpm_ring"
+            style="@style/Card.Ring"
+            android:progressDrawable="@drawable/top_ring" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginBottom="10dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/speed_value"
+                style="@style/Card.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="56dp"
+                android:text="—" />
+
+            <TextView
+                style="@style/Card.Unit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="0dp"
+                android:layout_marginTop="2dp"
+                android:text="@string/unit_kmh" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/rpm_value"
+            style="@style/Card"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="8dp"
+            android:textSize="22dp"
+            android:textColor="@color/card_text_primary"
+            android:textDirection="ltr"
+            android:text="—" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="20dp"
+        android:orientation="vertical">
+
+        <!-- P R N D, the gear engaged lit; LTR in every language, as on the panel -->
+        <TextView
+            android:id="@+id/gear_strip"
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="28dp"
+            android:textColor="@color/card_text_secondary"
+            android:textDirection="ltr"
+            android:text="P  R  N  D" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/mode_value"
+                style="@style/Card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="22dp"
+                android:textColor="@color/card_accent"
+                android:text="—" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_outside"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/outside_value"
+                style="@style/Card"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:textSize="22dp"
+                android:textColor="@color/card_text_primary"
+                android:text="—" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_fuel"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/fuel_value"
+                style="@style/Card"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textSize="26dp"
+                android:textColor="@color/card_text_primary"
+                android:text="—" />
+
+            <!-- range beside the fuel it comes from -->
+            <TextView
+                android:id="@+id/range_value"
+                style="@style/Card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAlignment="viewEnd"
+                android:textSize="20dp"
+                android:textColor="@color/card_text_secondary"
+                android:text="—" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="8dp">
+            <ProgressBar
+                android:id="@+id/fuel_bar"
+                style="@style/Card.Bar"
+                android:max="45" />
+            <ProgressBar
+                android:id="@+id/fuel_bar_warn"
+                style="@style/Card.Bar"
+                android:progressDrawable="@drawable/card_bar_warn"
+                android:max="45"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_coolant"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/coolant_value"
+                style="@style/Card"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textSize="26dp"
+                android:textColor="@color/card_text_primary"
+                android:text="—" />
+
+            <TextView
+                android:id="@+id/battery_value"
+                style="@style/Card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAlignment="viewEnd"
+                android:textSize="20dp"
+                android:textColor="@color/card_text_secondary"
+                android:text="—" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="8dp">
+            <ProgressBar
+                android:id="@+id/coolant_bar"
+                style="@style/Card.Bar"
+                android:max="90" />
+            <ProgressBar
+                android:id="@+id/coolant_bar_warn"
+                style="@style/Card.Bar"
+                android:progressDrawable="@drawable/card_bar_warn"
+                android:max="90"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

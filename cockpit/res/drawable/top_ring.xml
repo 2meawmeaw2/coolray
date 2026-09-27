@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The top widget's engine-speed arc, up to the red line.
+     A ProgressBar ring: RemoteViews on Android 9 cannot draw an arc any other way
+     without sending bitmaps. useLevel makes the ring sweep with the progress; the
+     rotation starts it at 150 degrees, where top_dial.xml's track starts. Max is
+     1.5 x full scale, so full scale is 240 degrees. Radius 79 + 10 = the dial's 84 ± 5. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/progress">
+        <rotate
+            android:fromDegrees="150"
+            android:toDegrees="150"
+            android:pivotX="50%"
+            android:pivotY="50%">
+            <shape
+                android:shape="ring"
+                android:innerRadius="79dp"
+                android:thickness="10dp"
+                android:useLevel="true">
+                <solid android:color="@color/card_accent" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

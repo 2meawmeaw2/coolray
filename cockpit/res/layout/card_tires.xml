@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tyre pressures beside a car seen from above, nose up, in the 432 x 144 px card
+     (density 160: dp = px). The car block is the physical layout, so it never
+     mirrors: front-left stays top-left in Arabic, as on the panel's TireView. Only
+     the caption column moves. No root background; the initialLayout too. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="40dp"
+    android:paddingEnd="40dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <TextView
+            style="@style/Card.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tires_short" />
+        <TextView
+            style="@style/Card.Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/unit_kpa" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="120dp"
+        android:layoutDirection="ltr"
+        android:orientation="horizontal">
+
+        <!-- rows 60 px high, so their centres (30, 90) meet the wheels in car_top -->
+        <LinearLayout
+            android:layout_width="84dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tire_fl"
+                style="@style/Card.Tire"
+                android:textAlignment="viewEnd"
+                android:text="—" />
+            <TextView
+                android:id="@+id/tire_rl"
+                style="@style/Card.Tire"
+                android:textAlignment="viewEnd"
+                android:text="—" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="52dp"
+            android:layout_height="120dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:src="@drawable/car_top"
+            android:importantForAccessibility="no" />
+
+        <LinearLayout
+            android:layout_width="84dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tire_fr"
+                style="@style/Card.Tire"
+                android:text="—" />
+            <TextView
+                android:id="@+id/tire_rr"
+                style="@style/Card.Tire"
+                android:text="—" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.coolray.rpm" android:versionCode="2" android:versionName="1.1">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="28" />
+    <uses-permission android:name="android.car.permission.CAR_POWERTRAIN" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <application android:label="Coolray RPM" android:icon="@drawable/ic_rpm" android:allowBackup="false"
+        android:supportsRtl="true" android:theme="@android:style/Theme.Material.NoActionBar">
+        <receiver android:name=".RpmWidget" android:label="@string/widget_name" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/rpm_widget" />
+        </receiver>
+        <service android:name=".RpmWidgetService" android:exported="false" />
+        <activity android:name=".PreviewActivity" android:exported="true"
+            android:configChanges="uiMode|locale|layoutDirection|screenSize|orientation" />
+    </application>
+</manifest>

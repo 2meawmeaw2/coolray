@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The top widget. Flyme's top slot sizes a widget to its content (the layout fixes
+     432 x 240); other launchers use these values. CardService pushes the updates,
+     so no update period. Preview drawn by CardPreviewActivity (README.md). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="432dp"
+    android:minHeight="240dp"
+    android:resizeMode="none"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    android:initialLayout="@layout/top_widget"
+    android:previewImage="@drawable/card_top_preview" />

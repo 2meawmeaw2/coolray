@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark from the first frame, so opening the app does not flash white. -->
+    <style name="Cockpit" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorBackground">@android:color/black</item>
+    </style>
+
+    <!-- Launcher cards. Stock Flyme type (docs/LAUNCHER-WIDGETS.md, "Stock look,
+         resolved"): C1.Medium 22 captions, C2.Regular 20 labels, L2 44 numerals,
+         the same as drive-card/ so the row reads as one set. dp, not sp: the stock
+         cards use px and no font scaling, and density 160 makes dp = px.
+         Single line + ellipsis: French runs ~25 % longer in a fixed 432 px card. -->
+    <style name="Card">
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="Card.Title">
+        <item name="android:textSize">22dp</item>
+        <item name="android:textColor">@color/card_text_secondary</item>
+    </style>
+
+    <!-- Big numbers. LTR so a minus sign or "2:15" never flips in Arabic. -->
+    <style name="Card.Value">
+        <item name="android:textSize">44dp</item>
+        <item name="android:textColor">@color/card_text_primary</item>
+        <item name="android:textDirection">ltr</item>
+        <item name="android:ellipsize">none</item>
+    </style>
+
+    <style name="Card.Unit">
+        <item name="android:textSize">20dp</item>
+        <item name="android:textColor">@color/card_text_secondary</item>
+        <item name="android:layout_marginStart">6dp</item>
+    </style>
+
+    <!-- 2 x 2 cards: a label over a value -->
+    <style name="Card.Label">
+        <item name="android:textSize">20dp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/card_text_secondary</item>
+    </style>
+
+    <style name="Card.CellValue">
+        <item name="android:textSize">28dp</item>
+        <item name="android:textColor">@color/card_text_primary</item>
+        <item name="android:layout_marginTop">3dp</item>
+    </style>
+
+    <style name="Card.Cell">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- One tyre pressure, in a 60 px row of the tyre card -->
+    <style name="Card.Tire">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textSize">32dp</item>
+        <item name="android:textColor">@color/card_text_primary</item>
+    </style>
+
+    <!-- The top widget's engine-speed arc: a ProgressBar drawing a ring (top_ring.xml).
+         Max 12000 = 1.5 x 8000 rpm, so 8000 rpm sweeps 240 degrees. -->
+    <style name="Card.Ring" parent="@android:style/Widget.Material.ProgressBar.Horizontal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:minHeight">192dp</item>
+        <item name="android:maxHeight">192dp</item>
+        <item name="android:max">12000</item>
+        <item name="android:mirrorForRtl">false</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <!-- Bars fill left to right in every language, like the cluster's. -->
+    <style name="Card.Bar" parent="@android:style/Widget.Material.ProgressBar.Horizontal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:minHeight">6dp</item>
+        <item name="android:maxHeight">6dp</item>
+        <item name="android:mirrorForRtl">false</item>
+        <item name="android:layoutDirection">ltr</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:progressDrawable">@drawable/card_bar</item>
+    </style>
+</resources>

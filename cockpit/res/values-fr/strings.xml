@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cockpit</string>
+    <string name="no_car">Pas de connexion au véhicule</string>
+
+    <string name="rpm_caption">Régime ×1000</string>
+    <string name="speed_caption">Vitesse</string>
+    <string name="fuel">Carburant</string>
+    <string name="coolant">Temp. moteur</string>
+    <string name="range">Autonomie</string>
+    <string name="outside">Extérieur</string>
+
+    <string name="mode_eco">Éco</string>
+    <string name="mode_comfort">Confort</string>
+    <string name="mode_sport">Sport</string>
+    <string name="mode_adaptive">Adaptatif</string>
+
+    <string name="trip_a">Trajet A</string>
+    <string name="trip_b">Trajet B</string>
+    <string name="trip_distance">Distance</string>
+    <string name="trip_time">Durée</string>
+    <string name="trip_speed">Vit. moy.</string>
+    <string name="trip_fuel">Conso. moy.</string>
+
+    <string name="vehicle">Véhicule</string>
+    <string name="odometer">Compteur</string>
+    <string name="service">Entretien dans</string>
+    <string name="service_fmt">%1$s km · %2$s j</string>
+    <string name="battery">Batterie</string>
+    <string name="cabin">Habitacle</string>
+
+    <string name="tires">Pression pneus (kPa)</string>
+
+    <string name="status">État</string>
+    <string name="park_brake">Frein de parking</string>
+    <string name="belt_driver">Ceinture cond.</string>
+    <string name="belt_passenger">Ceinture pass.</string>
+    <string name="doors">Portes</string>
+    <string name="applied">Serré</string>
+    <string name="released">Desserré</string>
+    <string name="fastened">Bouclée</string>
+    <string name="unfastened">Débouclée</string>
+    <string name="closed">Fermées</string>
+    <string name="open_fmt">%d ouverte(s)</string>
+
+    <string name="unit_kmh">km/h</string>
+    <string name="unit_rpm">tr/min</string>
+    <string name="unit_km">km</string>
+    <string name="unit_l">L</string>
+    <string name="unit_l100">L/100 km</string>
+    <string name="unit_v">V</string>
+    <string name="unit_h">h</string>
+
+    <string name="card_speed_label">Vitesse et régime</string>
+    <string name="card_fuel_label">Carburant et autonomie</string>
+    <string name="card_engine_label">Temp. moteur et batterie</string>
+    <string name="card_tires_label">Pression des pneus</string>
+    <string name="engine_speed">Régime moteur</string>
+    <string name="tires_short">Pneus</string>
+    <string name="notif_channel">Cartes de l\'écran d\'accueil</string>
+    <string name="notif_title">Affiche les valeurs du véhicule sur l\'écran d\'accueil</string>
+    <string name="preview_sample">Aperçu des cartes : valeurs d\'exemple, pas du véhicule</string>
+    <string name="preview_live">Aperçu des cartes : valeurs en direct du véhicule</string>
+    <string name="demo">Trajet simulé, pas le véhicule</string>
+    <string name="preview_demo">Aperçu des cartes : trajet simulé, pas du véhicule</string>
+    <string name="top_description">Vitesse %1$s km/h, régime %2$s tr/min, rapport %3$s, %4$s. Ouvre le cockpit.</string>
+    <string name="standin_title">Imitation de l\'écran d\'accueil Flyme sur le portable</string>
+    <string name="standin_demo">Imitation de l\'écran d\'accueil Flyme · trajet simulé, pas le véhicule</string>
+    <string name="standin_map">Carte (d\'origine)</string>
+    <string name="standin_grant">%d widgets non liés. Lancez : adb shell appwidget grantbind --package com.coolray.cockpit --user 0, puis rouvrez.</string>
+</resources>

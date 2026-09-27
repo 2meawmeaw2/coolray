@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The car from above, nose up, for the tyre card: wheels at y 30 and 90, the
+     centres of the two pressure rows either side (layout/card_tires.xml). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="52dp"
+    android:height="120dp"
+    android:viewportWidth="52"
+    android:viewportHeight="120">
+    <path
+        android:strokeColor="@color/card_line"
+        android:strokeWidth="2.5"
+        android:pathData="M22,3h8a14,14 0,0 1,14 14v86a14,14 0,0 1,-14 14h-8a14,14 0,0 1,-14 -14V17A14,14 0,0 1,22 3z" />
+    <path
+        android:strokeColor="@color/card_line"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M13,44Q26,36 39,44M14,98Q26,103 38,98" />
+    <path
+        android:fillColor="@color/card_text_secondary"
+        android:pathData="M1,19h5v22h-5zM46,19h5v22h-5zM1,79h5v22h-5zM46,79h5v22h-5z" />
+</vector>

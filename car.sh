@@ -17,10 +17,12 @@
 #
 # What install puts on the car. Each step is skipped when it is already done:
 #   1. Card app  com.coolray.drivecard: the gear + drive mode card (drive-card/)
-#   2. Launcher card whitelist overlay: makes the launcher offer that card and
+#   2. Cockpit app  com.coolray.cockpit: the instrument panel and its eight
+#      launcher cards, speed/RPM to tyres (cockpit/)
+#   3. Launcher card whitelist overlay: makes the launcher offer those cards and
 #      the stock tyre-pressure card in its edit mode (overlays/launcher-whitelist/)
 # Then add the cards on the car: in P, long-press a card on the home screen.
-# Nothing touches /system. rollback removes both.
+# Nothing touches /system. rollback removes all three.
 
 set -uo pipefail
 export MSYS_NO_PATHCONV=1   # Git Bash: leave /system/... paths in adb commands alone
@@ -34,6 +36,11 @@ CARD_DIR="$ROOT/drive-card"
 CARD_APK="$CARD_DIR/out/drive-card.apk"
 CARD_SERVICE="$CARD_PKG/.DriveCardService"
 CARD_WIDGET="$CARD_PKG/.DriveCardWidget"
+
+COCKPIT_PKG=com.coolray.cockpit
+COCKPIT_DIR="$ROOT/cockpit"
+COCKPIT_APK="$COCKPIT_DIR/out/cockpit.apk"
+COCKPIT_SERVICE="$COCKPIT_PKG/.CardService"
 
 WL_PKG=com.coolray.overlay.launcher.whitelist
 WL_DIR="$ROOT/overlays/launcher-whitelist"
@@ -245,15 +252,42 @@ card_build_if_stale(){
         ok "card app: build is current"
     fi
 }
-card_todo(){   # install | update | none
-    local have want; have="$(pkg_version_code "$CARD_PKG")"; want="$(apk_version_code "$CARD_APK")"
+apk_todo(){   # apk_todo PKG APK -> install | update | none
+    local have want; have="$(pkg_version_code "$1")"; want="$(apk_version_code "$2")"
     if [ -z "$have" ]; then echo install
     elif [ -n "$want" ] && [ "$want" -gt "$have" ]; then echo update
     else echo none; fi
 }
+card_todo(){ apk_todo "$CARD_PKG" "$CARD_APK"; }
 card_apply(){
     change adb_ install -r "$(_w "$CARD_APK")" >/dev/null || { bad "card app install failed"; return 1; }
     [ "$DRY" = 1 ] || ok "card app installed ($(apk_version_code "$CARD_APK"))"
+}
+
+# 7c. Cockpit app (cockpit/): the instrument panel and its eight launcher cards.
+# Platform-signed (cockpit/build.sh), an ordinary app otherwise.
+cockpit_build_if_stale(){
+    if [ ! -f "$COCKPIT_APK" ] || [ -n "$(find "$COCKPIT_DIR/src" "$COCKPIT_DIR/res" "$COCKPIT_DIR/AndroidManifest.xml" -newer "$COCKPIT_APK" -print -quit)" ]; then
+        (unset MSYS_NO_PATHCONV; bash "$COCKPIT_DIR/build.sh") | tail -1 || return 1
+    else
+        ok "cockpit app: build is current"
+    fi
+}
+cockpit_todo(){ apk_todo "$COCKPIT_PKG" "$COCKPIT_APK"; }
+cockpit_apply(){
+    change adb_ install -r "$(_w "$COCKPIT_APK")" >/dev/null || { bad "cockpit app install failed"; return 1; }
+    [ "$DRY" = 1 ] || ok "cockpit app installed ($(apk_version_code "$COCKPIT_APK"))"
+}
+show_cockpit(){
+    local have placed
+    have="$(pkg_version "$COCKPIT_PKG")"
+    if [ -z "$have" ]; then info "cockpit app: not installed"; return 0; fi
+    if [ "$(cockpit_todo)" = update ]; then warn "cockpit app $have: a newer build is on the laptop (install updates it)"
+    else ok "cockpit app $have"; fi
+    # CardService runs only while a card is placed; its report lists them with what they show
+    placed="$(sh_ dumpsys activity service "$COCKPIT_SERVICE" | sed -n 's/^ *placed  //p' | tr '\n' ' ')"
+    if [ -n "$placed" ]; then ok "cards on the home screen: $placed"
+    else info "no cockpit card on the home screen"; fi
 }
 
 # 7b. Launcher card whitelist (overlays/launcher-whitelist/)
@@ -328,7 +362,7 @@ next_steps(){
     if card_placed; then ok "the card is on the home screen"; return; fi
     info "On the car, in P: long-press any card on the home screen (~0.5 s),"
     info "tap the Gear / Drive mode tile in the panel, then Submit."
-    info "The stock tyre-pressure card is in the same panel."
+    info "The stock tyre-pressure card and the eight Cockpit cards are in the same panel."
 }
 
 cmd_status(){
@@ -336,6 +370,7 @@ cmd_status(){
     section "Car";      show_car
     section "Launcher"; show_launcher
     section "Card";     show_card
+    section "Cockpit";  show_cockpit
 }
 
 cmd_install(){
@@ -343,20 +378,23 @@ cmd_install(){
     [ "$DRY" = 1 ] && section "DRY RUN: checks run, changes are only printed"
 
     section "Build (laptop)"
-    card_build_if_stale || die "card app build failed"
-    wl_build_if_stale   || die "whitelist overlay build failed"
+    card_build_if_stale    || die "card app build failed"
+    cockpit_build_if_stale || die "cockpit app build failed"
+    wl_build_if_stale      || die "whitelist overlay build failed"
 
     section "Checks"
     show_car || die "this head unit is not supported"
     if [ "$MODEL" != "$MODEL_KNOWN" ]; then confirm "Continue on a $MODEL anyway?" || die "nothing changed"; fi
-    local card wl
+    local card cockpit wl
     card="$(card_todo)"
+    cockpit="$(cockpit_todo)"
     if launcher_list_matches; then wl="$(wl_todo)"; else wl=skip; fi
 
     section "Plan"
     info "1. card app:           $card"
-    info "2. launcher whitelist: $wl$( [ "$wl" != none ] && [ "$wl" != skip ] && echo ' (restarts the launcher twice; car must be in P)')"
-    if [ "$card" = none ] && { [ "$wl" = none ] || [ "$wl" = skip ]; }; then
+    info "2. cockpit app:        $cockpit"
+    info "3. launcher whitelist: $wl$( [ "$wl" != none ] && [ "$wl" != skip ] && echo ' (restarts the launcher twice; car must be in P)')"
+    if [ "$card" = none ] && [ "$cockpit" = none ] && { [ "$wl" = none ] || [ "$wl" = skip ]; }; then
         section "Nothing to change"; next_steps; return 0
     fi
     confirm "Make these changes on the car?" || die "nothing changed"
@@ -370,15 +408,20 @@ cmd_install(){
         warn "no reading yet from the card app (logs: ./car.sh watch)"
     fi
 
-    section "2. Launcher card whitelist"
+    # Before the whitelist, so the freshly restarted launcher already finds the cards.
+    # An update in place keeps placed cards (drive-card test, 2026-09-25).
+    section "2. Cockpit app"
+    if [ "$cockpit" = none ]; then ok "up to date"; else cockpit_apply || die "cockpit app not installed"; fi
+
+    section "3. Launcher card whitelist"
     case "$wl" in
         none) ok "already on" ;;
         skip) warn "skipped: see the card-list check above" ;;
         *)    require_park
               launcher_safely wl_apply "$wl" || die "whitelist step failed; ./car.sh status shows where it stopped"
               if [ "$DRY" = 0 ]; then
-                  if launcher_offers_card; then ok "the launcher now offers the card"
-                  else warn "the launcher has not listed the card yet; press Home on the car, then check the edit panel"; fi
+                  if launcher_offers_card; then ok "the launcher now offers the cards"
+                  else warn "the launcher has not listed the cards yet; press Home on the car, then check the edit panel"; fi
               fi ;;
     esac
 
@@ -388,13 +431,15 @@ cmd_install(){
 
 cmd_rollback(){
     pick_car
-    local card wl
+    local card cockpit wl
     card=$([ -n "$(pkg_version "$CARD_PKG")" ] && echo remove || echo none)
+    cockpit=$([ -n "$(pkg_version "$COCKPIT_PKG")" ] && echo remove || echo none)
     wl=$([ "$(overlay_state)" != absent ] && echo remove || echo none)
     section "Plan"
     info "1. launcher whitelist: $wl$( [ "$wl" = remove ] && echo ' (restarts the launcher twice; placed tyre / card tiles go too)')"
     info "2. card app:           $card"
-    if [ "$card" = none ] && [ "$wl" = none ]; then ok "nothing installed"; return 0; fi
+    info "3. cockpit app:        $cockpit$( [ "$cockpit" = remove ] && echo ' (the full-screen panel too, not only its cards)')"
+    if [ "$card" = none ] && [ "$cockpit" = none ] && [ "$wl" = none ]; then ok "nothing installed"; return 0; fi
     confirm "Remove these from the car?" || die "nothing changed"
     if [ "$wl" = remove ]; then
         section "1. Launcher card whitelist"
@@ -406,6 +451,11 @@ cmd_rollback(){
         section "2. Card app"
         change adb_ uninstall "$CARD_PKG" >/dev/null || die "card app removal failed"
         [ "$DRY" = 1 ] || ok "card app removed"
+    fi
+    if [ "$cockpit" = remove ]; then
+        section "3. Cockpit app"
+        change adb_ uninstall "$COCKPIT_PKG" >/dev/null || die "cockpit app removal failed"
+        [ "$DRY" = 1 ] || ok "cockpit app removed"
     fi
 }
 
