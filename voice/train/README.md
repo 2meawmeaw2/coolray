@@ -23,10 +23,16 @@ All commands from `voice/`, with `.venv/Scripts/python.exe -X utf8` in front of 
 .venv/Scripts/python.exe -X utf8 train/read.py --only 1-40  # a part; run again later for the rest
 ```
 
-It shows a sentence from `prompts.tsv`: Enter, read it, Enter. What is written is the
-transcript, not a script to act: say it the way you talk ("la clim", "el klim", both are fine
-for الكليم). Lines with their takes are skipped next time. Sit about as far from the laptop
-as you are from the car's mic; a quiet room is fine for the first round.
+It opens a window with one sentence of `prompts.tsv` in large Arabic (a Windows terminal
+draws Arabic unjoined and back to front). **SPACE** starts recording, **SPACE** again stops and
+saves (with a quarter second more, so the last syllable is kept); **R** records the last take
+again, **S** skips a line, **Q** or closing the window stops. A bar shows the mic level while
+recording; the window warns when a take is too quiet or clipped.
+
+What is written is the transcript, not a script to act: say it the way you talk ("la clim",
+"el klim", both are fine for الكليم). Lines with their takes, in any `laptop-*` folder from
+any day, are skipped next time. Sit about as far from the laptop as you are from the car's
+mic; a quiet room is fine for the first round.
 
 The 167 lines (`prompts.py`) are 127 commands in several phrasings plus 40 everyday sentences.
 The everyday ones matter: without them the model learns to hear commands in everything
