@@ -3,10 +3,10 @@
  "groups": ["climate", "seats", "windows", "body", "lights", "apps", "media", "combined"],
  "ar-DZ": {
   "climate": [
-   ["شعل الكليم", "ac_control:set"],
-   ["طفي الكليم", "ac_control:unset"],
-   ["دير الكليم على 22", "change_ac_temp:set"],
-   ["دير الكليم على واحد و عشرين و نص", "change_ac_temp:set"],
+   ["شعل لاكليم", "ac_control:set"],
+   ["طفي لاكليم", "ac_control:unset"],
+   ["دير لاكليم على 22", "change_ac_temp:set"],
+   ["دير لاكليم على واحد و عشرين و نص", "change_ac_temp:set"],
    ["سخن شوية", "change_ac_temp:increase"],
    ["برد شوية", "change_ac_temp:decrease"],
    ["راني بردان", "change_ac_temp:increase"],
@@ -29,15 +29,15 @@
    ["حل التاقة شوية", "window_control:set"],
    ["حل التاقة للنص", "window_control:set"],
    ["حل التاقة اللور اليمين", "window_control:set"],
-   ["سكر التاقات قاع", "window_control:unset"],
+   ["اغلق التاقات قاع", "window_control:unset"],
    ["حل الطوا", "window_control:set"],
-   ["سكر الطوا", "window_control:unset"],
+   ["اغلق الطوا", "window_control:unset"],
    ["حل الريدو", "window_control:set"],
-   ["سكر الريدو", "window_control:unset"]
+   ["اغلق الريدو", "window_control:unset"]
   ],
   "body": [
    ["حل الكوفر", "trunk_control:set"],
-   ["سكر الكوفر", "trunk_control:unset"],
+   ["اغلق الكوفر", "trunk_control:unset"],
    ["حل الغطا تاع ليصانص", "fuel_door_open"]
   ],
   "lights": [

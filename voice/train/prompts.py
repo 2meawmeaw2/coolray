@@ -5,9 +5,14 @@
 Spelling rules (the model learns to write exactly this, so keep to them when adding lines):
 Arabic letters only, French words included (الكليم, الطوا); numbers in Algerian Arabic,
 never French (ثلاثة و عشرين, not فان تروا: the owner); the owner's Algiers
-spelling where it differs (التاقة, not الطاقة); numbers as words
+spelling where it differs (التاقة, not الطاقة; اغلق, not سكر; لاكليم, not الكليم: lines 1-113
+were recorded before the owner said so and keep the old words, by the owner's choice); numbers as words
 (اثنين و عشرين: in a number Algiers says اثنين, not زوج); the article written ال even when "la" is said; no diacritics.
 No music commands: the product does not play music (Quran and adhkar come later).
+The owner's words (2026-09-27), for every new line: اغلق (not سكر), لاكليم, التاقة / التاقات,
+الطوا (sunroof), لامال (trunk, also الكوفر), الغطا تاع ليصانص (the fuel flap; the car cannot
+open البوشون), الفار (headlights), الفيوزة (position lights), شغل الضو تاع الضباب (fog lights),
+حل يوتوب, دير الفونتيلاتور على ثلاثة (fan level), no fillers like ياخو.
 About a fifth are ordinary sentences, not commands, so the model keeps writing what it hears
 instead of learning to hear commands everywhere. Every command line must parse to its
 expected intent (and action) and every chat line to nothing, or this script says which.
@@ -90,7 +95,7 @@ COMMANDS = [
     # two at once
     ("شعل لاكليم واغلق التاقات", "ac_control:set+window_control:unset"),
     ("طفي الكليم و حل التاقة تاعي", "ac_control:unset+window_control:set"),
-    ("سكر التاقات قاع من بعد شعل الكليم", "window_control:unset+ac_control:set"),
+    ("اغلق التاقات قاع من بعد شعل لاكليم", "window_control:unset+ac_control:set"),
     ("شعل الضو و ضوي الشاشة", "exterior_light_control:set+screen_brightness:increase"),
     ("حل الكوفر و شعل الضو تاع الداخل", "trunk_control:set+light_control:set"),
 ]
@@ -112,7 +117,7 @@ CHAT = [
 # Lines added once recording had started go here, at the end, so the numbers of lines already
 # recorded never move (read.py finds a line's takes by its number). (sentence, expected)
 ADDED = [
-    ("سكر لامال", "trunk_control:unset"),
+    ("اغلق لامال", "trunk_control:unset"),
 ]
 
 
