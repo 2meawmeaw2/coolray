@@ -289,9 +289,11 @@ public final class CarControl {
 
     private Result exteriorLights(Command c) {
         int prop, on;
-        if (c.flag("headlights")) { prop = LIGHTS; on = HEADLIGHTS_ON; }
+        // the most specific light first: 'شغل الضو تاع الضباب' names ضو too (headlights), but
+        // means the fog lights; checked the other way round it switched the headlights
+        if (c.flag("fog")) { prop = FOG; on = 1; }
         else if (c.flag("parking")) { prop = LIGHTS; on = PARKING_ON; }
-        else if (c.flag("fog")) { prop = FOG; on = 1; }
+        else if (c.flag("headlights")) { prop = LIGHTS; on = HEADLIGHTS_ON; }
         else return Result.NOT_UNDERSTOOD;
         if ("set".equals(c.action())) return ok(car.setInt(prop, 0, on));
         if ("unset".equals(c.action())) {

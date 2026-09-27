@@ -73,9 +73,9 @@ COMMANDS = [
     ("حل الريزيرفوار", "fuel_door_open"),
     # lights and screen
     ("شعل الضو", "exterior_light_control:set"), ("طفي الضو", "exterior_light_control:unset"),
-    ("شعل الفارات", "exterior_light_control:set"), ("طفي الفارات", "exterior_light_control:unset"),
-    ("شعل الكود", "exterior_light_control:set"), ("شعل الضباب", "exterior_light_control:set"),
-    ("طفي الضباب", "exterior_light_control:unset"), ("شعل الفويز", "exterior_light_control:set"),
+    ("شعل الفار", "exterior_light_control:set"), ("طفي الفار", "exterior_light_control:unset"),
+    ("شعل الكود", "exterior_light_control:set"), ("شغل الضو تاع الضباب", "exterior_light_control:set"),
+    ("طفي الضو تاع الضباب", "exterior_light_control:unset"), ("شعل الفيوزة", "exterior_light_control:set"),
     ("شعل الضو تاع الداخل", "light_control:set"), ("طفي الضو تاع الداخل", "light_control:unset"),
     ("شعل البلافوني", "light_control:set"),
     ("ضوي الشاشة", "screen_brightness:increase"), ("ظلم الشاشة", "screen_brightness:decrease"),

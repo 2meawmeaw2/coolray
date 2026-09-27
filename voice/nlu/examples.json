@@ -43,8 +43,8 @@
   "lights": [
    ["شعل الضو", "exterior_light_control:set"],
    ["طفي الضو", "exterior_light_control:unset"],
-   ["شعل الضباب", "exterior_light_control:set"],
-   ["طفي الضباب", "exterior_light_control:unset"],
+   ["شغل الضو تاع الضباب", "exterior_light_control:set"],
+   ["طفي الضو تاع الضباب", "exterior_light_control:unset"],
    ["شعل الضو تاع الداخل", "light_control:set"],
    ["طفي الضو تاع الداخل", "light_control:unset"],
    ["ضوي الشاشة", "screen_brightness:increase"],

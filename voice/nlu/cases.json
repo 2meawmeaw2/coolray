@@ -457,10 +457,61 @@
  },
  {
   "lang": "ar-DZ",
+  "text": "شغل الضو تاع الضباب",
+  "expect": [
+   {
+    "intent": "exterior_light_control",
+    "entities": {
+     "action": "set",
+     "fog": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "طفي الضو تاع الضباب",
+  "expect": [
+   {
+    "intent": "exterior_light_control",
+    "entities": {
+     "action": "unset",
+     "fog": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "شعل الفيوزة",
+  "expect": [
+   {
+    "intent": "exterior_light_control",
+    "entities": {
+     "action": "set",
+     "parking": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
   "text": "شعل الضو تاع الداخل",
   "expect": [
    {
     "intent": "light_control",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "شغل الكليم",
+  "expect": [
+   {
+    "intent": "ac_control",
     "entities": {
      "action": "set"
     }

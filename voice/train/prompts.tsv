@@ -85,12 +85,12 @@
 085	حل الريزيرفوار	fuel_door_open
 086	شعل الضو	exterior_light_control:set
 087	طفي الضو	exterior_light_control:unset
-088	شعل الفارات	exterior_light_control:set
-089	طفي الفارات	exterior_light_control:unset
+088	شعل الفار	exterior_light_control:set
+089	طفي الفار	exterior_light_control:unset
 090	شعل الكود	exterior_light_control:set
-091	شعل الضباب	exterior_light_control:set
-092	طفي الضباب	exterior_light_control:unset
-093	شعل الفويز	exterior_light_control:set
+091	شغل الضو تاع الضباب	exterior_light_control:set
+092	طفي الضو تاع الضباب	exterior_light_control:unset
+093	شعل الفيوزة	exterior_light_control:set
 094	شعل الضو تاع الداخل	light_control:set
 095	طفي الضو تاع الداخل	light_control:unset
 096	شعل البلافوني	light_control:set
