@@ -23,6 +23,14 @@ final class Lang {
         return new File(ctx.getExternalFilesDir("models"), dir);
     }
 
+    /**
+     * Omnilingual (one model for every language, push-models.sh omni). Darija uses it when it is
+     * on the car: the small Tunisian Vosk model could not hear 'la clim' (voice/README.md).
+     */
+    static File omniDir(Context ctx) { return new File(ctx.getExternalFilesDir("models"), "omni"); }
+
+    static boolean prefersOmni(String lang) { return "ar-DZ".equals(lang); }
+
     static String displayName(String lang) {
         switch (lang) {
             case "ar-DZ": return "الدارجة";

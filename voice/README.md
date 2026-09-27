@@ -14,7 +14,8 @@ language that the Settings → Display switch sets (`ar` → Darija).
 
 | Part | Where | State |
 |---|---|---|
-| Speech-model bake-off on the owner's voice | `bakeoff/` | ready, waiting for recordings |
+| Speech-model bake-off on the owner's voice | `bakeoff/` | 41 car takes scored: Omnilingual **v2** chosen (§Speech-model bake-off); laptop recording kit (`bakeoff/record.py`) for the full command list |
+| Fine-tuning the Darija model on the owner's voice | `train/` | tools ready and tested on the laptop GPU (train/README.md); waiting for the owner's recordings |
 | Command parser + word tables (ar-DZ, fr, en) | `nlu/` | done; `cases.json` 112/112 in Python **and** in the Java port |
 | Android app (Java, platform-signed, same package, versionCode 100 > 76) | `app/` | builds (`app/build.sh` → `app/out/voice.apk`, 13 MB): voice key, Vosk, parser, car commands, overlay, typed-command test screen |
 | Media relay into ECARX MediaCenterService | `app/.../media/`, `app/.../ecarx/` | ported (untested on the car) |
@@ -44,11 +45,43 @@ Darija is the hard language: there is no small, good, offline Algerian model. Ca
 |---|---|---|---|
 | `vosk-tn` | Vosk LinTO **Tunisian** small, Apache-2.0 | 158 MB | Same engine the app already uses; 290 k words incl. 33 k French/English; most Algiers car words are in it |
 | `vosk-tn-g` | same, restricted to the command words (grammar) | same | ~3× faster; usually more accurate on commands |
-| `omni` | Meta Omnilingual 300M CTC int8 (sherpa-onnx) | 348 MB | Covers `arq` (Algerian) but with 5.9 h of training audio |
+| `omni` | Meta Omnilingual 300M CTC int8 (sherpa-onnx, 2025-11-12) | 348 MB | Covers `arq` (Algerian) but with 5.9 h of training audio |
+| `omni2` | same, Meta's v2 weights (sherpa-onnx `…-300M-ctc-v2-int8-2026-02-05`) | 349 MB | Same size and speed; what `app/push-models.sh omni` installs now |
+| `omni2-hot3` | `omni2` logits through a beam search that boosts the lexicon's Arabic-script words (pyctcdecode hotwords, weight 3) | — | Decoding only, no training. **Not for the app**: on 332 short clips of Algerian TV talk it turned 46 into a car command, against 3 for `omni2` |
+| `xlsr-dz` | `khier12/800min_wav2vec_xls-r53_FT_Algerian_Dialect`, wav2vec2 300M CTC, ~13 h Algerian, Apache-2.0 | 1.26 GB fp32 | The only Algerian model of Omnilingual's class and cost; greedy decoding |
 | `hadra` | whisper-small + `algerian-nlp/Hadra-ASR-whisper-small` LoRA | ~250 MB after int8 export | Trained on Algerian podcasts/stories; writes French words in Arabic letters; ~1.5× real time on the laptop, slower in the car |
 | `whisper` | plain whisper-small, `language=ar` | — | control only: it translates Darija into MSA |
 
 Dropped: `MohammedNasri/whisper-algerian-dialect` (trained for 3 steps, eval WER 122 %).
+Not tried: Algerian whisper-medium models (`Hadra-ASR-whisper-medium`, 769M: too slow for the
+car), MMS-1B Algerian (non-commercial, 3× Omnilingual's compute), Moroccan Darija models.
+
+### Results (2026-09-26)
+
+41 of the owner's car takes (`recordings/car-20260926-1616/refs.csv`: A/C on ×19, off ×5,
+21/22 degrees ×6, headlights ×10, drive mode ×1), scored as commands:
+
+| model | commands right |
+|---|---|
+| `omni2-hot3` | 35/41, but invents commands (see above) |
+| `omni2` | 30/41; 31/41 once the parser folds ظ into ض |
+| `hadra` | 28/41 |
+| `xlsr-dz` | 25/41 |
+| `omni` (v1, what the car had) | 20/41 |
+| `vosk-tn-g` | 11/41 |
+
+What goes wrong: Omnilingual glues the و of numbers onto the next word (`واحددعشرين`) and
+drifts into Latin or Greek letters on French words (`tinاmik`, `sχάνo`); Whisper (`hadra`)
+turns كليم into the real word كلام and 22 into 2022; `xlsr-dz` writes كلين and الضوب.
+The takes are mostly A/C on/off, so the full list (`bakeoff/record.py`) is the next test.
+
+On Casablanca's Algerian test set (400 clips of TV series, many speakers, `casablanca_eval.py`)
+the order flips: character error `xlsr-dz` 15.8 %, `omni2` 42.2 %, `omni` 46.2 %. `xlsr-dz`
+hears conversational Darija far better (69/400 clips word-perfect: it was likely trained on
+similar TV audio) and Omnilingual collapses on some long noisy clips; on the owner's commands,
+full of French loanwords, Omnilingual wins. Both are wav2vec2 300M CTC, so either can be
+fine-tuned on the owner's takes; `xlsr-dz` is plain Hugging Face `Wav2Vec2ForCTC` (trains on
+Windows), Omnilingual needs fairseq2 (Linux).
 
 ### Recording list (owner, twice each: `01a`, `01b`, … any format)
 
@@ -66,10 +99,14 @@ Say them the way you would in the car. Mixing French in is expected.
 
 ```bash
 cd voice
-py -m venv .venv && .venv/Scripts/python.exe -m pip install vosk sherpa-onnx soundfile numpy imageio-ffmpeg torch transformers peft
+py -m venv .venv && .venv/Scripts/python.exe -m pip install vosk sherpa-onnx soundfile numpy imageio-ffmpeg torch transformers peft sounddevice jiwer pyarrow
+.venv/Scripts/python.exe -m pip install --no-deps pyctcdecode pygtrie hypothesis sortedcontainers   # omni2-hot*; its numpy<2 pin is stale
 # models/ is gitignored; see the table above for sources
+.venv/Scripts/python.exe -X utf8 bakeoff/record.py                                  # laptop mic -> recordings/laptop-<date>/01a.wav …
+.venv/Scripts/python.exe -X utf8 bakeoff/bench.py bakeoff/recordings/laptop-<date>  # every model + score -> out/laptop-<date>.md
 .venv/Scripts/python.exe -X utf8 bakeoff/transcribe.py bakeoff/recordings          # -> out/transcripts.csv
 .venv/Scripts/python.exe -X utf8 bakeoff/score.py [--refs refs.csv]                # -> out/score.md
+.venv/Scripts/python.exe -X utf8 bakeoff/casablanca_eval.py                        # general Algerian speech, many speakers
 .venv/Scripts/python.exe -X utf8 nlu/test_nlu.py                                    # parser tests
 .venv/Scripts/python.exe -X utf8 nlu/nlu.py ar-DZ "شعل الكليم و سكر الطاقات"          # try a phrase
 ```

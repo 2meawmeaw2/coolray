@@ -21,6 +21,10 @@ public final class Vehicle {
 
     private volatile Car car;
     private volatile CarPropertyManager cpm;
+    /** Recording sessions (car-voice.sh record on): writes are logged, not sent; reads still work. */
+    private volatile boolean dryRun;
+
+    public void setDryRun(boolean on) { dryRun = on; }
 
     public boolean connect(Context ctx) {
         disconnect();
@@ -69,19 +73,22 @@ public final class Vehicle {
     }
 
     public boolean setInt(int prop, int area, int v) {
-        Log.i(TAG, "set " + prop + "/" + area + " = " + v);
+        Log.i(TAG, (dryRun ? "dry-run set " : "set ") + prop + "/" + area + " = " + v);
+        if (dryRun) return true;
         try { if (cpm == null) return false; cpm.setIntProperty(prop, area, v); return true; }
         catch (Throwable t) { Log.w(TAG, "set " + prop + "/" + area + ": " + t); return false; }
     }
 
     public boolean setFloat(int prop, int area, float v) {
-        Log.i(TAG, "set " + prop + "/" + area + " = " + v);
+        Log.i(TAG, (dryRun ? "dry-run set " : "set ") + prop + "/" + area + " = " + v);
+        if (dryRun) return true;
         try { if (cpm == null) return false; cpm.setFloatProperty(prop, area, v); return true; }
         catch (Throwable t) { Log.w(TAG, "set " + prop + "/" + area + ": " + t); return false; }
     }
 
     public boolean setBool(int prop, int area, boolean v) {
-        Log.i(TAG, "set " + prop + "/" + area + " = " + v);
+        Log.i(TAG, (dryRun ? "dry-run set " : "set ") + prop + "/" + area + " = " + v);
+        if (dryRun) return true;
         try { if (cpm == null) return false; cpm.setBooleanProperty(prop, area, v); return true; }
         catch (Throwable t) { Log.w(TAG, "set " + prop + "/" + area + ": " + t); return false; }
     }

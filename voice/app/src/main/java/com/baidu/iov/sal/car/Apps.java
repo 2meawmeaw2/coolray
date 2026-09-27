@@ -43,8 +43,12 @@ public final class Apps {
     }
 
     public CarControl.Result open(Command c) {
-        if (c.flag("pause") || "unset".equals(c.action())) return media.control(c);   // 'حبس سبوتيفاي'
         String app = c.str("app");
+        if (c.flag("pause") || "unset".equals(c.action())) {
+            // 'حبس سبوتيفاي' pauses the music; 'close the settings / the map' goes to the home screen
+            if (app == null || isMedia(app)) return media.control(c);
+            return home() ? CarControl.Result.OK : CarControl.Result.FAILED;
+        }
         if (app != null && open(app)) return CarControl.Result.OK;
         return byLabel(c.text) ? CarControl.Result.OK : CarControl.Result.NOT_AVAILABLE;
     }
@@ -55,6 +59,23 @@ public final class Apps {
         if (r != CarControl.Result.NOT_AVAILABLE || c.flag("pause") || c.flag("next") || c.flag("previous")) return r;
         for (String key : MUSIC_KEYS) if (open(key)) return CarControl.Result.OK;
         return CarControl.Result.NOT_AVAILABLE;
+    }
+
+    private static boolean isMedia(String key) {
+        if ("youtube".equals(key)) return true;
+        for (String m : MUSIC_KEYS) if (m.equals(key)) return true;
+        return false;
+    }
+
+    private boolean home() {
+        try {
+            ctx.startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            return true;
+        } catch (Exception e) {
+            Log.w(TAG, "home: " + e);
+            return false;
+        }
     }
 
     private boolean open(String key) {

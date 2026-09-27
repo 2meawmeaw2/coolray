@@ -388,7 +388,7 @@
  "intent_actions": {
   "window_control": {
    "set": [
-    "ouvr",
+    "ouvr(?!ant)",
     "baiss",
     "descend",
     "entrouvr"

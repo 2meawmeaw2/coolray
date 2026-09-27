@@ -21,6 +21,15 @@ ZIPALIGN=$(_bt zipalign); APKSIGNER=$(_bt apksigner)
 [ -d "$JDK17" ] && { export JAVA_HOME="$(_w "$JDK17")"; export PATH="$JDK17/bin:$PATH"; }
 [ -f local.properties ] || echo "sdk.dir=$(_w "$ANDROID_HOME")" > local.properties
 
+# sherpa-onnx (Omnilingual ASR + Silero VAD), not kept in git
+SHERPA_AAR=../tools/sherpa-onnx-static-link-onnxruntime-1.13.8.aar
+SHERPA_SHA=b22c3fc1b6a45666d28892bb2f7694beeb77a8362d7ebd77c1a5431ec9435471
+if [ ! -f "$SHERPA_AAR" ]; then
+  mkdir -p ../tools
+  curl -fsSL -o "$SHERPA_AAR" https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-static-link-onnxruntime-1.13.8.aar
+fi
+[ "$(sha256sum "$SHERPA_AAR" | cut -d' ' -f1)" = "$SHERPA_SHA" ] || { echo "$SHERPA_AAR: wrong sha256"; rm -f "$SHERPA_AAR"; exit 1; }
+
 ./gradlew.bat assembleRelease testReleaseUnitTest --console=plain -q
 
 mkdir -p out

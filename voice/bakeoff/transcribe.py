@@ -51,20 +51,112 @@ class VoskTn:
         return json.loads(rec.FinalResult()).get("text", "")
 
 
-class Omni:
-    name = "omni"
+OMNI_DIRS = {   # sherpa-onnx int8 exports; v2 = Meta's December 2025 checkpoints, same size and speed
+    "omni": "sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12",
+    "omni2": "sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-v2-int8-2026-02-05",
+}
 
-    def __init__(self):
+
+class Omni:
+    def __init__(self, name="omni"):
         import sherpa_onnx
-        d = next(MODELS.glob("sherpa-onnx-omnilingual-asr-*"))
+        self.name = name
+        d = MODELS / OMNI_DIRS.get(name, name)   # or any sherpa-onnx Omnilingual layout in models/
         self.rec = sherpa_onnx.OfflineRecognizer.from_omnilingual_asr_ctc(
             model=str(d / "model.int8.onnx"), tokens=str(d / "tokens.txt"), num_threads=4)
 
     def __call__(self, audio):
+        if len(audio) < SR // 4:   # sherpa-onnx divides by zero on a near-empty clip
+            return ""
         s = self.rec.create_stream()
         s.accept_waveform(SR, audio)
         self.rec.decode_stream(s)
         return s.result.text
+
+
+def lexicon_words(lang="ar-DZ"):
+    """Every plain word in a lexicon (both scripts, number words included), for hotwords."""
+    sys.path.insert(0, str(VOICE / "nlu"))
+    from nlu import load_raw
+    raw = load_raw(lang)
+    words = set()
+
+    def walk(x):
+        if isinstance(x, str):
+            for piece in x.split():
+                piece = piece.strip("^=*_")
+                if len(piece) > 1 and not any(c in piece for c in "()[]?|\\+.{}"):
+                    words.add(piece)
+        elif isinstance(x, list):
+            for y in x:
+                walk(y)
+        elif isinstance(x, dict):
+            for k, y in x.items():
+                if k == "words":
+                    walk(list(y))
+                elif k not in ("lang", "comment", "include", "intent_order", "promote"):
+                    walk(y)
+    walk(raw)
+    return sorted(words)
+
+
+class OmniHot:
+    """Omnilingual's per-frame letter probabilities (onnxruntime on the sherpa-onnx export)
+    through a beam search that favours the lexicon's words (pyctcdecode hotwords): the
+    decoding-side fix, no training. Greedy decoding of the same logits equals sherpa-onnx."""
+
+    def __init__(self, name="omni2", weight=6.0, beam=32):
+        import re
+        import onnxruntime as ort
+        from pyctcdecode import build_ctcdecoder
+        d = MODELS / OMNI_DIRS[name]
+        self.name = f"{name}-hot"
+        self.sess = ort.InferenceSession(str(d / "model.int8.onnx"), providers=["CPUExecutionProvider"])
+        n = self.sess.get_outputs()[0].shape[-1]
+        labels = [f"␀{i}" for i in range(n)]   # specials: unique placeholders, stripped below
+        for line in open(d / "tokens.txt", encoding="utf-8"):
+            t, i = line.rstrip("\n").rsplit(" ", 1)
+            if not t.startswith("<"):
+                labels[int(i)] = t
+        labels[0] = ""   # <s> is the CTC blank
+        self.decoder = build_ctcdecoder(labels)
+        # Arabic script only: Omnilingual writes Darija, loanwords included, in Arabic letters,
+        # and short French words ('la', 'au') took over the beam when they were boosted too
+        self.hot = [w for w in lexicon_words() if re.search(r"[؀-ۿ]", w)]
+        self.name += f"{weight:g}"
+        self.weight, self.beam = weight, beam
+
+    def __call__(self, audio):
+        if len(audio) < SR // 4:
+            return ""
+        x = ((audio - audio.mean()) / (audio.std() + 1e-7)).astype(np.float32)[None, :]
+        logits = self.sess.run(None, {"x": x})[0][0]
+        logp = logits - np.logaddexp.reduce(logits, axis=-1, keepdims=True)
+        text = self.decoder.decode(logp, beam_width=self.beam, hotwords=self.hot, hotword_weight=self.weight)
+        return " ".join(w for w in text.split() if "␀" not in w)
+
+
+class Xlsr:
+    """wav2vec2 XLSR-53 CTC fine-tuned on ~13 h of Algerian speech (khier12, Apache-2.0): the same
+    model class and size as Omnilingual 300M, so it would cost the car the same. Greedy decoding,
+    like the app; its KenLM word model needs kenlm, which has no Windows wheel."""
+    name = "xlsr-dz"
+
+    def __init__(self):
+        import torch
+        from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
+        d = MODELS / "khier12__xlsr53-algerian"
+        self.torch = torch
+        self.proc = Wav2Vec2Processor.from_pretrained(d)
+        self.model = Wav2Vec2ForCTC.from_pretrained(d).eval()
+
+    def __call__(self, audio):
+        if len(audio) < SR // 4:
+            return ""
+        x = self.proc(audio, sampling_rate=SR, return_tensors="pt").input_values
+        with self.torch.no_grad():
+            ids = self.model(x).logits.argmax(-1)[0]
+        return self.proc.decode(ids).strip()
 
 
 class HfWhisper:
@@ -86,6 +178,8 @@ class HfWhisper:
         self.name = "hadra" if adapter else "whisper"
 
     def __call__(self, audio):
+        if len(audio) < SR // 4:
+            return ""
         feats = self.proc(audio, sampling_rate=SR, return_tensors="pt").input_features
         with self.torch.no_grad():
             ids = self.model.generate(feats, language="ar", task="transcribe", max_new_tokens=96)
@@ -140,9 +234,23 @@ FACTORIES = {
     "vosk-tn": VoskTn,
     "vosk-tn-g": lambda: VoskTn(grammar=darija_grammar()),
     "omni": Omni,
+    "omni2": lambda: Omni("omni2"),
+    "omni2-hot3": lambda: OmniHot(weight=3.0),
+    "omni2-hot6": lambda: OmniHot(weight=6.0),
+    "xlsr-dz": Xlsr,
     "hadra": lambda: HfWhisper(adapter=True),
     "whisper": lambda: HfWhisper(adapter=False),
 }
+
+
+def make(key):
+    """A recognizer by bake-off key, or by the name of a models/ folder holding model.int8.onnx +
+    tokens.txt (train/export_onnx.py output), run like the car runs Omnilingual."""
+    if key in FACTORIES:
+        return FACTORIES[key]()
+    if (MODELS / key / "model.int8.onnx").exists():
+        return Omni(key)
+    sys.exit(f"unknown model {key}: not a bake-off key and no models/{key}/model.int8.onnx")
 
 
 def main():
@@ -164,7 +272,7 @@ def main():
     rows = []
     for key in a.models.split(","):
         t0 = time.perf_counter()
-        asr = FACTORIES[key]()
+        asr = make(key)
         print(f"\n== {key} (loaded in {time.perf_counter() - t0:.1f} s)")
         for f in files:
             t0 = time.perf_counter()

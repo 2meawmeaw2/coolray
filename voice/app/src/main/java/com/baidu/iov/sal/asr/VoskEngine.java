@@ -62,7 +62,8 @@ public final class VoskEngine implements SpeechEngine {
 
     private static String field(String json, String key) {
         try {
-            return new JSONObject(json).optString(key, "").trim();
+            // a grammar recognizer writes [unk] for words outside it; that is noise, not speech
+            return new JSONObject(json).optString(key, "").replace("[unk]", " ").replaceAll("\\s+", " ").trim();
         } catch (Exception e) {
             return "";
         }

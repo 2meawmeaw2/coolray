@@ -8,7 +8,9 @@ with one language-neutral engine; everything language-specific is in lexicon/*.j
 
 Term syntax (lexicon strings are regexes over *normalized* text):
   plain      matches at the start of a word; Arabic-script terms also accept the
-             proclitics و ف ب ل ك and the article ال / ل in front
+             proclitics و ف ب ل ك and the article ال / ل in front, or French la written
+             onto a loanword (لاكليم = la clim, as Omnilingual spells it; الاكليم)
+  leading *  matches inside a word too: the recognizer glues words (طفيلكليم, لعكليم)
   trailing _ the word must end there            (حل_ does not match حلو)
   leading ^  must be the first word of the utterance
   leading =  no proclitics accepted
@@ -22,7 +24,8 @@ from pathlib import Path
 LEXICON_DIR = Path(__file__).resolve().parent / "lexicon"
 
 _AR_FOLD = str.maketrans({
-    "ة": "ه", "ى": "ي", "ڨ": "ق", "گ": "ك", "ک": "ك", "پ": "ب", "ڤ": "ف", "چ": "ج", "ژ": "ز",
+    # ظ -> ض: the same sound in Darija, and Omnilingual writes either (الظوء for الضوء)
+    "ة": "ه", "ى": "ي", "ڨ": "ق", "ظ": "ض", "گ": "ك", "ک": "ك", "پ": "ب", "ڤ": "ف", "چ": "ج", "ژ": "ز",
     "ی": "ي", "ـ": None, "ء": None,
     **{chr(0x0660 + i): str(i) for i in range(10)},   # Arabic-Indic digits
     **{chr(0x06F0 + i): str(i) for i in range(10)},   # Persian digits
@@ -50,13 +53,15 @@ def compile_term(term: str) -> str:
     term = term.lstrip("^")
     bare = term.startswith("=")
     term = term.lstrip("=")
+    infix = term.startswith("*")
+    term = term.lstrip("*")
     word_end = term.endswith("_")
     if word_end:
         term = term[:-1]
     term = fold(term)
-    pre = "^" if anchored else "(?:^| )"
-    if _ARABIC.search(term) and not bare:
-        pre += "(?:[وفبلك])?(?:ال|ل)?"
+    pre = "^" if anchored else "" if infix else "(?:^| )"
+    if _ARABIC.search(term) and not bare and not infix:
+        pre += "(?:[وفبلك])?(?:الا|ال|لا|ل)?"
     return pre + "(?:" + term + ")" + ("(?= |$)" if word_end else "")
 
 
@@ -175,6 +180,14 @@ class Lexicon:
             return float(t)
         return self.num_words.get(t)
 
+    def _joined_num(self, t):
+        """A number word, also with a joiner glued on ('وعشرين')."""
+        v = self._num_token(t)
+        for p in self.joiner_prefixes:
+            if v is None and t.startswith(p):
+                v = self._num_token(t[len(p):])
+        return v
+
     def _read_number(self, toks, i):
         """Longest number phrase starting at toks[i]. Parts are summed (units + tens in
         either order), 'quatre vingt' multiplies, joiners ('و', 'et', 'and') and a
@@ -183,6 +196,11 @@ class Lexicon:
         cur, j, used = 0.0, i, []
         while j < len(toks):
             t = toks[j]
+            # 'واحد دو عشرين': Omnilingual writes the و of 'wahed u 3ashrin' as دو (deux);
+            # between a unit and a tens word it is the joiner ('فان دو' stays 22)
+            if used and t in self.num_joiners and cur < 10 and j + 1 < len(toks)                     and (self._joined_num(toks[j + 1]) or 0) >= 10:
+                j += 1
+                continue
             if used and t in self.num_mult and 1 < cur < 10:
                 cur *= self.num_mult[t]
                 used.append(t)

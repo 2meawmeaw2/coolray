@@ -30,7 +30,7 @@ public final class Nlu {
     private static final Map<Character, String> FOLD = new HashMap<>();
     static {
         String[][] pairs = {
-            {"ة", "ه"}, {"ى", "ي"}, {"ڨ", "ق"}, {"گ", "ك"}, {"ک", "ك"}, {"پ", "ب"}, {"ڤ", "ف"},
+            {"ة", "ه"}, {"ى", "ي"}, {"ڨ", "ق"}, {"ظ", "ض"}, {"گ", "ك"}, {"ک", "ك"}, {"پ", "ب"}, {"ڤ", "ف"},
             {"چ", "ج"}, {"ژ", "ز"}, {"ی", "ي"}, {"ـ", ""}, {"ء", ""},
         };
         for (String[] p : pairs) FOLD.put(p[0].charAt(0), p[1]);
@@ -71,11 +71,13 @@ public final class Nlu {
         if (anchored) term = term.replaceFirst("^\\^+", "");
         boolean bare = term.startsWith("=");
         if (bare) term = term.replaceFirst("^=+", "");
+        boolean infix = term.startsWith("*");   // matches inside a word too (طفيلكليم)
+        if (infix) term = term.replaceFirst("^\\*+", "");
         boolean wordEnd = term.endsWith("_");
         if (wordEnd) term = term.substring(0, term.length() - 1);
         term = fold(term);
-        String pre = anchored ? "^" : "(?:^| )";
-        if (ARABIC.matcher(term).find() && !bare) pre += "(?:[وفبلك])?(?:ال|ل)?";
+        String pre = anchored ? "^" : infix ? "" : "(?:^| )";
+        if (ARABIC.matcher(term).find() && !bare && !infix) pre += "(?:[وفبلك])?(?:الا|ال|لا|ل)?";   // لاكليم = la clim
         return pre + "(?:" + term + ")" + (wordEnd ? "(?= |$)" : "");
     }
 
@@ -256,6 +258,15 @@ public final class Nlu {
         return numWords.get(t);
     }
 
+    /** A number word, also with a joiner glued on ('وعشرين'). */
+    private Double joinedNum(String t) {
+        Double v = numToken(t);
+        for (String p : joinerPrefixes) {
+            if (v == null && t.startsWith(p)) v = numToken(t.substring(p.length()));
+        }
+        return v;
+    }
+
     /** {value, end index}; end == start when no number starts at toks[i]. See nlu.py. */
     private double[] readNumber(String[] toks, int i) {
         double cur = 0;
@@ -263,6 +274,14 @@ public final class Nlu {
         List<String> used = new ArrayList<>();
         while (j < toks.length) {
             String t = toks[j];
+            // 'واحد دو عشرين': دو is the joiner between a unit and a tens word (see nlu.py)
+            if (!used.isEmpty() && numJoiners.contains(t) && cur < 10 && j + 1 < toks.length) {
+                Double next = joinedNum(toks[j + 1]);
+                if (next != null && next >= 10) {
+                    j++;
+                    continue;
+                }
+            }
             if (!used.isEmpty() && numMult.containsKey(t) && cur > 1 && cur < 10) {
                 cur *= numMult.get(t);
                 used.add(t);

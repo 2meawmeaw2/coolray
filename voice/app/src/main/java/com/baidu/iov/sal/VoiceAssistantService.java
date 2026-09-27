@@ -20,6 +20,7 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
 
+import com.baidu.iov.sal.asr.OmniEngine;
 import com.baidu.iov.sal.asr.SpeechEngine;
 import com.baidu.iov.sal.asr.VoskEngine;
 import com.baidu.iov.sal.car.Apps;
@@ -53,7 +54,11 @@ public final class VoiceAssistantService extends Service {
     private static final int SAMPLE_RATE = 16000;
     private static final long TIMEOUT_MS = 7500;          // nothing said
     private static final long AFTER_SPEECH_MS = 5000;     // since the last partial result
-    private static final long SKIP_CHIME_MS = 300;        // the start chime is in the mic too
+    private static final long AFTER_SPEECH_REC_MS = 2500; // recording: the take ends once the speaker stops
+    private static final long SKIP_CHIME_MS = 150;        // the start chime (0.12 s) is in the mic too; people answer it fast
+    private static final long MAX_SESSION_MS = 15000;     // engine noise must not keep the mic open
+    private static final int MIC_BUFFER = SAMPLE_RATE * 2 * 4;   // 4 s: nothing is lost while Omni decodes
+    private static final int OMNI_THREADS = 4;            // fastest on the IHU624G (2, 6 and 8 were slower)
 
     static volatile VoiceAssistantService instance;
 
@@ -77,6 +82,8 @@ public final class VoiceAssistantService extends Service {
     private volatile boolean listening;
     private volatile int session;
     private volatile CarControl.Result outcome;
+    /** car-voice.sh record on|live: keep the audio, and hear the whole take out instead of stopping at the first command. */
+    private volatile boolean recordingSession;
     private volatile StringBuilder sessionLog = new StringBuilder();
 
     private final BroadcastReceiver keys = new BroadcastReceiver() {
@@ -174,15 +181,21 @@ public final class VoiceAssistantService extends Service {
         lang = l;
         try {
             nlu = Nlu.load(l, name -> asset("lexicon/" + name + ".json"));
-            File dir = Lang.modelDir(this, l);
-            if (!dir.isDirectory()) {
-                problem = getString(R.string.model_missing, Lang.displayName(l));
-                Log.w(TAG, "no model at " + dir);
-                return;
+            File omni = Lang.omniDir(this);
+            if (Lang.prefersOmni(l) && new File(omni, "model.int8.onnx").isFile()) {
+                engine = new OmniEngine(omni, OMNI_THREADS);
+            } else {
+                File dir = Lang.modelDir(this, l);
+                if (!dir.isDirectory()) {
+                    problem = getString(R.string.model_missing, Lang.displayName(l));
+                    Log.w(TAG, "no model at " + dir);
+                    return;
+                }
+                engine = new VoskEngine(dir);
             }
-            engine = new VoskEngine(dir);
             problem = null;
-            Log.i(TAG, "language " + l + " ready in " + (SystemClock.uptimeMillis() - t0) + " ms");
+            Log.i(TAG, "language " + l + " ready (" + engine.getClass().getSimpleName() + ") in "
+                    + (SystemClock.uptimeMillis() - t0) + " ms");
         } catch (Throwable e) {
             problem = getString(R.string.model_missing, Lang.displayName(l));
             Log.e(TAG, "loading " + l, e);
@@ -223,7 +236,7 @@ public final class VoiceAssistantService extends Service {
         }
         int min = AudioRecord.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
         AudioRecord rec = new AudioRecord(MediaRecorder.AudioSource.MIC, SAMPLE_RATE,
-                AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min * 4, 6400));
+                AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min * 4, MIC_BUFFER));
         if (rec.getState() != AudioRecord.STATE_INITIALIZED) {
             rec.release();
             Log.e(TAG, "AudioRecord init failed");
@@ -233,6 +246,8 @@ public final class VoiceAssistantService extends Service {
         final int s = ++session;
         listening = true;
         outcome = null;
+        recordingSession = Recordings.enabled(this);
+        vehicle.setDryRun(recordingSession && Recordings.dryRun(this));
         sounds.start();
         audio.requestAudioFocus(focus);
         overlay.show(getString(R.string.listening));
@@ -254,26 +269,28 @@ public final class VoiceAssistantService extends Service {
                     if (s != session) return;
                     overlay.text(t);
                     main.removeCallbacks(timeout);
-                    main.postDelayed(timeout, AFTER_SPEECH_MS);
+                    main.postDelayed(timeout, afterSpeech());
                 });
             }
 
             @Override public void onFinal(String t) { handle(s, t); }
         };
         byte[] buf = new byte[3200];   // 100 ms
-        ByteArrayOutputStream kept = Recordings.enabled(this) ? new ByteArrayOutputStream() : null;
+        ByteArrayOutputStream kept = recordingSession ? new ByteArrayOutputStream() : null;
         sessionLog = new StringBuilder();
+        if (recordingSession && Recordings.dryRun(this)) sessionLog.append("dry run: nothing sent to the car\n");
         try {
             e.begin();
             rec.startRecording();
-            long skipUntil = SystemClock.uptimeMillis() + SKIP_CHIME_MS;
-            while (listening && s == session) {
+            long started = SystemClock.uptimeMillis(), skipUntil = started + SKIP_CHIME_MS;
+            while (listening && s == session && SystemClock.uptimeMillis() - started < MAX_SESSION_MS) {
                 int n = rec.read(buf, 0, buf.length);
                 if (n <= 0 || SystemClock.uptimeMillis() < skipUntil) continue;
                 if (kept != null) kept.write(buf, 0, n);
                 e.accept(buf, n, l);
             }
-            e.end(outcome == CarControl.Result.OK ? noop : l);    // the last words, if nothing ran yet
+            // the last words, if nothing ran yet (a recording hears the whole take out)
+            e.end(outcome == CarControl.Result.OK && !recordingSession ? noop : l);
         } catch (Throwable t) {
             Log.e(TAG, "listen", t);
         } finally {
@@ -284,9 +301,12 @@ public final class VoiceAssistantService extends Service {
         }
     }
 
-    /** Recording thread. Runs a recognized phrase; stops listening once something worked. */
+    /**
+     * Recording thread. Runs a recognized phrase; stops listening once something worked, except
+     * in a recording session, which ends when the speaker stops (the whole take is kept).
+     */
     private void handle(int s, String text) {
-        if (s != session || outcome == CarControl.Result.OK) return;
+        if (s != session || (outcome == CarControl.Result.OK && !recordingSession)) return;
         Log.i(TAG, "heard: " + text);
         main.post(() -> overlay.text(text));
         CarControl.Result best = CarControl.Result.NOT_UNDERSTOOD;
@@ -297,16 +317,18 @@ public final class VoiceAssistantService extends Service {
             sessionLog.append("  ").append(c).append(" -> ").append(r).append('\n');
             if (rank(r) > rank(best)) best = r;
         }
-        outcome = best;
-        if (best != CarControl.Result.NOT_UNDERSTOOD) {
+        if (outcome == null || rank(best) > rank(outcome)) outcome = best;
+        if (best != CarControl.Result.NOT_UNDERSTOOD && !recordingSession) {
             listening = false;                  // done, or refused for a reason worth saying
         } else {
             main.post(() -> {                   // keep listening, like the Russian app
                 main.removeCallbacks(timeout);
-                main.postDelayed(timeout, AFTER_SPEECH_MS);
+                main.postDelayed(timeout, afterSpeech());
             });
         }
     }
+
+    private long afterSpeech() { return recordingSession ? AFTER_SPEECH_REC_MS : AFTER_SPEECH_MS; }
 
     private static int rank(CarControl.Result r) {
         switch (r) {
@@ -345,6 +367,7 @@ public final class VoiceAssistantService extends Service {
     /** Parses and runs typed text as if it had been heard; returns what happened, one line each. */
     String runTyped(String text) {
         if (nlu == null) return status();
+        vehicle.setDryRun(false);               // typed tests always act
         StringBuilder b = new StringBuilder();
         List<Command> cmds = nlu.parse(text);
         for (Command c : cmds) {

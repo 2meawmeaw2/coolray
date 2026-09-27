@@ -8,10 +8,13 @@
 #   ./car-voice.sh install          backup, then install out/voice.apk over it and push the speech models (asks first)
 #   ./car-voice.sh run "TEXT"       run TEXT as a command, exactly as if it had been heard, and show the result
 #   ./car-voice.sh listen           start / stop listening, like the steering-wheel voice button
-#   ./car-voice.sh record on|off    save what the car's microphone hears (for tuning the Darija recognizer)
+#   ./car-voice.sh record on        save each voice-button take (for tuning the Darija recognizer); dry run:
+#                                   commands are understood and chimed but nothing on the car moves
+#   ./car-voice.sh record live|off|clear   record while acting on the car / stop / delete the takes on the car
 #   ./car-voice.sh pull             copy the saved recordings to ../bakeoff/recordings/car-<time>/
 #   ./car-voice.sh logs             follow the app's log (Ctrl+C to stop)
-#   ./car-voice.sh rollback         reinstall the backed-up APK: the Russian assistant comes back (asks first)
+#   ./car-voice.sh update           car already runs ours: install a new out/voice.apk only (no models)
+#   ./car-voice.sh rollback         remove ours: the Russian assistant comes back (asks first)
 #
 # Options, anywhere on the line:  -s SERIAL  choose the car;  -y  do not ask before changes
 #
@@ -24,7 +27,7 @@ cd "$(dirname "$0")"
 
 PKG=com.baidu.iov.sal
 APK=out/voice.apk
-OURS_VERSION=100
+OURS_VERSION=10000   # build.gradle versionCode; the Russian builds are 76 and 9999 (Community Pack)
 BACKUP_DIR=backup
 FILES=/sdcard/Android/data/$PKG/files
 TAGS="VoiceAssistant VoiceCar VoiceVehicle VoiceMedia VoiceMediaRelay VoiceApps VoiceMusicClient VoiceRecordings VoiceOverlay"
@@ -48,6 +51,7 @@ die(){     printf '\n%sstopped:%s %s\n' "$R" "$N" "$*" >&2; exit 1; }
 usage(){   awk 'NR>1 && /^#/ {sub(/^# ?/, ""); print; next} NR>1 {exit}' "$0"; }
 ask(){     [ "$YES" = 1 ] && return 0; local a; read -r -p "  $* [y/N] " a </dev/tty; [ "$a" = y ] || [ "$a" = Y ]; }
 
+_w(){ if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else echo "$1"; fi; }   # laptop path for adb.exe
 A(){ if [ -n "$SERIAL" ]; then adb -s "$SERIAL" "$@"; else adb "$@"; fi; }
 sh(){ A shell "$@" | tr -d '\r'; }
 
@@ -59,6 +63,9 @@ need_car() {
 
 installed_path() { sh pm path $PKG | sed -n 's/^package://p' | head -1; }
 installed_version() { sh dumpsys package $PKG | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1; }
+is_ours() { local v; v=$(installed_version); [ -n "$v" ] && [ "$v" -ge "$OURS_VERSION" ]; }
+# the /system copy (factory or Community Pack) that an installed update hides, if any
+system_copy() { sh dumpsys package $PKG | sed -n '/^Hidden system packages:/,$ s/^ *codePath=//p' | head -1; }
 
 cmd_check() {
   need_car
@@ -71,7 +78,8 @@ cmd_check() {
   if [ -z "$p" ]; then warn "not installed"; else
     info "path $p"
     sh dumpsys package $PKG | grep -E "versionName|firstInstallTime|lastUpdateTime|installerPackageName|pkgFlags=" | sed 's/^ */    /' | head -8
-    if [ "$v" = "$OURS_VERSION" ]; then ok "ours (versionCode $v)"; else ok "the Russian assistant (versionCode $v)"; fi
+    if is_ours; then ok "ours (versionCode $v)"; else ok "the Russian assistant (versionCode $v)"; fi
+    [ -n "$(system_copy)" ] && info "installed as an update over $(system_copy); rollback restores that copy"
     info "sha256 $(sh sha256sum "$p" | cut -d' ' -f1)"
     sh dumpsys activity services $PKG | grep -q ServiceRecord && ok "service running" || warn "service not running"
   fi
@@ -89,7 +97,7 @@ cmd_backup() {
   local p v f
   p=$(installed_path); v=$(installed_version)
   [ -n "$p" ] || die "$PKG is not installed; nothing to back up"
-  [ "$v" != "$OURS_VERSION" ] || { ok "the car already runs ours; the backup here is what rollback uses"; return; }
+  is_ours && { ok "the car already runs ours; the backup here is what rollback uses"; return; }
   mkdir -p "$BACKUP_DIR"
   f="$BACKUP_DIR/$PKG-v$v.apk"
   [ -f "$f" ] && { ok "already backed up: $f"; return; }
@@ -108,58 +116,109 @@ cmd_install() {
   info "replaces the Russian assistant in $PKG with ours ($APK), then copies the speech models (~400 MB)"
   info "undo any time: ./car-voice.sh rollback"
   ask "Install now?" || die "nothing changed"
-  A install -r "$APK" || die "install failed; the Russian app is untouched"
+  local out
+  out=$(A install -r "$APK" 2>&1); printf '%s\n' "$out" | sed 's/^/    /'
+  if printf '%s' "$out" | grep -q VERSION_DOWNGRADE; then
+    warn "the car has a higher versionCode ($(installed_version)) than ours; retrying as a downgrade (debuggable builds only)"
+    A install -r -d "$APK" || die "install failed; the Russian app is untouched"
+  else
+    printf '%s' "$out" | grep -q '^Success' || die "install failed; the Russian app is untouched"
+  fi
   ok "installed versionCode $(installed_version)"
   ./push-models.sh || warn "model push failed; the app will say the model is missing until it is pushed"
   sh am start -n $PKG/.MainActivity >/dev/null
   ok "started; its test screen is open on the car"
 }
 
+cmd_update() {
+  need_car
+  [ -f "$APK" ] || die "no $APK; run ./build.sh first"
+  is_ours || die "the car does not run ours yet; use ./car-voice.sh install"
+  A install -r "$APK" | tail -1 || die "update failed"
+  sh am start -n $PKG/.MainActivity >/dev/null
+  ok "updated to $(sh sha256sum "$(installed_path)" | cut -c1-12)… (versionCode $(installed_version))"
+}
+
 cmd_run() {
   need_car
   local text="$1" t
-  printf '%s' "$text" > "${TMPDIR:-/tmp}/voice-cmd.txt"
-  A push "${TMPDIR:-/tmp}/voice-cmd.txt" /data/local/tmp/voice-cmd.txt >/dev/null
-  t=$(sh date +'%m-%d %H:%M:%S.000')
+  # a file keeps Arabic intact on the way through adb; adb.exe needs a Windows path to it
+  local f; f=$(mktemp)
+  printf '%s' "$text" > "$f"
+  A push "$(_w "$f")" /data/local/tmp/voice-cmd.txt >/dev/null || die "could not copy the command to the car"
+  rm -f "$f"
+  # adb re-splits a command on the device: quote the whole line so the space in the time survives
+  t=$(sh "date +'%m-%d %H:%M:%S.000'")
   sh 'am broadcast -a com.baidu.iov.sal.RUN --es text "$(cat /data/local/tmp/voice-cmd.txt)"' >/dev/null
   sleep 2
-  sh logcat -d -T "$t" -s VoiceAssistant:I VoiceCar:I VoiceVehicle:I VoiceApps:I VoiceMedia:I | grep -v "^---------"
+  sh "logcat -d -T '$t' -s VoiceAssistant:I VoiceCar:I VoiceVehicle:I VoiceApps:I VoiceMedia:I" | grep -v "^---------"
 }
 
 cmd_record() {
   need_car
+  local n; n=$(sh "ls $FILES/recordings/*.wav 2>/dev/null | wc -l")
   case "${1:-}" in
-    on) sh mkdir -p $FILES; sh touch $FILES/save-audio; ok "recording each listening session into $FILES/recordings" ;;
-    off) sh rm -f $FILES/save-audio; ok "recording off" ;;
-    *) die "record on|off" ;;
+    on|live)
+      sh mkdir -p $FILES; sh touch $FILES/save-audio
+      if [ "$1" = on ]; then
+        sh touch $FILES/dry-run
+        ok "recording each press of the voice button into $FILES/recordings (dry run: nothing on the car moves)"
+      else
+        sh rm -f $FILES/dry-run
+        ok "recording each press of the voice button into $FILES/recordings (live: commands act on the car)"
+      fi
+      info "a take ends 2.5 s after you stop talking; already on the car: $n recordings" ;;
+    off) sh rm -f $FILES/save-audio $FILES/dry-run; ok "recording off ($n recordings on the car; ./car-voice.sh pull)" ;;
+    clear)
+      info "deletes the $n recordings on the car (pull them first)"
+      ask "Delete them?" || die "nothing changed"
+      sh rm -rf $FILES/recordings; ok "cleared" ;;
+    *) die "record on|live|off|clear" ;;
   esac
 }
 
 cmd_pull() {
   need_car
-  local d="../bakeoff/recordings/car-$(date +%Y%m%d-%H%M)"
+  local d="../bakeoff/recordings/car-$(date +%Y%m%d-%H%M)" f
   mkdir -p "$d"
   A pull "$FILES/recordings/." "$d/" >/dev/null || die "nothing to pull (is recording on?)"
   ok "$(ls "$d"/*.wav 2>/dev/null | wc -l) recordings in $d"
+  for f in "$d"/*.wav; do   # what the car heard in each take, in order
+    [ -f "$f" ] || continue
+    printf '    %s  %s
+' "$(basename "$f" .wav)" "$(grep -m3 '^heard:' "${f%.wav}.txt" 2>/dev/null | sed 's/^heard: //' | paste -sd'|' -)"
+  done
+  info "next: ../.venv/Scripts/python.exe -X utf8 ../bakeoff/make_refs.py $d"
 }
 
 cmd_rollback() {
   need_car
-  local f
-  f=$(ls "$BACKUP_DIR"/$PKG-v*.apk 2>/dev/null | grep -v "v$OURS_VERSION.apk" | head -1)
-  [ -n "$f" ] || die "no backup in $BACKUP_DIR/"
+  is_ours || die "the car does not run ours (versionCode $(installed_version)); nothing to roll back"
+  local sys f
+  sys=$(system_copy)
   section "Rollback"
-  info "reinstalls $f (the Russian assistant). Speech models stay in $FILES/models; they are harmless."
-  ask "Roll back now?" || die "nothing changed"
-  A install -r -d "$f" || die "rollback install failed"
+  if [ -n "$sys" ]; then
+    # ours is an update over a /system copy: removing the update brings that copy back as it was
+    info "removes our update; Android goes back to the Russian assistant in $sys (never modified)"
+    info "its app data is reset, so it unpacks its models again on first start"
+    ask "Roll back now?" || die "nothing changed"
+    A uninstall $PKG || die "removing our update failed"
+  else
+    f=$(ls "$BACKUP_DIR"/$PKG-v*.apk 2>/dev/null | head -1)
+    [ -n "$f" ] || die "no backup in $BACKUP_DIR/"
+    info "reinstalls $f (the Russian assistant). Speech models stay in $FILES/models; they are harmless."
+    ask "Roll back now?" || die "nothing changed"
+    A install -r -d "$f" || die "rollback install failed"
+  fi
   sh am start -n $PKG/.MainActivity >/dev/null
-  ok "back to versionCode $(installed_version)"
+  ok "back to versionCode $(installed_version) ($(installed_path))"
 }
 
 case "${1:-}" in
   check) cmd_check ;;
   backup) cmd_backup ;;
   install) cmd_install ;;
+  update) cmd_update ;;
   run) [ -n "${2:-}" ] || die 'run "TEXT"'; cmd_run "$2" ;;
   listen) need_car; sh am broadcast -a com.baidu.iov.sal.TOGGLE >/dev/null; ok "toggled" ;;
   record) cmd_record "${2:-}" ;;

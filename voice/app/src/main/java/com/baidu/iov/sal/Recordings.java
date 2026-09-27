@@ -27,6 +27,13 @@ final class Recordings {
 
     static boolean enabled(Context ctx) { return flag(ctx).exists(); }
 
+    /**
+     * files/dry-run next to save-audio (car-voice.sh record on): while recording, commands are
+     * understood and chimed but nothing on the car changes, so 40 takes of "open the trunk" or
+     * "close the windows" do not move anything. record live leaves it out.
+     */
+    static boolean dryRun(Context ctx) { return new File(ctx.getExternalFilesDir(null), "dry-run").exists(); }
+
     static void set(Context ctx, boolean on) {
         File f = flag(ctx);
         try {

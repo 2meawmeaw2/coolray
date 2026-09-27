@@ -18,4 +18,14 @@
     <string name="test_run">Exécuter</string>
     <string name="save_audio">Enregistrer ce que le micro entend (pour les réglages)</string>
     <string name="test_listen">Écouter</string>
+    <string name="cmd_title">Ce que vous pouvez dire</string>
+    <string name="cmd_hint">Appuyez sur le bouton vocal du volant et dites une de ces phrases. Touchez une phrase pour la mettre dans la case du haut et l\'exécuter sans parler.</string>
+    <string name="cmd_climate">Climatisation</string>
+    <string name="cmd_seats">Sièges et lunette arrière</string>
+    <string name="cmd_windows">Vitres, toit ouvrant, rideau — ça bouge</string>
+    <string name="cmd_body">Coffre et trappe à carburant — ça bouge</string>
+    <string name="cmd_lights">Éclairage et écran</string>
+    <string name="cmd_apps">Applications</string>
+    <string name="cmd_media">Musique</string>
+    <string name="cmd_combined">Deux à la fois</string>
 </resources>

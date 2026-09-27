@@ -18,4 +18,14 @@
     <string name="test_run">جرّب</string>
     <string name="save_audio">سجّل واش يسمع الميكرو (باش نحسّنو)</string>
     <string name="test_listen">اسمع</string>
+    <string name="cmd_title">واش تقدر تقول</string>
+    <string name="cmd_hint">اضغط على بوطون الصوت في الفولون وقول وحدة من هادو. اضغط على جملة باش تحطها في الخانة الفوق وتجربها بلا ما تهدر.</string>
+    <string name="cmd_climate">الكليم</string>
+    <string name="cmd_seats">الكراسي والزاج اللور</string>
+    <string name="cmd_windows">الطاقات، التوا، الريدو — يتحركو</string>
+    <string name="cmd_body">الكوفر والبوشون تاع ليصانص — يتحركو</string>
+    <string name="cmd_lights">الضو والشاشة</string>
+    <string name="cmd_apps">التطبيقات</string>
+    <string name="cmd_media">الموزيك</string>
+    <string name="cmd_combined">جوج في مرة</string>
 </resources>

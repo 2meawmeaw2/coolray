@@ -1,0 +1,191 @@
+{
+ "comment": "What the owner can say, listed on the app's test screen (MainActivity) in the car's language, one group per heading. Each entry is [phrase, expected]: expected is intent, intent:action, or several joined with +. test_nlu.py and NluTest check that every phrase parses that way, so the list only shows commands that work. The parser accepts more than these; they are the plain way to say each thing. Drive mode and seat massage are left out: this car cannot do them.",
+ "groups": ["climate", "seats", "windows", "body", "lights", "apps", "media", "combined"],
+ "ar-DZ": {
+  "climate": [
+   ["شعل الكليم", "ac_control:set"],
+   ["طفي الكليم", "ac_control:unset"],
+   ["دير الكليم على 22", "change_ac_temp:set"],
+   ["دير الكليم على واحد و عشرين و نص", "change_ac_temp:set"],
+   ["سخن شوية", "change_ac_temp:increase"],
+   ["برد شوية", "change_ac_temp:decrease"],
+   ["راني بردان", "change_ac_temp:increase"],
+   ["زيد الريح", "change_fan_speed:increase"],
+   ["نقص الريح", "change_fan_speed:decrease"],
+   ["دير الريح على الباربريز", "change_fan_speed"],
+   ["دير الهوا على الرجلين", "change_fan_speed"],
+   ["دير الهوا على الوجه", "change_fan_speed"]
+  ],
+  "seats": [
+   ["سخن الكرسي تاعي", "seat_heat:set"],
+   ["سخن الكرسي تاع جنبي", "seat_heat:set"],
+   ["طفي الشوفاج تاع الكرسي", "seat_heat:unset"],
+   ["برد الكرسي تاعي", "seat_ventilation:set"],
+   ["سخن الزاج اللور", "seat_heat:set"]
+  ],
+  "windows": [
+   ["حل الطاقة تاعي", "window_control:set"],
+   ["حل الطاقة تاع جنبي", "window_control:set"],
+   ["حل الطاقة شوية", "window_control:set"],
+   ["حل الطاقة للنص", "window_control:set"],
+   ["حل الطاقة اللور اليمين", "window_control:set"],
+   ["سكر الطاقات قاع", "window_control:unset"],
+   ["حل التوا", "window_control:set"],
+   ["سكر التوا", "window_control:unset"],
+   ["حل الريدو", "window_control:set"],
+   ["سكر الريدو", "window_control:unset"]
+  ],
+  "body": [
+   ["حل الكوفر", "trunk_control:set"],
+   ["سكر الكوفر", "trunk_control:unset"],
+   ["حل البوشون تاع ليصانص", "fuel_door_open"]
+  ],
+  "lights": [
+   ["شعل الضو", "exterior_light_control:set"],
+   ["طفي الضو", "exterior_light_control:unset"],
+   ["شعل الضباب", "exterior_light_control:set"],
+   ["طفي الضباب", "exterior_light_control:unset"],
+   ["شعل الضو تاع الداخل", "light_control:set"],
+   ["طفي الضو تاع الداخل", "light_control:unset"],
+   ["ضوي الشاشة", "screen_brightness:increase"],
+   ["نقص الضو تاع الاكران", "screen_brightness:decrease"]
+  ],
+  "apps": [
+   ["حل الخريطة", "open_app"],
+   ["شغل يوتيوب", "open_app"],
+   ["حل سبوتيفاي", "open_app"],
+   ["حل الباراميتر", "open_app"]
+  ],
+  "media": [
+   ["حبس الموزيك", "media_control"],
+   ["كمل الموزيك", "media_control"],
+   ["حط الاغنية الجاية", "media_control"],
+   ["رجعلي الاغنية اللي فاتت", "media_control"]
+  ],
+  "combined": [
+   ["شعل الكليم و سكر الطاقات", "ac_control:set+window_control:unset"]
+  ]
+ },
+ "fr": {
+  "climate": [
+   ["allume la clim", "ac_control:set"],
+   ["éteins la clim", "ac_control:unset"],
+   ["mets la clim à 22", "change_ac_temp:set"],
+   ["vingt et un degrés et demi", "change_ac_temp"],
+   ["plus chaud", "change_ac_temp:increase"],
+   ["plus froid", "change_ac_temp:decrease"],
+   ["augmente le ventilateur", "change_fan_speed:increase"],
+   ["baisse le ventilateur", "change_fan_speed:decrease"],
+   ["souffle sur le pare-brise", "change_fan_speed"],
+   ["souffle sur les pieds", "change_fan_speed"]
+  ],
+  "seats": [
+   ["chauffe mon siège", "seat_heat:set"],
+   ["chauffe le siège passager", "seat_heat:set"],
+   ["éteins le chauffage du siège", "seat_heat:unset"],
+   ["ventile mon siège", "seat_ventilation:set"],
+   ["dégivre la lunette arrière", "seat_heat:set"]
+  ],
+  "windows": [
+   ["ouvre la vitre conducteur", "window_control:set"],
+   ["ouvre la vitre passager", "window_control:set"],
+   ["ouvre un peu la vitre", "window_control:set"],
+   ["ouvre la fenêtre à moitié", "window_control:set"],
+   ["ferme toutes les vitres", "window_control:unset"],
+   ["ouvre le toit ouvrant", "window_control:set"],
+   ["ferme le toit ouvrant", "window_control:unset"],
+   ["ouvre le rideau", "window_control:set"],
+   ["ferme le rideau", "window_control:unset"]
+  ],
+  "body": [
+   ["ouvre le coffre", "trunk_control:set"],
+   ["ferme le coffre", "trunk_control:unset"],
+   ["ouvre la trappe à carburant", "fuel_door_open"]
+  ],
+  "lights": [
+   ["allume les phares", "exterior_light_control:set"],
+   ["éteins les phares", "exterior_light_control:unset"],
+   ["allume les antibrouillards", "exterior_light_control:set"],
+   ["allume la lumière intérieure", "light_control:set"],
+   ["éteins la lumière intérieure", "light_control:unset"],
+   ["augmente la luminosité de l'écran", "screen_brightness:increase"],
+   ["baisse la luminosité de l'écran", "screen_brightness:decrease"]
+  ],
+  "apps": [
+   ["ouvre le gps", "open_app"],
+   ["ouvre youtube", "open_app"],
+   ["ouvre spotify", "open_app"],
+   ["ouvre les paramètres", "open_app"]
+  ],
+  "media": [
+   ["mets la musique en pause", "media_control"],
+   ["reprends la musique", "media_control"],
+   ["chanson suivante", "media_control"],
+   ["morceau précédent", "media_control"]
+  ],
+  "combined": [
+   ["allume la clim puis ferme les vitres", "ac_control:set+window_control:unset"]
+  ]
+ },
+ "en": {
+  "climate": [
+   ["turn on the AC", "ac_control:set"],
+   ["turn off the AC", "ac_control:unset"],
+   ["set the temperature to 22", "change_ac_temp:set"],
+   ["set the AC to twenty one and a half", "change_ac_temp:set"],
+   ["warmer", "change_ac_temp:increase"],
+   ["colder", "change_ac_temp:decrease"],
+   ["fan speed up", "change_fan_speed:increase"],
+   ["fan speed down", "change_fan_speed:decrease"],
+   ["blow the air on the windscreen", "change_fan_speed"],
+   ["blow the air on my feet", "change_fan_speed"]
+  ],
+  "seats": [
+   ["heat the driver's seat", "seat_heat:set"],
+   ["heat the passenger seat", "seat_heat:set"],
+   ["turn off the seat heating", "seat_heat:unset"],
+   ["ventilate the driver's seat", "seat_ventilation:set"],
+   ["turn on the rear window heating", "seat_heat:set"]
+  ],
+  "windows": [
+   ["open the driver's window", "window_control:set"],
+   ["open the passenger window", "window_control:set"],
+   ["open the window a little", "window_control:set"],
+   ["open the window halfway", "window_control:set"],
+   ["close all the windows", "window_control:unset"],
+   ["open the sunroof", "window_control:set"],
+   ["close the sunroof", "window_control:unset"],
+   ["open the sunshade", "window_control:set"],
+   ["close the sunshade", "window_control:unset"]
+  ],
+  "body": [
+   ["open the trunk", "trunk_control:set"],
+   ["close the trunk", "trunk_control:unset"],
+   ["open the fuel door", "fuel_door_open"]
+  ],
+  "lights": [
+   ["turn on the headlights", "exterior_light_control:set"],
+   ["turn off the headlights", "exterior_light_control:unset"],
+   ["turn on the fog lights", "exterior_light_control:set"],
+   ["turn on the interior light", "light_control:set"],
+   ["turn off the interior light", "light_control:unset"],
+   ["make the screen brighter", "screen_brightness:increase"],
+   ["make the screen darker", "screen_brightness:decrease"]
+  ],
+  "apps": [
+   ["open the navigation", "open_app"],
+   ["open youtube", "open_app"],
+   ["open spotify", "open_app"],
+   ["open the settings", "open_app"]
+  ],
+  "media": [
+   ["pause the music", "media_control"],
+   ["play some music", "media_control"],
+   ["next song", "media_control"],
+   ["previous song", "media_control"]
+  ],
+  "combined": [
+   ["turn on the AC and close the windows", "ac_control:set+window_control:unset"]
+  ]
+ }
+}

@@ -2,10 +2,12 @@
 
     .venv/Scripts/python.exe -X utf8 bakeoff/score.py [--refs refs.csv] [--lang ar-DZ]
 
-Which command a recording holds comes from refs.csv (columns: file,cmd) or, if
-absent, from the leading number of the file name ("03b.m4a" -> command 3).
-Command numbers are the owner's recording list (voice/README.md).
-Writes bakeoff/out/score.md.
+Which command a recording holds comes from refs.csv (columns: file,cmd), which
+make_refs.py builds for car takes (they are named by time), or, with no refs.csv,
+from the leading number of the file name ("03b.m4a" -> command 3).
+Command numbers are the owner's recording list (voice/README.md); a refs.csv cmd of "3=21"
+means command 3 said with 21 instead of its listed number.
+Writes bakeoff/out/score.md (--out to change).
 """
 import argparse
 import csv
@@ -55,7 +57,14 @@ def entity_ok(ents, key, want):
 
 
 def judge(cmds, expected):
-    """'full' = right intents and details; 'intent' = right intents only."""
+    """'full' = right intents and details; 'intent' = right intents only.
+    What the car would do counts: a command said twice in one take ("X و X") runs once, and
+    parts that parse to nothing do nothing."""
+    kept = []
+    for c in cmds:
+        if c.intent and not (kept and (kept[-1].intent, kept[-1].entities) == (c.intent, c.entities)):
+            kept.append(c)
+    cmds = kept
     intents_ok = [c.intent for c in cmds] == [e[0] for e in expected]
     full = intents_ok and all(all(entity_ok(c.entities, k, v) for k, v in e[1].items())
                               for c, e in zip(cmds, expected))
@@ -63,10 +72,22 @@ def judge(cmds, expected):
 
 
 def cmd_number(file, refs):
-    if file in refs:
-        return int(refs[file])
+    if refs:   # car takes are named by time: only refs.csv knows their command
+        return refs.get(file)
     m = re.match(r"\D*(\d+)", Path(file).name)
-    return int(m.group(1)) if m else None
+    return m.group(1) if m else None
+
+
+def expected_for(ref):
+    """'3' -> EXPECTED[3]; '3=21' -> command 3 with the value 21."""
+    if not ref:
+        return None
+    n, _, value = str(ref).partition("=")
+    exp = EXPECTED.get(int(n))
+    if exp and value:
+        v = float(value)
+        exp = [(i, {**e, "value": int(v) if v == int(v) else v}) for i, e in exp]
+    return exp
 
 
 def main():
@@ -74,6 +95,7 @@ def main():
     ap.add_argument("--transcripts", type=Path, default=OUT / "transcripts.csv")
     ap.add_argument("--refs", type=Path)
     ap.add_argument("--lang", default="ar-DZ")
+    ap.add_argument("--out", type=Path, default=OUT / "score.md")
     a = ap.parse_args()
 
     refs = {}
@@ -87,10 +109,11 @@ def main():
     lines = ["| file | cmd | model | transcript | parsed | ok |", "|---|---|---|---|---|---|"]
     for r in rows:
         n = cmd_number(r["file"], refs)
-        if n not in EXPECTED:
+        expected = expected_for(n)
+        if not expected:
             continue
         cmds = parse(r["text"], a.lang)
-        full, intent = judge(cmds, EXPECTED[n])
+        full, intent = judge(cmds, expected)
         s = per_model[r["model"]]
         s["n"] += 1
         s["full"] += full
@@ -104,10 +127,10 @@ def main():
     summary = ["| model | commands right | intent right | laptop time / audio time |", "|---|---|---|---|"]
     for m, s in sorted(per_model.items(), key=lambda kv: -kv[1]["full"]):
         summary.append(f"| {m} | {s['full']}/{s['n']} | {s['intent']}/{s['n']} | {s['secs'] / max(s['audio'], 1e-9):.2f} |")
-    OUT.mkdir(exist_ok=True)
-    (OUT / "score.md").write_text("\n".join(summary + [""] + lines) + "\n", encoding="utf-8")
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text("\n".join(summary + [""] + lines) + "\n", encoding="utf-8")
     print("\n".join(summary))
-    print(f"\ndetails: {OUT / 'score.md'}")
+    print(f"\ndetails: {a.out}")
 
 
 if __name__ == "__main__":
