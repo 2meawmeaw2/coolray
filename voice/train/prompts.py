@@ -86,7 +86,7 @@ COMMANDS = [
     ("دير مود كونفور", "drive_mode"), ("دير مود نورمال", "drive_mode"),
     # apps
     ("حل الخريطة", "open_app"), ("حل ويز", "open_app"), ("حل قوقل ماب", "open_app"),
-    ("شغل يوتيوب", "open_app"), ("حل الباراميتر", "open_app"), ("حل الريقلاج", "open_app"),
+    ("حل يوتوب", "open_app"), ("حل الباراميتر", "open_app"), ("حل الريقلاج", "open_app"),
     # two at once
     ("شعل الكليم و سكر التاقات", "ac_control:set+window_control:unset"),
     ("طفي الكليم و حل التاقة تاعي", "ac_control:unset+window_control:set"),

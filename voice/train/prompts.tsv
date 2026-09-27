@@ -106,7 +106,7 @@
 106	حل الخريطة	open_app
 107	حل ويز	open_app
 108	حل قوقل ماب	open_app
-109	شغل يوتيوب	open_app
+109	حل يوتوب	open_app
 110	حل الباراميتر	open_app
 111	حل الريقلاج	open_app
 112	شعل الكليم و سكر التاقات	ac_control:set+window_control:unset
