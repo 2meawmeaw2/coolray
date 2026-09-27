@@ -66,6 +66,8 @@ function Info([string]$t)    { Write-Host "       $t" }
 
 function Finish([int]$code) {
     Write-Host ''
+    # what was unpacked is 500 MB with the speech models: not left in %TEMP%
+    if ($script:PayloadDir) { Remove-Item -Recurse -Force -Path $script:PayloadDir -ErrorAction SilentlyContinue }
     if ($script:LogPath) { Write-Host "Log: $script:LogPath" }
     try { Stop-Transcript | Out-Null } catch { }
     exit $code
