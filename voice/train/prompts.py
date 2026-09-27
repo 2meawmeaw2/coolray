@@ -12,7 +12,8 @@ No music commands: the product does not play music (Quran and adhkar come later)
 The owner's words (2026-09-27), for every new line: اغلق (not سكر), لاكليم, التاقة / التاقات,
 الطوا (sunroof), لامال (trunk, also الكوفر), الغطا تاع ليصانص (the fuel flap; the car cannot
 open البوشون), الفار (headlights), الفيوزة (position lights), شغل الضو تاع الضباب (fog lights),
-حل يوتوب, دير الفونتيلاتور على ثلاثة (fan level), no fillers like ياخو.
+حل يوتوب, دير الفونتيلاتور على ثلاثة (fan level), و between two commands (not من بعد),
+no fillers like ياخو.
 About a fifth are ordinary sentences, not commands, so the model keeps writing what it hears
 instead of learning to hear commands everywhere. Every command line must parse to its
 expected intent (and action) and every chat line to nothing, or this script says which.
@@ -95,7 +96,7 @@ COMMANDS = [
     # two at once
     ("شعل لاكليم واغلق التاقات", "ac_control:set+window_control:unset"),
     ("طفي الكليم و حل التاقة تاعي", "ac_control:unset+window_control:set"),
-    ("اغلق التاقات قاع من بعد شعل لاكليم", "window_control:unset+ac_control:set"),
+    ("اغلق التاقات قاع و شعل لاكليم", "window_control:unset+ac_control:set"),
     ("شعل الضو و ضوي الشاشة", "exterior_light_control:set+screen_brightness:increase"),
     ("حل الكوفر و شعل الضو تاع الداخل", "trunk_control:set+light_control:set"),
 ]

@@ -111,7 +111,7 @@
 111	حل الريقلاج	open_app
 112	شعل لاكليم واغلق التاقات	ac_control:set+window_control:unset
 113	طفي الكليم و حل التاقة تاعي	ac_control:unset+window_control:set
-114	اغلق التاقات قاع من بعد شعل لاكليم	window_control:unset+ac_control:set
+114	اغلق التاقات قاع و شعل لاكليم	window_control:unset+ac_control:set
 115	شعل الضو و ضوي الشاشة	exterior_light_control:set+screen_brightness:increase
 116	حل الكوفر و شعل الضو تاع الداخل	trunk_control:set+light_control:set
 117	واش راك خويا لاباس	-
