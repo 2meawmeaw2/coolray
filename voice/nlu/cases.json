@@ -604,6 +604,58 @@
   ]
  },
  {
+  "lang": "ar-DZ",
+  "text": "حل التاقة تاعي",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "set",
+     "direction": "left"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "سكر التاقات قاع",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "unset",
+     "plural": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "حل الطوا",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "set",
+     "sunroof": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "سكر الطوا",
+  "expect": [
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "unset",
+     "sunroof": true
+    }
+   }
+  ]
+ },
+ {
   "lang": "fr",
   "text": "allume la clim",
   "expect": [

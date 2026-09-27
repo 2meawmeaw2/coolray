@@ -52,6 +52,10 @@ def copyLexicons = tasks.register("copyLexicons", Copy) {
 }
 preBuild.dependsOn(copyLexicons)
 
+// NluTest reads ../nlu at run time; without this Gradle calls the tests up to date after a
+// lexicon or cases.json change and skips them
+tasks.withType(Test).configureEach { inputs.dir("../nlu").withPropertyName("nlu") }
+
 dependencies {
     compileOnly(project(":carstubs"))
     implementation("com.alphacephei:vosk-android:0.3.47")

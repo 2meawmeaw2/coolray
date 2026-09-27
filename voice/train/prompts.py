@@ -3,8 +3,10 @@
     .venv/Scripts/python.exe -X utf8 train/prompts.py      # checks every line, writes train/prompts.tsv
 
 Spelling rules (the model learns to write exactly this, so keep to them when adding lines):
-Arabic letters only, French included (الكليم, سبوتيفاي, فان دو); numbers as words
+Arabic letters only, French included (الكليم, الطوا, فان دو); the owner's Algiers
+spelling where it differs (التاقة, not الطاقة); numbers as words
 (اثنين و عشرين: in a number Algiers says اثنين, not زوج); the article written ال even when "la" is said; no diacritics.
+No music commands: the product does not play music (Quran and adhkar come later).
 About a fifth are ordinary sentences, not commands, so the model keeps writing what it hears
 instead of learning to hear commands everywhere. Every command line must parse to its
 expected intent (and action) and every chat line to nothing, or this script says which.
@@ -48,15 +50,15 @@ COMMANDS = [
     ("دير الهوا على الوجه", "change_fan_speed"), ("دير الريح لفوق", "change_fan_speed"),
     ("دير الريح لتحت", "change_fan_speed"), ("زيد الكليم", "change_fan_speed:increase"),
     # windows, sunroof, shade
-    ("حل الطاقة تاعي", "window_control:set"), ("سكر الطاقة تاعي", "window_control:unset"),
-    ("حل الطاقة تاع جنبي", "window_control:set"), ("سكر الطاقة تاع جنبي", "window_control:unset"),
-    ("حل الطاقة شوية", "window_control:set"), ("حل الطاقة للنص", "window_control:set"),
-    ("حل الطاقات قاع", "window_control:set"), ("سكر الطاقات قاع", "window_control:unset"),
-    ("حل الطاقة اللور اليمين", "window_control:set"), ("حل الطاقة اللور اليسار", "window_control:set"),
-    ("سكر الطاقات اللور", "window_control:unset"), ("طلع الطاقة", "window_control:unset"),
-    ("هبط الطاقة", "window_control:set"), ("هبط الطاقة تاعي شوية", "window_control:set"),
-    ("حل التوا", "window_control:set"), ("سكر التوا", "window_control:unset"),
-    ("حل التوا للنص", "window_control:set"), ("حل الريدو", "window_control:set"),
+    ("حل التاقة تاعي", "window_control:set"), ("سكر التاقة تاعي", "window_control:unset"),
+    ("حل التاقة تاع جنبي", "window_control:set"), ("سكر التاقة تاع جنبي", "window_control:unset"),
+    ("حل التاقة شوية", "window_control:set"), ("حل التاقة للنص", "window_control:set"),
+    ("حل التاقات قاع", "window_control:set"), ("سكر التاقات قاع", "window_control:unset"),
+    ("حل التاقة اللور اليمين", "window_control:set"), ("حل التاقة اللور اليسار", "window_control:set"),
+    ("سكر التاقات اللور", "window_control:unset"), ("طلع التاقة", "window_control:unset"),
+    ("هبط التاقة", "window_control:set"), ("هبط التاقة تاعي شوية", "window_control:set"),
+    ("حل الطوا", "window_control:set"), ("سكر الطوا", "window_control:unset"),
+    ("حل الطوا للنص", "window_control:set"), ("حل الريدو", "window_control:set"),
     ("سكر الريدو", "window_control:unset"),
     # seats, glass heating, massage
     ("سخن الكرسي تاعي", "seat_heat:set"), ("سخن الكرسي تاع جنبي", "seat_heat:set"),
@@ -83,17 +85,11 @@ COMMANDS = [
     ("دير مود كونفور", "drive_mode"), ("دير مود نورمال", "drive_mode"),
     # apps
     ("حل الخريطة", "open_app"), ("حل ويز", "open_app"), ("حل قوقل ماب", "open_app"),
-    ("شغل يوتيوب", "open_app"), ("حل يوتيوب ميوزيك", "open_app"), ("حل سبوتيفاي", "open_app"),
-    ("شغل سبوتيفاي", "open_app"), ("حل الباراميتر", "open_app"), ("حل الريقلاج", "open_app"),
-    # media
-    ("حبس الموزيك", "media_control"), ("كمل الموزيك", "media_control"),
-    ("حط الاغنية الجاية", "media_control"), ("رجعلي الاغنية اللي فاتت", "media_control"),
-    ("بدل الاغنية", "media_control"), ("شعل الموزيك", "media_control"),
-    ("وقف الموزيك", "media_control"), ("الاغنية الجاية", "media_control"),
+    ("شغل يوتيوب", "open_app"), ("حل الباراميتر", "open_app"), ("حل الريقلاج", "open_app"),
     # two at once
-    ("شعل الكليم و سكر الطاقات", "ac_control:set+window_control:unset"),
-    ("طفي الكليم و حل الطاقة تاعي", "ac_control:unset+window_control:set"),
-    ("سكر الطاقات قاع من بعد شعل الكليم", "window_control:unset+ac_control:set"),
+    ("شعل الكليم و سكر التاقات", "ac_control:set+window_control:unset"),
+    ("طفي الكليم و حل التاقة تاعي", "ac_control:unset+window_control:set"),
+    ("سكر التاقات قاع من بعد شعل الكليم", "window_control:unset+ac_control:set"),
     ("شعل الضو و ضوي الشاشة", "exterior_light_control:set+screen_brightness:increase"),
     ("حل الكوفر و شعل الضو تاع الداخل", "trunk_control:set+light_control:set"),
 ]
