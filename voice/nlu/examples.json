@@ -63,7 +63,7 @@
    ["رجعلي الاغنية اللي فاتت", "media_control"]
   ],
   "combined": [
-   ["شعل الكليم و سكر التاقات", "ac_control:set+window_control:unset"]
+   ["شعل لاكليم واغلق التاقات", "ac_control:set+window_control:unset"]
   ]
  },
  "fr": {

@@ -668,6 +668,24 @@
  },
  {
   "lang": "ar-DZ",
+  "text": "شعل لاكليم واغلق التاقات",
+  "expect": [
+   {
+    "intent": "ac_control",
+    "entities": {
+     "action": "set"
+    }
+   },
+   {
+    "intent": "window_control",
+    "entities": {
+     "action": "unset"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
   "text": "allume la clim",
   "expect": [
    {

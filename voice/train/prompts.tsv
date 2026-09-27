@@ -109,7 +109,7 @@
 109	حل يوتوب	open_app
 110	حل الباراميتر	open_app
 111	حل الريقلاج	open_app
-112	شعل الكليم و سكر التاقات	ac_control:set+window_control:unset
+112	شعل لاكليم واغلق التاقات	ac_control:set+window_control:unset
 113	طفي الكليم و حل التاقة تاعي	ac_control:unset+window_control:set
 114	سكر التاقات قاع من بعد شعل الكليم	window_control:unset+ac_control:set
 115	شعل الضو و ضوي الشاشة	exterior_light_control:set+screen_brightness:increase

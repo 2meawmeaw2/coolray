@@ -88,7 +88,7 @@ COMMANDS = [
     ("حل الخريطة", "open_app"), ("حل ويز", "open_app"), ("حل قوقل ماب", "open_app"),
     ("حل يوتوب", "open_app"), ("حل الباراميتر", "open_app"), ("حل الريقلاج", "open_app"),
     # two at once
-    ("شعل الكليم و سكر التاقات", "ac_control:set+window_control:unset"),
+    ("شعل لاكليم واغلق التاقات", "ac_control:set+window_control:unset"),
     ("طفي الكليم و حل التاقة تاعي", "ac_control:unset+window_control:set"),
     ("سكر التاقات قاع من بعد شعل الكليم", "window_control:unset+ac_control:set"),
     ("شعل الضو و ضوي الشاشة", "exterior_light_control:set+screen_brightness:increase"),
