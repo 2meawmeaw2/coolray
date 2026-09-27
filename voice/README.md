@@ -94,10 +94,14 @@ Casablanca's many speakers (character error 42.2 % → 34.7 %).
 8 close all the windows · 9 open the window a little / halfway · 10 open the sunroof ·
 11 heat the driver's seat · 12 turn on seat massage · 13 open the trunk ·
 14 turn on the headlights · 15 make the screen brighter · 16 sport / eco mode ·
-17 open the navigation / the music · 18 two at once ("A/C on and close the windows") ·
-19 open Spotify (or YouTube) · 20 next song
+17 open the navigation · 18 two at once ("A/C on and close the windows") · 19 open YouTube ·
+21 set the temperature to 18 · 22 set the temperature to 25 · 23 fan to level 3 ·
+24 turn on the fog lights · 25 open the fuel flap · 26 close the trunk · 27 turn off the headlights
 
-Say them the way you would in the car. Mixing French in is expected.
+Say them the way you would in the car. Mixing French in is expected. 20 (next song) was dropped
+on 2026-09-27, as was music from 17 and 19: the product plays no music. Numbers are never
+reused, because `score.py` reads them from file names. `bakeoff/record.py` records this list
+as a test set: a window with no transcript, so a take is redone only when misspoken.
 
 ### Run
 
@@ -106,7 +110,7 @@ cd voice
 py -m venv .venv && .venv/Scripts/python.exe -m pip install vosk sherpa-onnx soundfile numpy imageio-ffmpeg torch transformers peft sounddevice jiwer pyarrow
 .venv/Scripts/python.exe -m pip install --no-deps pyctcdecode pygtrie hypothesis sortedcontainers   # omni2-hot*; its numpy<2 pin is stale
 # models/ is gitignored; see the table above for sources
-.venv/Scripts/python.exe -X utf8 bakeoff/record.py                                  # laptop mic -> recordings/laptop-<date>/01a.wav …
+.venv/Scripts/python.exe -X utf8 bakeoff/record.py                                  # test set, laptop mic -> recordings/laptop-<date>/01a.wav …
 .venv/Scripts/python.exe -X utf8 bakeoff/bench.py bakeoff/recordings/laptop-<date>  # every model + score -> out/laptop-<date>.md
 .venv/Scripts/python.exe -X utf8 bakeoff/transcribe.py bakeoff/recordings          # -> out/transcripts.csv
 .venv/Scripts/python.exe -X utf8 bakeoff/score.py [--refs refs.csv]                # -> out/score.md

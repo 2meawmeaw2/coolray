@@ -40,10 +40,17 @@ EXPECTED = {
     14: [("exterior_light_control", {"action": "set"})],
     15: [("screen_brightness", {"action": "increase"})],
     16: [("drive_mode", {"_one_of": [{"sport": True}, {"eco": True}]})],
-    17: [("open_app", {"app": ("nav", "music")})],
+    17: [("open_app", {"app": "nav"})],
     18: [("ac_control", {"action": "set"}), ("window_control", {"action": "unset"})],
-    19: [("open_app", {"app": ("spotify", "youtube", "youtube_music")})],
-    20: [("media_control", {"next": True})],
+    19: [("open_app", {"app": "youtube"})],
+    # 20 (next song) dropped 2026-09-27: the product plays no music
+    21: [("change_ac_temp", {"value": 18})],
+    22: [("change_ac_temp", {"value": 25})],
+    23: [("change_fan_speed", {"value": 3})],
+    24: [("exterior_light_control", {"action": "set", "fog": True})],
+    25: [("fuel_door_open", {})],
+    26: [("trunk_control", {"action": "unset"})],
+    27: [("exterior_light_control", {"action": "unset"})],
 }
 
 
