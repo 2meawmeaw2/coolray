@@ -42,7 +42,7 @@
 042	زيد الفونتيلاتور	change_fan_speed:increase
 043	نقص الفونتيلاتور	change_fan_speed:decrease
 044	نقص الريح شوية	change_fan_speed:decrease
-045	دير الريح على خمسة	change_fan_speed
+045	دير الفونتيلاتور على ثلاثة	change_fan_speed
 046	دير الريح على الباربريز	change_fan_speed
 047	دير الهوا على الرجلين	change_fan_speed
 048	دير الهوا على الوجه	change_fan_speed

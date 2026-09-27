@@ -45,7 +45,7 @@ COMMANDS = [
     # fan and air direction
     ("زيد الريح", "change_fan_speed:increase"), ("نقص الريح", "change_fan_speed:decrease"),
     ("زيد الفونتيلاتور", "change_fan_speed:increase"), ("نقص الفونتيلاتور", "change_fan_speed:decrease"),
-    ("نقص الريح شوية", "change_fan_speed:decrease"), ("دير الريح على خمسة", "change_fan_speed"),
+    ("نقص الريح شوية", "change_fan_speed:decrease"), ("دير الفونتيلاتور على ثلاثة", "change_fan_speed"),
     ("دير الريح على الباربريز", "change_fan_speed"), ("دير الهوا على الرجلين", "change_fan_speed"),
     ("دير الهوا على الوجه", "change_fan_speed"), ("دير الريح لفوق", "change_fan_speed"),
     ("دير الريح لتحت", "change_fan_speed"), ("زيد الكليم", "change_fan_speed:increase"),
