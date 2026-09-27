@@ -69,7 +69,7 @@ COMMANDS = [
     ("سخن المرايات", "seat_heat:set"), ("شعل الماساج", "seat_massage:set"),
     # body
     ("حل الكوفر", "trunk_control:set"), ("سكر الكوفر", "trunk_control:unset"),
-    ("حل لامال", "trunk_control:set"), ("حل البوشون تاع ليصانص", "fuel_door_open"),
+    ("حل لامال", "trunk_control:set"), ("حل الغطا تاع ليصانص", "fuel_door_open"),
     ("حل الريزيرفوار", "fuel_door_open"),
     # lights and screen
     ("شعل الضو", "exterior_light_control:set"), ("طفي الضو", "exterior_light_control:unset"),

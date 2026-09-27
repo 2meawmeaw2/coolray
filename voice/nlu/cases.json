@@ -539,6 +539,18 @@
  },
  {
   "lang": "ar-DZ",
+  "text": "حل الغطا تاع ليصانص",
+  "expect": [
+   {
+    "intent": "fuel_door_open",
+    "entities": {
+     "action": "set"
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
   "text": "قول صباح الخير",
   "expect": [
    {

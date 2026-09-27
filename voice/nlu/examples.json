@@ -24,21 +24,21 @@
    ["سخن الزاج اللور", "seat_heat:set"]
   ],
   "windows": [
-   ["حل الطاقة تاعي", "window_control:set"],
-   ["حل الطاقة تاع جنبي", "window_control:set"],
-   ["حل الطاقة شوية", "window_control:set"],
-   ["حل الطاقة للنص", "window_control:set"],
-   ["حل الطاقة اللور اليمين", "window_control:set"],
-   ["سكر الطاقات قاع", "window_control:unset"],
-   ["حل التوا", "window_control:set"],
-   ["سكر التوا", "window_control:unset"],
+   ["حل التاقة تاعي", "window_control:set"],
+   ["حل التاقة تاع جنبي", "window_control:set"],
+   ["حل التاقة شوية", "window_control:set"],
+   ["حل التاقة للنص", "window_control:set"],
+   ["حل التاقة اللور اليمين", "window_control:set"],
+   ["سكر التاقات قاع", "window_control:unset"],
+   ["حل الطوا", "window_control:set"],
+   ["سكر الطوا", "window_control:unset"],
    ["حل الريدو", "window_control:set"],
    ["سكر الريدو", "window_control:unset"]
   ],
   "body": [
    ["حل الكوفر", "trunk_control:set"],
    ["سكر الكوفر", "trunk_control:unset"],
-   ["حل البوشون تاع ليصانص", "fuel_door_open"]
+   ["حل الغطا تاع ليصانص", "fuel_door_open"]
   ],
   "lights": [
    ["شعل الضو", "exterior_light_control:set"],
@@ -63,7 +63,7 @@
    ["رجعلي الاغنية اللي فاتت", "media_control"]
   ],
   "combined": [
-   ["شعل الكليم و سكر الطاقات", "ac_control:set+window_control:unset"]
+   ["شعل الكليم و سكر التاقات", "ac_control:set+window_control:unset"]
   ]
  },
  "fr": {
