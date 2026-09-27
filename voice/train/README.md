@@ -39,7 +39,9 @@ The everyday ones matter: without them the model learns to hear commands in ever
 (boosting command words did exactly that: 46 of 332 sentences of Algerian TV talk became car
 commands, bakeoff §Results).
 
-**Spelling rules**: Arabic letters only, French included (الكليم, سبوتيفاي, فان دو);
+**Spelling rules**: Arabic letters only, French words included (الكليم, الطوا);
+the owner's Algiers spelling (التاقة, not الطاقة); numbers in Algerian Arabic, never French
+(ثلاثة و عشرين, not فان تروا);
 numbers as words (اثنين و عشرين; زوج only on its own, زوج درجات); the article written ال; no diacritics. The model learns to
 write exactly this, so new lines in `prompts.py` must follow them; `prompts.py` checks that
 every command line parses to its command and every everyday line to nothing.

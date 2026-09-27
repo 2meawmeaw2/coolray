@@ -3,7 +3,8 @@
     .venv/Scripts/python.exe -X utf8 train/prompts.py      # checks every line, writes train/prompts.tsv
 
 Spelling rules (the model learns to write exactly this, so keep to them when adding lines):
-Arabic letters only, French included (الكليم, الطوا, فان دو); the owner's Algiers
+Arabic letters only, French words included (الكليم, الطوا); numbers in Algerian Arabic,
+never French (ثلاثة و عشرين, not فان تروا: the owner); the owner's Algiers
 spelling where it differs (التاقة, not الطاقة); numbers as words
 (اثنين و عشرين: in a number Algiers says اثنين, not زوج); the article written ال even when "la" is said; no diacritics.
 No music commands: the product does not play music (Quran and adhkar come later).
@@ -36,8 +37,8 @@ COMMANDS = [
     ("دير الكليم على اثنين و عشرين درجة", "change_ac_temp:set"),
     ("حط الكليم على ثمنطاش", "change_ac_temp:set"),
     ("دير الحرارة على عشرين و نص", "change_ac_temp:set"),
-    ("دير الكليم على فان دو", "change_ac_temp:set"),
-    ("دير الكليم على فان تروا", "change_ac_temp:set"),
+    ("حط الكليم على اثنين و عشرين", "change_ac_temp:set"),
+    ("حط الكليم على ثلاثة و عشرين", "change_ac_temp:set"),
     ("سخن شوية", "change_ac_temp:increase"), ("برد شوية", "change_ac_temp:decrease"),
     ("زيد درجة", "change_ac_temp:increase"), ("نقص درجة", "change_ac_temp:decrease"),
     ("زيد في الحرارة", "change_ac_temp:increase"), ("نقص الحرارة", "change_ac_temp:decrease"),
