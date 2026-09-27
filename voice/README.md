@@ -110,6 +110,7 @@ cd voice
 py -m venv .venv && .venv/Scripts/python.exe -m pip install vosk sherpa-onnx soundfile numpy imageio-ffmpeg torch transformers peft sounddevice jiwer pyarrow
 .venv/Scripts/python.exe -m pip install --no-deps pyctcdecode pygtrie hypothesis sortedcontainers   # omni2-hot*; its numpy<2 pin is stale
 # models/ is gitignored; see the table above for sources
+.venv/Scripts/python.exe -X utf8 bakeoff/live.py                                    # speak, see the words and the command, as the car listens
 .venv/Scripts/python.exe -X utf8 bakeoff/record.py                                  # test set, laptop mic -> recordings/laptop-<date>/01a.wav …
 .venv/Scripts/python.exe -X utf8 bakeoff/bench.py bakeoff/recordings/laptop-<date>  # every model + score -> out/laptop-<date>.md
 .venv/Scripts/python.exe -X utf8 bakeoff/transcribe.py bakeoff/recordings          # -> out/transcripts.csv
