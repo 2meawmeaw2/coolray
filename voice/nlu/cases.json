@@ -686,6 +686,31 @@
  },
  {
   "lang": "ar-DZ",
+  "text": "اشعل الظو",
+  "expect": [
+   {
+    "intent": "exterior_light_control",
+    "entities": {
+     "action": "set",
+     "headlights": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
+  "text": "تيناميك",
+  "expect": [
+   {
+    "intent": "drive_mode",
+    "entities": {
+     "sport": true
+    }
+   }
+  ]
+ },
+ {
+  "lang": "ar-DZ",
   "text": "allume la clim",
   "expect": [
    {

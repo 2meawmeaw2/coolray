@@ -15,8 +15,8 @@ language that the Settings → Display switch sets (`ar` → Darija).
 | Part | Where | State |
 |---|---|---|
 | Speech-model bake-off on the owner's voice | `bakeoff/` | 41 car takes scored: Omnilingual **v2** chosen (§Speech-model bake-off); laptop recording kit (`bakeoff/record.py`) for the full command list |
-| Fine-tuning the Darija model on the owner's voice | `train/` | tools ready and tested on the laptop GPU (train/README.md); waiting for the owner's recordings |
-| Command parser + word tables (ar-DZ, fr, en) | `nlu/` | done; `cases.json` 112/112 in Python **and** in the Java port |
+| Fine-tuning the Darija model on the owner's voice | `train/` | round 1 done 2026-09-27: 314 laptop takes (11 min) → `omni2-dz`, **39/41** car takes against stock 31/41 (train/README.md §Results); not on the car yet |
+| Command parser + word tables (ar-DZ, fr, en) | `nlu/` | done; `cases.json` 141/141 in Python **and** in the Java port |
 | Android app (Java, platform-signed, same package, versionCode 100 > 76) | `app/` | builds (`app/build.sh` → `app/out/voice.apk`, 13 MB): voice key, Vosk, parser, car commands, overlay, typed-command test screen |
 | Media relay into ECARX MediaCenterService | `app/.../media/`, `app/.../ecarx/` | ported (untested on the car) |
 | Voice media commands: open Spotify / YouTube / YouTube Music / Anghami / Deezer, play · pause · next · previous | `nlu/`, `app/.../car/Media.java` | done (untested on the car) |
@@ -63,6 +63,7 @@ car), MMS-1B Algerian (non-commercial, 3× Omnilingual's compute), Moroccan Dari
 
 | model | commands right |
 |---|---|
+| `omni2-dz` (v2 fine-tuned on the owner's laptop takes, 2026-09-27) | **39/41** |
 | `omni2-hot3` | 35/41, but invents commands (see above) |
 | `omni2` | 30/41; 31/41 once the parser folds ظ into ض |
 | `hadra` | 28/41 |
@@ -82,6 +83,9 @@ similar TV audio) and Omnilingual collapses on some long noisy clips; on the own
 full of French loanwords, Omnilingual wins. Both are wav2vec2 300M CTC, so either can be
 fine-tuned on the owner's takes; `xlsr-dz` is plain Hugging Face `Wav2Vec2ForCTC` (trains on
 Windows), Omnilingual needs fairseq2 (Linux).
+Omnilingual v2 also converts to `Wav2Vec2ForCTC` (`train/omni_to_hf.py`), so it was the one
+fine-tuned: `omni2-dz` gets 39/41 car takes and, trained on one voice only, still improves on
+Casablanca's many speakers (character error 42.2 % → 34.7 %).
 
 ### Recording list (owner, twice each: `01a`, `01b`, … any format)
 

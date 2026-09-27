@@ -109,6 +109,31 @@ the same metadata, int8 on MatMul only. Checked 2026-09-27 by exporting the untr
 30/41 against stock 31/41, same speed. Quantizing the convolutions too cost 4 takes and ran
 3× slower.
 
+## Results
+
+### Round 1 (2026-09-27)
+
+314 takes (157 lines × 2, 11.4 min, laptop mic, the owner only). Defaults, 20 epochs, 3 min on
+the RTX 3060; best epoch 18.
+
+| test | stock `omni2` | `omni2-dz` |
+|---|---|---|
+| car takes (car mic, recorded the day before, never trained on) | 31/41 | **39/41** |
+| held-out laptop takes (15 sentences never heard in training), the car's int8 file | 8/30 | 20/30 (22/30 before int8) |
+| Casablanca character error (TV series, many speakers) | 42.2 % | 34.7 % |
+| Casablanca clips parsed to a command | 5/400 | 7/400 |
+
+- The 2 car takes it still misses were parser gaps, fixed the same day in `nlu/`: اشعل (the
+  verb written with alef) and تيناميك ("dynamique").
+- The "clips parsed to a command" rule of §4–6 was broken by 2 clips. The same 400 clips with
+  their human transcripts parse to a command 9 times (نورمال, فوت, قولي, لافار in ordinary talk),
+  so the parser's keyword matching sets that floor, not the model. One new one is the model's:
+  طوب heard as the newly learned طوا. Accepted, because the mic only listens after the button.
+- Weak spot: temperatures. Each number is in one sentence only, so a held-out number was never
+  heard (سطاش → سطاشة, خمسة و عشرين → خمسة عشر). Round 2: every number in several frames.
+- Still to do from the ship rule: a separate laptop test set (`bakeoff/record.py`). The car
+  test set is narrow (A/C on/off, 21/22 degrees, headlights).
+
 ## Setup (done on this laptop)
 
 - CUDA PyTorch in `.venv`: `pip install --force-reinstall --no-deps "torch==2.14.0+cu126" --index-url https://download.pytorch.org/whl/cu126`
