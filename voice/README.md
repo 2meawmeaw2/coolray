@@ -134,7 +134,7 @@ The assistant's language follows the system language: Settings → Display → L
 
 `nlu.py` is the reference; the app runs a Java port over the same `lexicon/*.json`.
 Text is folded (hamza/alef forms, ة→ه, ڨ→ق, accents dropped), number words become digits
-(`زوج و عشرين` → 22, `vingt et un degrés et demi` → 21.5), then the first matching intent in
+(`اثنين و عشرين` → 22, `vingt et un degrés et demi` → 21.5), then the first matching intent in
 `intent_order` wins and entities are read as in the Russian app (`action`, `value`, `unit`,
 `direction`, `position`, …). Darija includes French, because that's how people talk:
 `dir la clim vingt-deux` works. Term syntax is in the header of `nlu.py`.

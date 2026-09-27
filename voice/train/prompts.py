@@ -4,7 +4,7 @@
 
 Spelling rules (the model learns to write exactly this, so keep to them when adding lines):
 Arabic letters only, French included (الكليم, سبوتيفاي, فان دو); numbers as words
-(زوج و عشرين); the article written ال even when "la" is said; no diacritics.
+(اثنين و عشرين: in a number Algiers says اثنين, not زوج); the article written ال even when "la" is said; no diacritics.
 About a fifth are ordinary sentences, not commands, so the model keeps writing what it hears
 instead of learning to hear commands everywhere. Every command line must parse to its
 expected intent (and action) and every chat line to nothing, or this script says which.
@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE.parent / "nlu"))
 from nlu import parse  # noqa: E402
 
 TEMPS = {16: "سطاش", 17: "سبعطاش", 18: "ثمنطاش", 19: "تسعطاش", 20: "عشرين", 21: "واحد و عشرين",
-         22: "زوج و عشرين", 23: "ثلاثة و عشرين", 24: "ربعة و عشرين", 25: "خمسة و عشرين",
+         22: "اثنين و عشرين", 23: "ثلاثة و عشرين", 24: "ربعة و عشرين", 25: "خمسة و عشرين",
          26: "ستة و عشرين", 27: "سبعة و عشرين", 28: "ثمنية و عشرين"}
 
 COMMANDS = [
@@ -31,7 +31,7 @@ COMMANDS = [
     # temperature
     *[(f"دير الكليم على {w}", "change_ac_temp:set") for w in TEMPS.values()],
     ("دير الكليم على واحد و عشرين و نص", "change_ac_temp:set"),
-    ("دير الكليم على زوج و عشرين درجة", "change_ac_temp:set"),
+    ("دير الكليم على اثنين و عشرين درجة", "change_ac_temp:set"),
     ("حط الكليم على ثمنطاش", "change_ac_temp:set"),
     ("دير الحرارة على عشرين و نص", "change_ac_temp:set"),
     ("دير الكليم على فان دو", "change_ac_temp:set"),

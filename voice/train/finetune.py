@@ -1,7 +1,7 @@
 """Fine-tune the Darija speech model on the owner's recordings (laptop GPU).
 
     .venv/Scripts/python.exe -X utf8 train/finetune.py [--base omni2-hf] [--out omni2-dz]
-        [--epochs 20] [--lr 1e-5] [--freeze-layers 12] [--batch-seconds 40]
+        [--epochs 20] [--lr 1e-5] [--freeze-layers 12] [--batch-seconds 40] [--commands-only]
 
 Reads every train/data/**/<name>.wav with its <name>.txt transcript (train/read.py writes
 them). A tenth of the sentences (all their takes) is held out; after each epoch it reports
@@ -185,6 +185,8 @@ def main():
     ap.add_argument("--accumulate", type=int, default=2)
     ap.add_argument("--held-out", type=float, default=0.1)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--commands-only", action="store_true",
+                    help="leave the everyday sentences out of training (they still count in the held-out check)")
     a = ap.parse_args()
 
     random.seed(a.seed)
@@ -199,6 +201,8 @@ def main():
     random.Random(a.seed).shuffle(groups)
     held = set(groups[:max(1, int(len(groups) * a.held_out))])
     train = [it for it in items if it["group"] not in held]
+    if a.commands_only:
+        train = [it for it in train if it["expect"] is not None]
     test = [it for it in items if it["group"] in held]
     mins = sum(len(it["audio"]) for it in train) / SR / 60
     print(f"{len(train)} takes to train on ({mins:.1f} min), {len(test)} held out, base {a.base}, {device}")

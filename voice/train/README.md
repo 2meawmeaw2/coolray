@@ -40,7 +40,7 @@ The everyday ones matter: without them the model learns to hear commands in ever
 commands, bakeoff §Results).
 
 **Spelling rules**: Arabic letters only, French included (الكليم, سبوتيفاي, فان دو);
-numbers as words (زوج و عشرين); the article written ال; no diacritics. The model learns to
+numbers as words (اثنين و عشرين; زوج only on its own, زوج درجات); the article written ال; no diacritics. The model learns to
 write exactly this, so new lines in `prompts.py` must follow them; `prompts.py` checks that
 every command line parses to its command and every everyday line to nothing.
 

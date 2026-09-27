@@ -149,6 +149,11 @@ class Reader:
             self.say("Too short, not saved. SPACE to try again.", "#fa0")
             return
         peak = np.abs(pcm.astype(np.int32)).max() / 32768
+        x = pcm[:len(pcm) // 320 * 320].astype(np.float32).reshape(-1, 320) / 32768
+        voice = 20 * np.log10(max(float(np.percentile(np.sqrt((x ** 2).mean(1)), 95)), 1e-6))
+        if voice < -55:   # a silent take (the mic dropped out once: 027a, 2026-09-27) must not be trained on
+            self.say("No voice in that take, not saved. Is the mic on? SPACE to try again.", "#f55")
+            return
         i, text, _ = self.rows[self.pos]
         used = {p.stem for p in self.out.glob(f"{i}?.wav")}
         name = next(f"{i}{c}" for c in "abcdefghij" if f"{i}{c}" not in used)
